@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Greenline Landscaping | Lawn care, gardens and patios</title>
+<meta name="description" content="Sample landscaping company website with online quote requests. Demo template." />
+<!-- Demo template by mgbah.dev. The business, people, reviews and prices on this page are fictional samples. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #FFFFFF;
+    color: #101E21;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  :root {
+    --noir: #101E21;
+    --lime: #E1F89B;
+    --lime-dark: #c4dc7e;
+    --light: #F0F4F5;
+    --grey: #6A787B;
+    --container: 1280px;
+    --space: clamp(80px, 11vw, 140px);
+  }
+
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 32px; }
+
+  h1, h2, h3 {
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  h1 { font-size: clamp(48px, 8vw, 96px); }
+  h2 { font-size: clamp(36px, 5vw, 72px); }
+  h3 { font-size: clamp(22px, 3vw, 32px); }
+
+  .label-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--light);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--noir);
+  }
+  .label-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--lime);
+    border-radius: 50%;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky; top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(16,30,33,0.08);
+    padding: 16px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: var(--noir);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px;
+    width: 16px; height: 12px;
+    background: var(--lime);
+    border-radius: 2px;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    font-size: 15px;
+  }
+  .nav-link { font-weight: 500; transition: color 0.2s; }
+  .nav-link:hover { color: var(--grey); }
+  .btn-pill-lime {
+    background: var(--lime);
+    color: var(--noir);
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-pill-lime:hover { background: var(--lime-dark); transform: translateY(-1px); }
+  .btn-pill-light {
+    background: var(--light);
+    color: var(--noir);
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .btn-pill-light:hover { background: #e3eaeb; }
+  .btn-pill-dark {
+    background: var(--noir);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-pill-dark:hover { background: #1c2e32; transform: translateY(-1px); }
+  .btn-pill-white {
+    background: white;
+    color: var(--noir);
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-pill-white .arrow {
+    width: 22px; height: 22px;
+    background: var(--lime);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--noir);
+    font-size: 14px;
+  }
+  .nav-burger { display: none; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    height: 88vh;
+    min-height: 640px;
+    background-image: url('https://images.pexels.com/photos/8031875/pexels-photo-8031875.jpeg?auto=compress&cs=tinysrgb&w=1920');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 32px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(16,30,33,0.4) 0%, rgba(16,30,33,0.65) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    width: 100%;
+    align-items: flex-start;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 24px;
+    color: white;
+  }
+  .hero-card-play {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: white;
+    color: var(--noir);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .hero-card-play::after {
+    content: '';
+    border-style: solid;
+    border-width: 6px 0 6px 9px;
+    border-color: transparent transparent transparent var(--noir);
+    margin-left: 2px;
+  }
+  .hero-card h4 { font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+  .hero-card p { font-size: 13px; opacity: 0.85; }
+  .hero-bottom {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: end;
+  }
+  .hero-bottom h1 { line-height: 1.05; }
+  .hero-bottom-cta { margin-top: 24px; }
+  .hero-bottom-text {
+    text-align: right;
+    max-width: 380px;
+    margin-left: auto;
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.92;
+  }
+
+  /* ---------- BRAND STATEMENT ---------- */
+  .brand-statement {
+    padding: var(--space) 0;
+    background: white;
+  }
+  .brand-statement p {
+    max-width: 720px;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .brand-statement .icon-house {
+    display: inline-block;
+    width: 24px; height: 24px;
+    vertical-align: middle;
+    margin: 0 4px;
+  }
+
+  /* ---------- WIDE FEATURE ---------- */
+  .wide-image {
+    width: 100%;
+    height: clamp(360px, 60vh, 600px);
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* ---------- STATS ---------- */
+  .stats {
+    background: white;
+    padding: var(--space) 0;
+    border-top: 1px solid rgba(16,30,33,0.1);
+  }
+  .stats-label {
+    font-size: 13px;
+    color: var(--grey);
+    letter-spacing: 0.05em;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  .stat-num {
+    font-size: clamp(64px, 10vw, 144px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .stat-num span { color: var(--grey); }
+  .stat-label {
+    font-size: 17px;
+    color: var(--grey);
+    max-width: 320px;
+  }
+
+  /* ---------- LISTINGS ---------- */
+  .listings {
+    padding: var(--space) 0;
+    background: white;
+  }
+  .listings-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: end;
+    margin-bottom: 48px;
+  }
+  .listings-header h2 .muted { color: var(--grey); display: block; }
+  .listings-header-right { display: flex; justify-content: flex-end; align-items: center; }
+  .listings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .listing-card {
+    background: white;
+    border: 1px solid rgba(16,30,33,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .listing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(16,30,33,0.08);
+  }
+  .listing-image {
+    position: relative;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+  }
+  .listing-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .listing-card:hover .listing-image img { transform: scale(1.04); }
+  .listing-badge {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .listing-arrow {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 40px; height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .listing-arrow:hover { background: var(--lime); transform: rotate(-15deg); }
+  .listing-body { padding: 24px; }
+  .listing-body h3 { font-size: 24px; margin-bottom: 8px; font-weight: 500; }
+  .listing-body p { font-size: 14px; color: var(--grey); margin-bottom: 20px; }
+  .listing-price-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .listing-price {
+    background: var(--lime);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .listing-address {
+    font-size: 13px;
+    color: var(--grey);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .listing-meta {
+    display: flex; gap: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(16,30,33,0.08);
+    font-size: 13px;
+    color: var(--grey);
+  }
+  .listing-meta span { display: flex; align-items: center; gap: 6px; }
+  .listing-meta svg { width: 14px; height: 14px; }
+
+  /* ---------- SERVICES ---------- */
+  .services {
+    background: var(--light);
+    padding: var(--space) 0;
+  }
+  .services-header { margin-bottom: 56px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--lime);
+    padding: 40px;
+    border-radius: 16px;
+  }
+  .service-card-icon {
+    width: 56px; height: 56px;
+    background: var(--noir);
+    color: var(--lime);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+  }
+  .service-card-icon svg { width: 28px; height: 28px; }
+  .service-card h3 { font-size: 24px; margin-bottom: 12px; font-weight: 600; letter-spacing: -0.02em; }
+  .service-card p { font-size: 14px; color: var(--noir); opacity: 0.85; line-height: 1.6; }
+
+  /* ---------- BETTER COMFORT (kinetic typography) ---------- */
+  .kinetic {
+    background: white;
+    padding: var(--space) 0 0;
+  }
+  .kinetic-word {
+    text-align: center;
+    font-size: clamp(60px, 14vw, 220px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: var(--noir);
+    padding: 32px 0;
+  }
+  .kinetic-image {
+    width: 100%;
+    height: clamp(300px, 55vh, 540px);
+    background-image: url('https://images.pexels.com/photos/6728921/pexels-photo-6728921.jpeg?auto=compress&cs=tinysrgb&w=1920');
+    background-size: cover;
+    background-position: center;
+  }
+  .kinetic-word.outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--noir);
+  }
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial {
+    padding: var(--space) 0;
+    background: white;
+  }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .testimonial-text {
+    border-left: 4px solid var(--lime);
+    padding-left: 32px;
+  }
+  .testimonial-quote {
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.4;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+  .testimonial-author {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .testimonial-author strong { display: block; font-size: 15px; }
+  .testimonial-author span { font-size: 13px; color: var(--grey); }
+  .testimonial-counter { font-size: 14px; color: var(--grey); }
+  .testimonial-image {
+    aspect-ratio: 4/5;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .testimonial-image img { width: 100%; height: 100%; object-fit: cover; }
+  .testimonial-controls {
+    display: flex; gap: 12px;
+    margin-top: 32px;
+  }
+  .testi-arrow {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(16,30,33,0.2);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .testi-arrow:hover { background: var(--lime); }
+  .testi-arrow svg { width: 16px; height: 16px; }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .process {
+    background: white;
+    padding: var(--space) 0;
+  }
+  .process-header { margin-bottom: 56px; max-width: 720px; }
+  .process-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .process-card {
+    background: var(--light);
+    border-radius: 16px;
+    padding: 40px;
+  }
+  .process-num {
+    font-size: 14px;
+    color: var(--grey);
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .process-card h3 { font-size: 26px; margin-bottom: 12px; font-weight: 500; }
+  .process-card p { font-size: 15px; color: var(--grey); line-height: 1.6; }
+  .process-card--wide { grid-column: span 2; max-width: 50%; }
+
+  /* ---------- ABOUT MISSION ---------- */
+  .mission {
+    padding: var(--space) 0;
+    background: white;
+  }
+  .mission-card {
+    background: var(--noir);
+    color: white;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .mission-image {
+    width: 100%;
+    aspect-ratio: 21/9;
+    background-image: url('https://images.pexels.com/photos/5231140/pexels-photo-5231140.jpeg?auto=compress&cs=tinysrgb&w=1920');
+    background-size: cover;
+    background-position: center;
+  }
+  .mission-content { padding: 64px; }
+  .mission-content .label-tag { background: rgba(255,255,255,0.1); color: white; }
+  .mission-content .label-tag::before { background: var(--lime); }
+  .mission-content h2 { color: white; margin: 16px 0 24px; }
+  .mission-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    opacity: 0.85;
+    margin-bottom: 32px;
+    max-width: 560px;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    padding: var(--space) 0;
+    background: white;
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 64px;
+  }
+  .faq-list .faq-item {
+    background: var(--light);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .faq-question {
+    padding: 24px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px;
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .faq-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: white;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--lime); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 28px;
+    color: var(--grey);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .faq-item.open .faq-answer { max-height: 240px; padding: 0 28px 24px; }
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner {
+    margin: 0 32px;
+    padding: var(--space) 32px;
+    border-radius: 24px;
+    background:
+      linear-gradient(180deg, rgba(16,30,33,0.55), rgba(16,30,33,0.85)),
+      url('https://images.pexels.com/photos/8031876/pexels-photo-8031876.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;
+    color: white;
+    text-align: center;
+    margin-bottom: var(--space);
+  }
+  .cta-banner h2 { margin-bottom: 32px; max-width: 720px; margin-left: auto; margin-right: auto; }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    background: var(--noir);
+    color: white;
+    padding: 80px 0 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 48px;
+  }
+  .footer-brand-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: 16px;
+    color: white;
+  }
+  .footer-brand-logo .logo-mark { background: white; }
+  .footer-brand-logo .logo-mark::after { background: var(--lime); }
+  .footer-brand p { opacity: 0.7; max-width: 320px; margin-bottom: 24px; line-height: 1.7; }
+  .footer-newsletter {
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
+  }
+  .footer-newsletter h4 { font-size: 22px; margin-bottom: 16px; font-weight: 500; }
+  .footer-newsletter-form {
+    display: flex; gap: 8px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .footer-newsletter-form input {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .footer-newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+  .footer-newsletter-form button {
+    background: var(--lime);
+    color: var(--noir);
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .footer-col h5 {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.5;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { font-size: 14px; margin-bottom: 8px; opacity: 0.85; }
+  .footer-col li a:hover { color: var(--lime); }
+  .footer-col p { font-size: 14px; opacity: 0.7; line-height: 1.7; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 13px;
+    opacity: 0.6;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.2, 0, 0, 1), transform 0.9s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .counter { display: inline-block; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px) {
+    .nav-links .nav-link { display: none; }
+    .nav-links .btn-pill-lime { display: none; }
+    .nav-burger { display: flex; flex-direction: column; gap: 4px; padding: 8px; }
+    .nav-burger span { width: 22px; height: 2px; background: var(--noir); }
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-card { max-width: 320px; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 16px; }
+    .hero-bottom-text { text-align: left; max-width: none; margin-left: 0; }
+    .stats-grid { grid-template-columns: 1fr; gap: 32px; }
+    .listings-header { grid-template-columns: 1fr; gap: 16px; }
+    .listings-header-right { justify-content: flex-start; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; gap: 32px; }
+    .testimonial-image { aspect-ratio: 16/10; max-width: 480px; }
+    .process-grid { grid-template-columns: 1fr; }
+    .mission-content { padding: 48px 32px; }
+    .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-newsletter { align-items: flex-start; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    .nav { padding: 12px 20px; }
+    .hero-content { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .listings-header { grid-template-columns: 1fr; gap: 32px; }
+    .listings-grid { grid-template-columns: 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; gap: 32px; }
+    .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+    .mission-image { aspect-ratio: 4/3; }
+    .process-card--wide { grid-column: span 1; max-width: none; }
+    .cta-banner { margin: 0 20px var(--space); padding: 60px 24px; border-radius: 16px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; }
+    .footer-newsletter-form { flex-direction: column; }
+    .footer-newsletter-form button { width: 100%; }
+  }
+  @media (max-width: 640px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- VARIANT: QUOTE FORM + DEMO NOTE ---------- */
+  .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 0 auto; text-align: left; }
+  .quote-form input, .quote-form select, .quote-form textarea {
+    width: 100%; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12); color: white; font: inherit; font-size: 15px;
+  }
+  .quote-form select option { color: #101E21; }
+  .quote-form input::placeholder, .quote-form textarea::placeholder { color: rgba(255,255,255,0.65); }
+  .quote-form .full { grid-column: 1 / -1; }
+  .quote-form button { justify-self: center; }
+  .quote-done { display: none; margin-top: 16px; font-size: 15px; }
+  .quote-done.is-on { display: block; }
+  .demo-note { margin-top: 20px; font-size: 12px; opacity: 0.55; line-height: 1.6; }
+  .demo-note a { text-decoration: underline; }
+  @media (max-width: 640px) { .quote-form { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="logo">
+    <span class="logo-mark"></span>
+    Greenline
+  </a>
+  <div class="nav-links">
+    <a href="#listings" class="nav-link">Projects</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#how" class="nav-link">How it works</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+    <a href="#quote" class="btn-pill-lime">Free Quote →</a>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div></div>
+    <div class="hero-card reveal">
+      <div class="hero-card-play"></div>
+      <h4>Spring bookings open</h4>
+      <p>Clean-ups, new sod and weekly mowing. Request a quote online in two minutes.</p>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div>
+      <h1>Yards you actually<br/>want to be in.</h1>
+      <div class="hero-bottom-cta">
+        <a href="#quote" class="btn-pill-white">Get a Free Quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <p class="hero-bottom-text">Lawn care, garden design, patios and seasonal clean-ups for homes and small businesses. One crew, one schedule, and a quote within a day.</p>
+  </div>
+</section>
+
+<!-- BRAND STATEMENT -->
+<section class="brand-statement">
+  <div class="container">
+    <p class="reveal">At Greenline, we look after yards the way you would if you had the time. The same crew every visit, a clear schedule, photos when the job is done, and a fixed price agreed before we start.</p>
+  </div>
+</section>
+
+<!-- WIDE FEATURE -->
+<div class="wide-image" style="background-image: url('https://images.pexels.com/photos/6728933/pexels-photo-6728933.jpeg?auto=compress&cs=tinysrgb&w=1920');" role="img" aria-label="Lawn being mowed on a sunny day"></div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-label">Last season</div>
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-num"><span class="counter" data-target="320">0</span><span>+</span></div>
+        <div class="stat-label">Yards on weekly and bi-weekly maintenance</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num"><span class="counter" data-target="48">0</span><span>+</span></div>
+        <div class="stat-label">New gardens, patios and sod installs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section class="listings" id="listings">
+  <div class="container">
+    <div class="listings-header reveal">
+      <h2>Recent projects.<br/><span class="muted">Sample work.</span></h2>
+      <div class="listings-header-right">
+        <a href="#quote" class="btn-pill-light">Start Yours →</a>
+      </div>
+    </div>
+    <div class="listings-grid reveal">
+
+      <div class="listing-card">
+        <div class="listing-image">
+          <img src="https://images.pexels.com/photos/8031873/pexels-photo-8031873.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Front Walk Refresh" loading="lazy"/>
+          <div class="listing-badge">Front Yard</div>
+          <a href="#" class="listing-arrow" aria-label="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        </div>
+        <div class="listing-body">
+          <h3>Front Walk Refresh</h3>
+          <p>New planters, edging and a cleaned-up entry.</p>
+          <div class="listing-price-row">
+            <span class="listing-price">1 week</span>
+            <span class="listing-address">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21v-7h6v7"/></svg>
+              Sample project
+            </span>
+          </div>
+          <div class="listing-meta">
+            <span>Planters</span>
+            <span>Edging</span>
+            <span>Mulch</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-image">
+          <img src="https://images.pexels.com/photos/24595769/pexels-photo-24595769.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hedge and Shrub Care" loading="lazy"/>
+          <div class="listing-badge">Maintenance</div>
+          <a href="#" class="listing-arrow" aria-label="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        </div>
+        <div class="listing-body">
+          <h3>Hedge &amp; Shrub Care</h3>
+          <p>Shaping and pruning on a seasonal schedule.</p>
+          <div class="listing-price-row">
+            <span class="listing-price">Seasonal</span>
+            <span class="listing-address">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21v-7h6v7"/></svg>
+              Sample project
+            </span>
+          </div>
+          <div class="listing-meta">
+            <span>Hedges</span>
+            <span>Shrubs</span>
+            <span>Clean-up</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-image">
+          <img src="https://images.pexels.com/photos/8031872/pexels-photo-8031872.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Backyard Lawn Renovation" loading="lazy"/>
+          <div class="listing-badge">Lawn</div>
+          <a href="#" class="listing-arrow" aria-label="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        </div>
+        <div class="listing-body">
+          <h3>Backyard Lawn Renovation</h3>
+          <p>Aeration, overseeding and a lawn that fills in.</p>
+          <div class="listing-price-row">
+            <span class="listing-price">6 weeks</span>
+            <span class="listing-address">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21v-7h6v7"/></svg>
+              Sample project
+            </span>
+          </div>
+          <div class="listing-meta">
+            <span>Aeration</span>
+            <span>Overseed</span>
+            <span>Fertilise</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-image">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80&auto=format&fit=crop" alt="Evening Landscape Lighting" loading="lazy"/>
+          <div class="listing-badge">Lighting</div>
+          <a href="#" class="listing-arrow" aria-label="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        </div>
+        <div class="listing-body">
+          <h3>Evening Landscape Lighting</h3>
+          <p>Path and garden lights for evenings outside.</p>
+          <div class="listing-price-row">
+            <span class="listing-price">3 days</span>
+            <span class="listing-address">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21v-7h6v7"/></svg>
+              Sample project
+            </span>
+          </div>
+          <div class="listing-meta">
+            <span>Path lights</span>
+            <span>Uplights</span>
+            <span>Timers</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="label-tag">What we do</span>
+      <h2 style="margin-top: 16px;">Every season,<br/>handled.</h2>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21v-7h6v7"/></svg>
+        </div>
+        <h3>Lawn Care &amp; Maintenance</h3>
+        <p>Weekly or bi-weekly mowing, edging, trimming and fertilising, on a schedule you can see online.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 21V9h6v12M3 9h18"/></svg>
+        </div>
+        <h3>Garden Design &amp; Planting</h3>
+        <p>New beds, shrubs and trees planned around your yard, your sun and how much upkeep you want.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h3>Patios &amp; Seasonal Clean-ups</h3>
+        <p>Paver patios and walkways, plus spring and fall clean-ups that get the yard ready for the season.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KINETIC TYPOGRAPHY -->
+<section class="kinetic">
+  <div class="kinetic-word reveal">Greener</div>
+  <div class="kinetic-image"></div>
+  <div class="kinetic-word outline reveal">weekends.</div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="container">
+    <div class="testimonial-grid reveal">
+      <div class="testimonial-text">
+        <p class="testimonial-quote">"I asked for a quote online on a Sunday and had a fixed price by Monday. Same crew every week since, and the yard has never looked better."</p>
+        <div class="testimonial-author">
+          <div>
+            <strong>Chris D.</strong>
+            <span>Sample customer review</span>
+          </div>
+          <div class="testimonial-counter">01 / 03</div>
+        </div>
+        <div class="testimonial-controls">
+          <button class="testi-arrow" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="testi-arrow" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="testimonial-image">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&q=80&auto=format&fit=crop" alt="Customer portrait" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process" id="how">
+  <div class="container">
+    <div class="process-header reveal">
+      <span class="label-tag">How it works</span>
+      <h2 style="margin-top: 16px;">A better yard<br/>should feel simple.</h2>
+    </div>
+    <div class="process-grid reveal">
+      <div class="process-card">
+        <div class="process-num">Step 01</div>
+        <h3>Request a quote online.</h3>
+        <p>Tell us what you need in two minutes. Add a photo of the yard if you like, and we reply within one business day.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">Step 02</div>
+        <h3>Get a fixed price.</h3>
+        <p>We visit or review your photos, then send a clear, fixed quote. No surprises on the invoice.</p>
+      </div>
+      <div class="process-card process-card--wide">
+        <div class="process-num">Step 03</div>
+        <h3>We take it from there.</h3>
+        <p>Your crew shows up on schedule, sends photos when the job is done, and you pay online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="container">
+    <div class="mission-card reveal">
+      <div class="mission-image" role="img" aria-label="Gardener pruning a row of shrubs"></div>
+      <div class="mission-content">
+        <span class="label-tag">Built around people</span>
+        <h2>The same crew, every visit.</h2>
+        <p>Landscaping too often means missed visits and vague invoices. Greenline was built to fix that: a named crew, a schedule you can check, photos after every visit and a fixed price agreed up front.</p>
+        <a href="#quote" class="btn-pill-white">Get a Free Quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="reveal">
+        <span class="label-tag">FAQs</span>
+        <h2 style="margin-top: 16px;">Frequently<br/>asked questions.</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Are quotes really free?</span>
+            <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="faq-answer">Yes. Send the online form with a photo or two and we reply with a fixed price within one business day. Larger projects get a free on-site visit first.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do you offer seasonal contracts?</span>
+            <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="faq-answer">Yes. Most customers sign up for a season of weekly or bi-weekly maintenance, with spring and fall clean-ups included.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How much does weekly mowing cost?</span>
+            <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="faq-answer">It depends on the size of the yard. As a sample, small city lots start from $45 per visit. Your quote is fixed before the season starts.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Are you licensed and insured?</span>
+            <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="faq-answer">Yes. Every crew is fully insured, and we carry the licences required for the work we do. Certificates are available on request.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I pay?</span>
+            <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="faq-answer">Online by card or bank transfer after each visit or monthly, whichever you prefer. You get an emailed receipt every time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner reveal" id="quote">
+  <span class="label-tag" style="background: rgba(255,255,255,0.15); color: white;">Ready to begin?</span>
+  <h2 style="margin-top: 16px;">Get a free quote within a day.</h2>
+  <form class="quote-form" onsubmit="event.preventDefault(); document.getElementById('quote-done').classList.add('is-on');">
+    <input type="text" placeholder="Your name" required/>
+    <input type="email" placeholder="Email address" required/>
+    <select class="full" required>
+      <option value="">What do you need?</option>
+      <option>Weekly lawn care</option>
+      <option>Spring or fall clean-up</option>
+      <option>Garden design and planting</option>
+      <option>Patio or walkway</option>
+      <option>Something else</option>
+    </select>
+    <textarea class="full" rows="3" placeholder="Tell us about the yard (size, what bothers you, timing)"></textarea>
+    <button type="submit" class="btn-pill-white full">Request My Quote <span class="arrow">→</span></button>
+  </form>
+  <p class="quote-done" id="quote-done" role="status">Thanks. A fixed quote would arrive by email within one business day. (Demo only: nothing was sent.)</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-brand-logo">
+          <span class="logo-mark"></span>
+          Greenline
+        </a>
+        <p>Lawn care, gardens and patios, with online quotes and the same crew every visit.</p>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Stay in the loop</h4>
+        <form class="footer-newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Subscribed';">
+          <input type="email" placeholder="Email address" required/>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>Office &amp; Yard</h5>
+        <p>400 Example Road<br/>Mon to Sat, 7am to 6pm</p>
+        <p style="margin-top: 12px;"><a href="tel:+15550100129">(555) 010-0129</a><br/>hello@example.com</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Lawn Care</a></li>
+          <li><a href="#services">Garden Design</a></li>
+          <li><a href="#services">Patios</a></li>
+          <li><a href="#services">Clean-ups</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#listings">Projects</a></li>
+          <li><a href="#quote">Free Quote</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Google Reviews</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Greenline Landscaping.</span>
+      <span>Fully insured · Free quotes</span>
+    </div>
+    <p class="demo-note">Demo template by <a href="https://mgbah.dev">mgbah.dev</a>. Greenline is a fictional sample business: the people, reviews, prices and contact details on this page are placeholders.</p>
+  </div>
+</footer>
+
+
+<script>
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // Reveal + counters
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.counter').forEach(counter => {
+          if (counter.dataset.animated) return;
+          counter.dataset.animated = '1';
+          const target = parseInt(counter.dataset.target);
+          const duration = 1800;
+          const start = performance.now();
+          (function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.floor(target * eased);
+            if (progress < 1) requestAnimationFrame(step);
+            else counter.textContent = target;
+          })(performance.now());
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

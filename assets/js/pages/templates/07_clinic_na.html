@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Harbourline Physio &amp; Chiro | Book online</title>
+<meta name="description" content="Sample physiotherapy and chiropractic clinic website with online booking. Demo template." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<!-- Demo template by mgbah.dev. The business, people, reviews and prices on this page are fictional samples. -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: #FFFFFF;
+    color: #030303;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  :root {
+    --noir: #030303;
+    --burgundy: #963F36;
+    --burgundy-dark: #7d342c;
+    --cream: #FAF7F5;
+    --grey-blue: #F6F7F9;
+    --text-grey: #3B3B3B;
+    --whatsapp: #25D366;
+    --container: 1280px;
+    --space: clamp(70px, 10vw, 120px);
+  }
+
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 32px; }
+
+  h1, h2, h3, h4 {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+  h2 { font-size: clamp(28px, 4vw, 44px); }
+  h3 { font-size: clamp(20px, 2.5vw, 28px); }
+
+  /* ---------- ANNOUNCEMENT BAR ---------- */
+  .announce {
+    background: var(--noir);
+    color: white;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .announce strong { color: var(--burgundy); }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky; top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #eee;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 22px; font-family: 'Red Hat Display', sans-serif; }
+  .nav-logo-mark {
+    width: 28px; height: 28px;
+    background: var(--burgundy);
+    border-radius: 50%;
+    position: relative;
+  }
+  .nav-logo-mark::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px; height: 2px;
+    background: white;
+  }
+  .nav-logo-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px; height: 14px;
+    background: white;
+  }
+  .nav-links {
+    display: flex; gap: 28px; align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-link { color: var(--noir); transition: color 0.2s; }
+  .nav-link:hover { color: var(--burgundy); }
+  .nav-cta {
+    background: var(--burgundy);
+    color: white !important;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--burgundy-dark); }
+  .nav-burger { display: none; padding: 6px; flex-direction: column; gap: 4px; }
+  .nav-burger span { width: 22px; height: 2px; background: var(--noir); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: clamp(560px, 88vh, 760px);
+  }
+  .hero-text {
+    padding: 80px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: white;
+  }
+  .hero-text h1 { margin-bottom: 24px; }
+  .hero-text p {
+    color: var(--text-grey);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+  .hero-image {
+    background-image: url('https://images.pexels.com/photos/4506107/pexels-photo-4506107.jpeg?auto=compress&cs=tinysrgb&w=1400');
+    background-size: cover;
+    background-position: center;
+  }
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--burgundy);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+  }
+  .btn-pill:hover { background: var(--burgundy-dark); transform: translateY(-2px); }
+  .btn-pill-outline {
+    background: transparent;
+    color: var(--burgundy);
+    border: 2px solid var(--burgundy);
+  }
+  .btn-pill-outline:hover { background: var(--burgundy); color: white; }
+
+  /* Stats row */
+  .hero-stats {
+    display: flex; gap: 48px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #eee;
+  }
+  .hero-stat-num {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: var(--burgundy);
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .hero-stat-label {
+    font-size: 13px;
+    color: var(--text-grey);
+  }
+
+  /* ---------- SECTION HEADER ---------- */
+  .section-head { text-align: center; margin-bottom: 56px; }
+  .section-overline {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--burgundy);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .section-head p {
+    color: var(--text-grey);
+    max-width: 580px;
+    margin: 16px auto 0;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ---------- SERVICES PRICING ---------- */
+  .services-pricing {
+    background: var(--cream);
+    padding: var(--space) 0;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .service-card {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+  }
+  .service-card-duration {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--burgundy);
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .service-card h3 { margin-bottom: 12px; font-size: 22px; }
+  .service-card p {
+    font-size: 14px;
+    color: var(--text-grey);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .service-card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .service-card-price {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .service-card-price span { font-size: 12px; color: var(--text-grey); font-weight: 500; }
+  .btn-card {
+    background: var(--noir);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .btn-card:hover { background: var(--burgundy); }
+
+  /* ---------- TREATMENTS ---------- */
+  .treatments {
+    padding: var(--space) 0;
+    background: white;
+  }
+  .treatments-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .treatment-card {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: 16px;
+    cursor: pointer;
+  }
+  .treatment-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .treatment-card:hover img { transform: scale(1.05); }
+  .treatment-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(3,3,3,0.85));
+  }
+  .treatment-card-text {
+    position: absolute;
+    bottom: 32px; left: 32px; right: 32px;
+    z-index: 2;
+    color: white;
+  }
+  .treatment-card-text h3 { font-size: 22px; margin-bottom: 4px; }
+  .treatment-card-text p { font-size: 14px; opacity: 0.9; }
+  .treatments-other {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .treatments-other h4 {
+    font-size: 16px;
+    color: var(--text-grey);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .treatments-other-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 32px;
+  }
+  .treatment-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f4f4f4;
+    font-size: 15px;
+    transition: padding 0.2s;
+    cursor: pointer;
+  }
+  .treatment-item:hover { padding-left: 8px; color: var(--burgundy); }
+  .treatment-item .arrow { color: var(--burgundy); }
+
+  /* ---------- BEFORE & AFTER ---------- */
+  .before-after {
+    background: var(--burgundy);
+    color: white;
+    padding: var(--space) 0;
+  }
+  .before-after .section-head .section-overline { color: rgba(255,255,255,0.85); }
+  .ba-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .ba-card {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .ba-card img { width: 100%; height: 100%; object-fit: cover; }
+  .ba-tag {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: white;
+    color: var(--burgundy);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ba-caption {
+    text-align: center;
+    margin-bottom: 48px;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .ba-caption strong { font-weight: 600; }
+
+  /* ---------- ABOUT / TESTIMONIAL ---------- */
+  .doctor {
+    padding-bottom: var(--space);
+    background: white;
+  }
+  .doctor-image {
+    width: 100%;
+    height: clamp(360px, 60vh, 600px);
+    background-image: url('https://images.pexels.com/photos/7108318/pexels-photo-7108318.jpeg?auto=compress&cs=tinysrgb&w=1920');
+    background-size: cover;
+    background-position: center;
+  }
+  .doctor-content {
+    padding: var(--space) 32px 0;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 48px;
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+  .doctor-content h2 { margin-bottom: 16px; }
+  .doctor-content > div:first-child p { color: var(--text-grey); font-size: 16px; line-height: 1.7; }
+  .doctor-quote {
+    background: var(--cream);
+    padding: 40px;
+    border-radius: 16px;
+    position: relative;
+  }
+  .doctor-quote-text {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    color: var(--noir);
+  }
+  .doctor-quote-author {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .doctor-quote-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+  }
+  .doctor-quote-author strong { display: block; font-size: 15px; }
+  .doctor-quote-author span { font-size: 13px; color: var(--text-grey); }
+  .doctor-signature {
+    position: absolute;
+    bottom: 24px; right: 32px;
+    font-family: 'Red Hat Display', cursive;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--burgundy);
+    transform: rotate(-4deg);
+    opacity: 0.7;
+  }
+
+  /* ---------- BENEFITS ---------- */
+  .benefits {
+    background: var(--cream);
+    padding: var(--space) 0;
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .benefits-list h2 { margin-bottom: 32px; }
+  .benefit-item { padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .benefit-item:last-child { border-bottom: none; }
+  .benefit-item h4 { font-size: 18px; margin-bottom: 8px; }
+  .benefit-item p { font-size: 15px; color: var(--text-grey); line-height: 1.6; }
+  .benefits-image {
+    aspect-ratio: 4/5;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .benefits-image img { width: 100%; height: 100%; object-fit: cover; }
+  .benefits-cta {
+    text-align: center;
+    margin-top: 56px;
+    padding-top: 56px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+  .benefits-cta p {
+    margin-bottom: 16px;
+    font-size: 16px;
+    color: var(--text-grey);
+  }
+
+  /* ---------- CONTACT / LOCATIONS ---------- */
+  .locations {
+    padding: var(--space) 0;
+    background: white;
+  }
+  .locations-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .location-card {
+    background: var(--grey-blue);
+    padding: 32px;
+    border-radius: 16px;
+  }
+  .location-card h4 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .location-card h4 svg { width: 20px; height: 20px; color: var(--burgundy); }
+  .location-card-row {
+    display: flex; justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .location-card-row:last-child { border-bottom: none; }
+  .location-card-row span:first-child { color: var(--text-grey); }
+  .location-card-row span:last-child { font-weight: 600; }
+  .location-photo {
+    width: 100%;
+    height: 320px;
+    background-image: url('https://images.pexels.com/photos/7108319/pexels-photo-7108319.jpeg?auto=compress&cs=tinysrgb&w=1920');
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    position: relative;
+  }
+  .location-photo-overlay {
+    position: absolute;
+    bottom: 24px; left: 24px; right: 24px;
+    background: white;
+    padding: 20px 24px;
+    border-radius: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .location-photo-overlay h4 { font-size: 16px; margin-bottom: 4px; }
+  .location-photo-overlay span { font-size: 13px; color: var(--text-grey); }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    background: var(--noir);
+    color: white;
+    padding: 80px 0 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .footer-brand h3 { font-size: 28px; margin-bottom: 16px; }
+  .footer-brand p { font-size: 14px; opacity: 0.7; line-height: 1.7; max-width: 320px; }
+  .footer-col h5 {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.6;
+    font-weight: 600;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { font-size: 14px; margin-bottom: 8px; opacity: 0.85; }
+  .footer-col li a:hover { opacity: 1; color: var(--burgundy); }
+  .footer-newsletter input {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    padding: 14px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .footer-newsletter input::placeholder { color: rgba(255,255,255,0.5); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 13px;
+    opacity: 0.6;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.2, 0, 0, 1), transform 0.9s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Counter animation */
+  .counter { display: inline-block; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { min-height: 400px; order: -1; }
+    .hero-text { padding: 60px 32px; }
+    .doctor-content { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; gap: 32px; }
+    .benefits-image { aspect-ratio: 16/10; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links .nav-link { display: none; }
+    .nav-cta { display: none; }
+    .nav-burger { display: flex; }
+    .container { padding: 0 20px; }
+    .nav { padding: 12px 20px; }
+    .services-grid, .treatments-grid, .ba-pair, .locations-grid { grid-template-columns: 1fr; }
+    .doctor-content { grid-template-columns: 1fr; gap: 24px; }
+    .benefits-grid { grid-template-columns: 1fr; gap: 24px; }
+    .treatments-other-list { grid-template-columns: 1fr; gap: 12px; }
+    .location-photo { height: clamp(200px, 50vw, 300px); }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  :root {
+    --burgundy: #2E6E68;
+    --burgundy-dark: #245853;
+    --cream: #F3F7F6;
+    --grey-blue: #EEF3F2;
+  }
+  /* ---------- VARIANT: BOOKING WIDGET ---------- */
+  .booking { background: var(--cream); padding: var(--space) 0; }
+  .booking-card {
+    background: white; border-radius: 20px; padding: clamp(24px, 4vw, 48px);
+    max-width: 880px; margin: 0 auto; box-shadow: 0 12px 40px rgba(0,0,0,0.05);
+  }
+  .booking-step { margin-bottom: 28px; }
+  .booking-step h4 { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-grey); margin-bottom: 12px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    border: 1.5px solid #e4e4e4; border-radius: 999px; padding: 10px 18px;
+    font-size: 14px; font-weight: 500; transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+  .chip:hover { border-color: var(--burgundy); }
+  .chip.is-on { background: var(--burgundy); border-color: var(--burgundy); color: white; }
+  .chip:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+  .booking-summary {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding-top: 24px; border-top: 1px solid #f0f0f0; font-size: 15px; color: var(--text-grey);
+  }
+  .booking-summary strong { color: var(--noir); }
+  .booking-done { display: none; margin-top: 16px; padding: 16px 20px; border-radius: 12px; background: var(--cream); font-size: 14px; }
+  .booking-done.is-on { display: block; }
+
+  /* ---------- VARIANT: FIRST VISIT STEPS ---------- */
+  .steps { background: var(--burgundy); color: white; padding: var(--space) 0; }
+  .steps .section-head .section-overline { color: rgba(255,255,255,0.85); }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 32px; }
+  .step-num { font-family: 'Red Hat Display', sans-serif; font-size: 40px; font-weight: 700; opacity: 0.5; margin-bottom: 12px; }
+  .step-card h3 { font-size: 21px; margin-bottom: 10px; }
+  .step-card p { font-size: 15px; opacity: 0.88; line-height: 1.65; }
+
+  /* ---------- VARIANT: DEMO NOTE ---------- */
+  .demo-note { margin-top: 20px; font-size: 12px; opacity: 0.55; line-height: 1.6; }
+  .demo-note a { text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .booking-summary { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">
+  New patients: <strong>initial assessments</strong> available this week. <a href="#book" style="text-decoration:underline;">Book online</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-mark"></span>
+    Harbourline
+  </a>
+  <div class="nav-links">
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#locations" class="nav-link">Visit</a>
+    <a href="#book" class="nav-cta">Book Online</a>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Move better,<br/>hurt less.</h1>
+    <p>Physiotherapy, chiropractic and massage under one roof. See open times and book your first visit online in under a minute, any time of day.</p>
+    <a href="#book" class="btn-pill">See Open Times</a>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num"><span class="counter" data-target="2840">0</span>+</div>
+        <div class="hero-stat-label">Visits booked online last year</div>
+      </div>
+      <div>
+        <div class="hero-stat-num"><span class="counter" data-target="6">0</span></div>
+        <div class="hero-stat-label">Days a week, early and late slots</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image" role="img" aria-label="Physiotherapist assessing a patient’s back"></div>
+</section>
+
+<!-- SERVICES PRICING -->
+<section class="services-pricing" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-overline">Services &amp; Fees</span>
+      <h2>Clear fees,<br/>no surprises.</h2>
+      <p>Every fee is listed before you book. Receipts are emailed after each visit so you can claim from your extended health plan.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <span class="service-card-duration">60 min</span>
+        <h3>Initial Physio Assessment</h3>
+        <p>A full assessment of how you move, a clear diagnosis, and your first treatment in the same visit.</p>
+        <div class="service-card-footer">
+          <div class="service-card-price">$95 <span>per visit</span></div>
+          <a href="#book" class="btn-card">Book Now</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <span class="service-card-duration">30 min</span>
+        <h3>Follow-up Treatment</h3>
+        <p>Hands-on treatment and a home exercise plan that builds on your last session.</p>
+        <div class="service-card-footer">
+          <div class="service-card-price">$75 <span>per visit</span></div>
+          <a href="#book" class="btn-card">Book Now</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <span class="service-card-duration">20 min</span>
+        <h3>Chiropractic Adjustment</h3>
+        <p>Assessment and adjustment for back, neck and joint pain, with posture advice to take home.</p>
+        <div class="service-card-footer">
+          <div class="service-card-price">$60 <span>per visit</span></div>
+          <a href="#book" class="btn-card">Book Now</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <span class="service-card-duration">60 min</span>
+        <h3>Registered Massage Therapy</h3>
+        <p>Deep tissue or relaxation massage. 30, 60 and 90 minute options available.</p>
+        <div class="service-card-footer">
+          <div class="service-card-price">$110 <span>per hour</span></div>
+          <a href="#book" class="btn-card">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book" style="background: white;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-overline">Book Online</span>
+      <h2>Pick a time in under a minute.</h2>
+      <p>Choose a service, a day and a time. You get a confirmation email straight away and a reminder the day before.</p>
+    </div>
+    <div class="booking-card reveal">
+      <div class="booking-step">
+        <h4>1. Service</h4>
+        <div class="chips">
+          <button type="button" class="chip" data-group="service" data-value="Initial assessment">Initial assessment</button>
+          <button type="button" class="chip" data-group="service" data-value="Follow-up">Follow-up</button>
+          <button type="button" class="chip" data-group="service" data-value="Chiropractic">Chiropractic</button>
+          <button type="button" class="chip" data-group="service" data-value="Massage (60 min)">Massage (60 min)</button>
+        </div>
+      </div>
+      <div class="booking-step">
+        <h4>2. Day</h4>
+        <div class="chips" id="bk-days"></div>
+      </div>
+      <div class="booking-step">
+        <h4>3. Time</h4>
+        <div class="chips" id="bk-times">
+          <button type="button" class="chip" data-group="time" data-value="9:00 am">9:00 am</button>
+          <button type="button" class="chip" data-group="time" data-value="10:00 am">10:00 am</button>
+          <button type="button" class="chip" data-group="time" data-value="11:30 am">11:30 am</button>
+          <button type="button" class="chip" data-group="time" data-value="1:30 pm">1:30 pm</button>
+          <button type="button" class="chip" data-group="time" data-value="2:30 pm">2:30 pm</button>
+          <button type="button" class="chip" data-group="time" data-value="4:00 pm">4:00 pm</button>
+          <button type="button" class="chip" data-group="time" data-value="5:00 pm">5:00 pm</button>
+          <button type="button" class="chip" data-group="time" data-value="6:00 pm">6:00 pm</button>
+        </div>
+      </div>
+      <div class="booking-summary">
+        <span id="bk-summary">Pick a service, a day and a time.</span>
+        <button type="button" class="btn-pill" id="bk-confirm">Request This Time</button>
+      </div>
+      <div class="booking-done" id="bk-done" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section class="treatments" style="background: var(--cream);">
+  <div class="container">
+    <div class="section-head reveal" style="text-align: left; max-width: 720px;">
+      <span class="section-overline">What We Treat</span>
+      <h2>Care for the way you actually move.</h2>
+      <p style="margin-left: 0;">From sports injuries to desk-job stiffness, every plan is built around your goals and your schedule.</p>
+    </div>
+    <div class="treatments-grid reveal">
+      <div class="treatment-card">
+        <img src="https://images.pexels.com/photos/4506112/pexels-photo-4506112.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Patient doing a guided dumbbell exercise with a physiotherapist" loading="lazy"/>
+        <div class="treatment-card-text">
+          <h3>Rehab &amp; Strength</h3>
+          <p>Guided exercise to get you back to full strength.</p>
+        </div>
+      </div>
+      <div class="treatment-card">
+        <img src="https://images.pexels.com/photos/4506072/pexels-photo-4506072.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Physiotherapist working on a patient’s shoulder mobility" loading="lazy"/>
+        <div class="treatment-card-text">
+          <h3>Neck &amp; Shoulder</h3>
+          <p>Relief for stiffness, tension and limited range.</p>
+        </div>
+      </div>
+    </div>
+    <div class="treatments-other reveal">
+      <h4>Other services we offer</h4>
+      <div class="treatments-other-list">
+        <div class="treatment-item"><span>Sports Injury Rehab</span><span class="arrow">→</span></div>
+        <div class="treatment-item"><span>Post-surgical Rehab</span><span class="arrow">→</span></div>
+        <div class="treatment-item"><span>Back &amp; Neck Pain</span><span class="arrow">→</span></div>
+        <div class="treatment-item"><span>Headaches &amp; Jaw Pain</span><span class="arrow">→</span></div>
+        <div class="treatment-item"><span>Custom Orthotics</span><span class="arrow">→</span></div>
+        <div class="treatment-item"><span>Workplace Injury Care</span><span class="arrow">→</span></div>
+        <div class="treatment-item"><span>Motor Vehicle Accident Care</span><span class="arrow">→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST VISIT -->
+<section class="steps">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-overline">Your First Visit</span>
+      <h2>Three steps, no guesswork.</h2>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Book online</h3>
+        <p>Pick a service and a time that suits you. Your confirmation and intake form arrive by email.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Assessment</h3>
+        <p>We listen first, then assess how you move and explain what we find in plain language.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Your plan</h3>
+        <p>You leave with a treatment plan, home exercises, and your next visit booked if you need one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="doctor" id="about">
+  <div class="doctor-image" role="img" aria-label="Bright clinic reception desk"></div>
+  <div class="doctor-content reveal">
+    <div>
+      <span class="section-overline">Meet The Team</span>
+      <h2>Care that starts with listening.</h2>
+      <p>Our physiotherapists, chiropractor and massage therapists work as one team, so your care stays joined up from the first visit to the last. Every visit ends with a clear next step.</p>
+    </div>
+    <div class="doctor-quote">
+      <p class="doctor-quote-text">"I booked at 11pm on a Sunday, got a reminder the day before, and walked out of my first visit with a plan that actually worked. My back hasn’t felt this good in years."</p>
+      <div class="doctor-quote-author">
+        <div class="doctor-quote-avatar" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80&auto=format&fit=crop');"></div>
+        <div>
+          <strong>Sarah M.</strong>
+          <span>Sample patient review</span>
+        </div>
+      </div>
+      <div class="doctor-signature">The Harbourline Team</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container">
+    <div class="benefits-grid">
+      <div class="benefits-list reveal">
+        <span class="section-overline">Why Harbourline</span>
+        <h2>Hands-on care,<br/>built around you.</h2>
+        <div style="margin-top: 32px;">
+          <div class="benefit-item">
+            <h4>Book any time</h4>
+            <p>Online booking runs around the clock, with reminders that cut no-shows and save you a phone call.</p>
+          </div>
+          <div class="benefit-item">
+            <h4>Direct billing</h4>
+            <p>We bill most extended health plans directly, so you only pay what your plan does not cover.</p>
+          </div>
+          <div class="benefit-item">
+            <h4>Early and late slots</h4>
+            <p>Appointments from 7am on weekdays and on Saturdays, for people who cannot miss work.</p>
+          </div>
+        </div>
+      </div>
+      <div class="benefits-image reveal">
+        <img src="https://images.pexels.com/photos/4506111/pexels-photo-4506111.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Physiotherapist treating a patient’s lower back" loading="lazy"/>
+      </div>
+    </div>
+    <div class="benefits-cta reveal">
+      <p>Not sure which service you need? Book an initial assessment and we will point you in the right direction.</p>
+      <a href="#book" class="btn-pill">Book Online</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations" id="locations">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-overline">Visit Us</span>
+      <h2>Easy to find, easy to park.</h2>
+    </div>
+    <div class="locations-grid reveal">
+      <div class="location-card">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Opening Hours
+        </h4>
+        <div class="location-card-row"><span>Monday to Friday</span><span>7:00am to 8:00pm</span></div>
+        <div class="location-card-row"><span>Saturday</span><span>8:00am to 3:00pm</span></div>
+        <div class="location-card-row"><span>Sunday</span><span>Closed</span></div>
+      </div>
+      <div class="location-card">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Contact
+        </h4>
+        <div class="location-card-row"><span>Address</span><span>100 Example Street, Suite 2</span></div>
+        <div class="location-card-row"><span>Phone</span><span><a href="tel:+15550100142">(555) 010-0142</a></span></div>
+        <div class="location-card-row"><span>Email</span><span>hello@example.com</span></div>
+      </div>
+    </div>
+    <div class="location-photo reveal" role="img" aria-label="Patients in a consultation room">
+      <div class="location-photo-overlay">
+        <div>
+          <h4>Free parking on site</h4>
+          <span>Ground floor, step-free access</span>
+        </div>
+        <a href="#book" class="btn-pill" style="padding: 12px 24px; font-size: 12px;">Book Online</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Harbourline</h3>
+        <p>Physiotherapy, chiropractic and massage therapy, with online booking and direct billing to most extended health plans.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Physiotherapy</a></li>
+          <li><a href="#services">Chiropractic</a></li>
+          <li><a href="#services">Massage Therapy</a></li>
+          <li><a href="#services">Sports Rehab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Hours</h5>
+        <ul>
+          <li>Mon to Fri: 7am to 8pm</li>
+          <li>Sat: 8am to 3pm</li>
+          <li>Sun: Closed</li>
+        </ul>
+      </div>
+      <div class="footer-col footer-newsletter">
+        <h5>Stay in touch</h5>
+        <ul>
+          <li>Seasonal tips and new appointment times, once a month.</li>
+        </ul>
+        <input type="email" placeholder="Your email address" />
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Harbourline.</span>
+      <div>Direct billing · Visa · Mastercard · Debit</div>
+    </div>
+    <p class="demo-note">Demo template by <a href="https://mgbah.dev">mgbah.dev</a>. Harbourline is a fictional sample business: the people, reviews, prices and contact details on this page are placeholders.</p>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll + counters (unchanged from the base template)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      entry.target.querySelectorAll('.counter').forEach(counter => {
+        if (counter.dataset.animated) return;
+        counter.dataset.animated = '1';
+        const target = parseInt(counter.dataset.target);
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / 1800, 1);
+          counter.textContent = Math.floor(target * (1 - Math.pow(1 - progress, 3))).toLocaleString();
+          if (progress < 1) requestAnimationFrame(step);
+          else counter.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(step);
+      });
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .hero-stats').forEach(el => observer.observe(el));
+
+  // Demo booking widget: nothing is sent anywhere.
+  (function () {
+    const CLOSED = [0]; // weekdays the business is closed (0 = Sunday)
+    const pick = { service: null, day: null, time: null };
+    const daysEl = document.getElementById('bk-days');
+    const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    const d = new Date();
+    let added = 0;
+    while (added < 6) {
+      d.setDate(d.getDate() + 1);
+      if (CLOSED.includes(d.getDay())) continue;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.group = 'day';
+      b.dataset.value = fmt.format(d); b.textContent = fmt.format(d);
+      daysEl.appendChild(b); added++;
+    }
+    // A few slots shown as taken so the grid looks like a real diary.
+    const taken = ['9:00 am', '1:30 pm', '4:00 pm'];
+    document.querySelectorAll('#bk-times .chip').forEach(b => { if (taken.includes(b.dataset.value)) b.disabled = true; });
+
+    const summary = document.getElementById('bk-summary');
+    const confirm = document.getElementById('bk-confirm');
+    const done = document.getElementById('bk-done');
+    function render() {
+      const parts = [pick.service, pick.day, pick.time].filter(Boolean);
+      summary.innerHTML = parts.length ? '<strong>' + parts.join(' &middot; ') + '</strong>' : 'Pick a service, a day and a time.';
+      confirm.disabled = parts.length < 3;
+      confirm.style.opacity = parts.length < 3 ? 0.5 : 1;
+    }
+    document.querySelector('.booking-card').addEventListener('click', e => {
+      const b = e.target.closest('.chip');
+      if (!b || b.disabled) return;
+      document.querySelectorAll('.chip[data-group="' + b.dataset.group + '"]').forEach(x => x.classList.remove('is-on'));
+      b.classList.add('is-on');
+      pick[b.dataset.group] = b.dataset.value;
+      done.classList.remove('is-on');
+      render();
+    });
+    confirm.addEventListener('click', () => {
+      if (confirm.disabled) return;
+      done.innerHTML = 'Request received for <strong>' + [pick.service, pick.day, pick.time].join(', ') + '</strong>. A confirmation email and a reminder the day before would go out here. (Demo only: no booking is made.)';
+      done.classList.add('is-on');
+    });
+    render();
+  })();
+</script>
+
+</body>
+</html>
