@@ -59,4 +59,14 @@ export const TEMPLATES_DATA = [
     file:        '/assets/js/pages/templates/06_realestate_slatecourt.html',
     accentColor: '#4A7C1F',
   },
+  {
+    slug:        'medical-lab',
+    name:        'Nova Labs',
+    business:    'Nova Labs & Diagnosis',
+    niche:       'Medical Laboratory',
+    category:    'Healthcare',
+    description: 'Editorial template for diagnostic labs. Photo-led hero, test index with turnaround times, campaign section, and WhatsApp booking.',
+    file:        '/assets/js/pages/templates/12_lab_nova.html',
+    accentColor: '#1B3550',
+  },
 ];

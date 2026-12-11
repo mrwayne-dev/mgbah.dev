@@ -6,6 +6,7 @@ $map = [
     'dental'           => '04_dental_smileco.html',
     'school'           => '05_school_greenfield.html',
     'real-estate'      => '06_realestate_slatecourt.html',
+    'medical-lab'      => '12_lab_nova.html',
     // Unlisted North American sample variants (not in templates.js), linked from outreach only.
     'clinic'           => '07_clinic_na.html',
     'salon'            => '08_salon_na.html',
