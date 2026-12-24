@@ -1,6 +1,6 @@
 <?php
 /**
- * rate_limit.php — File-based rate limiter
+ * rate_limit.php: File-based rate limiter
  * Keyed by hashed IP. Stores timestamps in a temp file.
  * Calls jsonError(429) and exits if limit is exceeded.
  * Requires responses.php to be loaded before calling checkRateLimit().

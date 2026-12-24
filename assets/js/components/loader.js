@@ -1,5 +1,5 @@
 /**
- * loader.js — Page transition loader
+ * loader.js: Page transition loader
  * Displays a centered logo + CSS spinning ring overlay during route changes.
  */
 

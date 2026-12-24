@@ -1,9 +1,9 @@
 <?php
 /**
- * mailer.php — PHPMailer wrapper
- * createMailer()          — configured PHPMailer instance (shared connection)
- * sendAdminNotification() — notification to both admin addresses (ADMIN_MAIL + ADMIN_MAIL_PERSONAL)
- * sendAutoReply()         — confirmation email to the person who submitted the form
+ * mailer.php: PHPMailer wrapper
+ * createMailer(): configured PHPMailer instance (shared connection)
+ * sendAdminNotification(): notification to both admin addresses (ADMIN_MAIL + ADMIN_MAIL_PERSONAL)
+ * sendAutoReply(): confirmation email to the person who submitted the form
  */
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -22,7 +22,7 @@ function createMailer(): PHPMailer {
     $mail->CharSet       = 'UTF-8';
     // Reuse the same TCP/TLS connection for every send() call on this instance
     $mail->SMTPKeepAlive = true;
-    // Hard cap per SMTP operation — failsafe if flush-before-send doesn't work
+    // Hard cap per SMTP operation, failsafe if flush-before-send doesn't work
     $mail->Timeout       = 10;
 
     $fromAddress = getenv('SMTP_FROM') ?: getenv('SMTP_USER');
@@ -49,7 +49,7 @@ function sendAdminNotification(PHPMailer $mail, string $name, string $email, str
     }
     $mail->addReplyTo($email, $name);
 
-    $mail->Subject = "New contact from {$name} — mgbah.dev";
+    $mail->Subject = "New contact from {$name} | mgbah.dev";
     $mail->Body    = buildContactNotification($name, $email, $message);
     $mail->AltBody = "From: {$name} <{$email}>\n\n{$message}";
 
@@ -71,9 +71,9 @@ function sendAutoReply(PHPMailer $mail, string $name, string $email): void {
 
     $mail->addAddress($email, $name);
 
-    $mail->Subject = "Got your message — I'll be in touch";
+    $mail->Subject = "Got your message. I'll be in touch";
     $mail->Body    = $html;
-    $mail->AltBody = "Hi {$name},\n\nThanks for reaching out. I've received your message and will get back to you shortly.\n\n— Michael Mgbah\nmichael@mgbah.dev";
+    $mail->AltBody = "Hi {$name},\n\nThanks for reaching out. I've received your message and will get back to you shortly.\n\nMichael Mgbah\nmichael@mgbah.dev";
 
     $mail->send();
     $mail->clearAllRecipients();

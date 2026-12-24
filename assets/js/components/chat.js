@@ -1,8 +1,8 @@
 /**
- * chat.js — Floating Action Button (FAB)
+ * chat.js: Floating Action Button (FAB)
  * Single trigger button (bottom-right) → two options:
- *   • Hire Me       → wa.me pre-filled link (new tab)
- *   • Start a Chat  → opens Smartsupp live chat
+ *   Hire Me       → wa.me pre-filled link (new tab)
+ *   Start a Chat  → opens Smartsupp live chat
  */
 
 export function initChat() {

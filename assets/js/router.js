@@ -1,5 +1,5 @@
 /**
- * router.js — Vanilla SPA router using History API
+ * router.js: Vanilla SPA router using History API
  * Intercepts internal link clicks, swaps page content, handles back/forward.
  */
 
@@ -8,13 +8,18 @@ import { destroyParticles } from './components/particles.js';
 import { showLoader, hideLoader } from './components/loader.js';
 
 const META = {
-  '/':           { title: 'Michael Mgbah, Backend Developer & Entrepreneur', desc: 'CEO of Lymora. Building products that solve real problems.' },
-  '/about':      { title: 'About',     desc: 'The story behind the developer.' },
-  '/projects':   { title: 'Projects',  desc: 'Selected work in web development and product.' },
-  '/services':   { title: 'Services',  desc: 'Backend development, API design, database architecture, and product consulting.' },
-  '/lymora':     { title: 'Lymora',    desc: 'The company I built. Academic operating system.' },
-  '/contact':    { title: 'Contact',   desc: 'Book a call or send a message.' },
-  '/templates':  { title: 'Templates', desc: 'Bespoke landing page templates for different industries.' },
+  '/':           { title: 'Michael Mgbah, Full Stack Developer', desc: 'Full stack developer in Port Harcourt and founder of Lymora. I build websites and the platforms businesses run on.' },
+  '/about':      { title: 'About | Michael Mgbah', desc: 'The story behind the developer.' },
+  '/projects':   { title: 'Projects | Michael Mgbah', desc: 'Six featured projects, each told as a story.' },
+  '/services':   { title: 'Services | Michael Mgbah', desc: 'Websites and platforms first. Then brands, flyers and video.' },
+  '/lymora':     { title: 'Lymora | Michael Mgbah', desc: 'The company I started in January 2024. We build for Nigerian students. Exam prep is live, and an editor for student projects is in the works.' },
+  '/contact':    { title: 'Contact | Michael Mgbah', desc: 'Write to me, book 30 minutes, or send a WhatsApp message. Michael Mgbah, full stack developer in Port Harcourt.' },
+  '/templates':  { title: 'Templates | Michael Mgbah', desc: 'Type your business name and see it on a real website. Hotels, law firms, dentists, schools, property and labs.' },
+};
+
+// Pages that moved. The server answers the same paths with a 301 (.htaccess).
+const REDIRECTS = {
+  '/projects/lymora-housing': '/lymora',
 };
 
 export class Router {
@@ -46,18 +51,31 @@ export class Router {
   }
 
   async navigate(path, pushState = true) {
-    // Normalise path — strip trailing slash except for root
+    // Normalise path: strip trailing slash except for root
     const normPath = path.length > 1 ? path.replace(/\/$/, '') : path;
+
+    const movedTo = REDIRECTS[normPath];
+    if (movedTo) {
+      history[pushState ? 'pushState' : 'replaceState']({}, '', movedTo);
+      return this.navigate(movedTo, false);
+    }
     let route = this.routes[normPath];
 
     // Dynamic case study routes: /projects/:slug
     if (!route && /^\/projects\/[^/]+$/.test(normPath)) {
       const slug = normPath.split('/')[2];
       route = () =>
-        import('./pages/casestudy.js').then(mod => ({
-          render: () => mod.render(slug),
-          init:   () => mod.init(slug),
-        }));
+        // Featured projects are told as stories; the rest keep the plain page.
+        import('./pages/story.js')
+          .then(async mod => {
+            if (!mod.hasStory(slug)) return import('./pages/casestudy.js');
+            await mod.load(slug);
+            return mod;
+          })
+          .then(mod => ({
+            render: () => mod.render(slug),
+            init:   () => mod.init(slug),
+          }));
     }
 
     // Dynamic design study routes: /designs/:slug
@@ -147,7 +165,11 @@ export class Router {
   }
 
   _updateMeta(path) {
-    // Case study pages update their own title in init() — set a generic placeholder here
+    const url = window.location.origin + path;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+
+    // Case study pages update their own title in init(), set a generic placeholder here
     if (/^\/projects\/[^/]+$/.test(path)) {
       document.title = 'Project | Michael Mgbah';
       const desc = document.querySelector('meta[name="description"]');

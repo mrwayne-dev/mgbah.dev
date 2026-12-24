@@ -1,295 +1,187 @@
 /**
- * contact.js — Contact page
- * Sections: Header → Two-column (info + Cal.com) → Contact form
- * Form: client-side validation → fetch POST → success/error states
+ * contact.js: Contact page
+ * The form is a letter: fill the gaps and send it, by email or on WhatsApp.
+ * Under it, the other three ways to reach me and where else I am.
  */
 
 import { showToast } from '../components/toast.js';
 
-// ── Validation helpers ────────────────────────────────────────────────────
+const EMAIL = 'michael@mgbah.dev';
+const NEEDS = ['a website', 'a platform', 'a brand or a flyer', 'a video', 'something else'];
 
-function isValidEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
+const isValidEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+const escape = text => { const s = document.createElement('span'); s.textContent = text; return s.innerHTML; };
 
-// ── Render ────────────────────────────────────────────────────────────────
+const SOCIAL = [
+  ['X', '@_mgbah', 'https://x.com/_mgbah'],
+  ['Instagram', '@_mgbah', 'https://www.instagram.com/_mgbah/'],
+  ['GitHub', 'mrwayne-dev', 'https://github.com/mrwayne-dev'],
+];
 
 export function render() {
   return `
-    <section class="page-container" aria-label="Contact">
-
-      <!-- Header -->
-      <header style="padding-top: var(--space-xl); margin-bottom: var(--space-xl);">
-        <p class="section-label fade-in">• Let&rsquo;s Talk</p>
-        <h1
-          style="font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
-                 letter-spacing: -0.03em; line-height: 1.05;"
-          class="fade-up"
-        >Start a conversation.</h1>
+    <article class="ct" aria-label="Contact">
+      <header class="sv-head container">
+        <h1 class="sv-title">Tell me about&nbsp;it.</h1>
+        <p class="sv-lead">What you want built, what&rsquo;s broken, or the thing you&rsquo;ve been putting off since January.</p>
+        <p class="ct-now"><span aria-hidden="true"></span>Available for new projects. <em data-clock></em></p>
       </header>
 
-      <!-- Two-column: info + Cal.com -->
-      <div class="contact-layout">
-
-        <!-- Left — availability, email, socials -->
-        <div class="contact-info fade-up">
-          <div class="contact-info__availability">
-            <span class="contact-info__dot" aria-hidden="true"></span>
-            Available for new projects
-          </div>
-
-          <p class="contact-info__body">
-            I work with founders and small teams who need backend engineering
-            done properly: APIs, databases, full-stack builds. If the
-            problem is worth solving, I want to hear about it.
+      <section class="letter" id="contact-form-section" aria-label="Write to me">
+        <form id="contact-form" class="letter__in" novalidate>
+          <p>Hi Michael,</p>
+          <p>
+            I&rsquo;m <input class="gap" type="text" id="contact-name" name="name" placeholder="your name" aria-label="Your name" autocomplete="name" maxlength="60" spellcheck="false" required>
+            and I need <span class="gap-pick"><select class="gap" id="contact-need" aria-label="What you need">${NEEDS.map(n => `<option>${n}</option>`).join('')}</select><i class="ph ph-caret-down" aria-hidden="true"></i></span>.
           </p>
-
-          <a
-            href="mailto:michael@mgbah.dev"
-            class="contact-info__email"
-            aria-label="Email Michael at michael@mgbah.dev"
-          >michael@mgbah.dev</a>
-
-          <nav class="contact-social" aria-label="Social links">
-            <a
-              href="https://x.com/_mgbah"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-social__link"
-              aria-label="Michael on X (Twitter)"
-            ><i class="ph ph-x-logo" aria-hidden="true"></i></a>
-
-            <a
-              href="https://github.com/mrwayne-dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-social__link"
-              aria-label="Michael on GitHub"
-            ><i class="ph ph-github-logo" aria-hidden="true"></i></a>
-
-            <a
-              href="https://www.instagram.com/_mgbah/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-social__link"
-              aria-label="Michael on Instagram"
-            ><i class="ph ph-instagram-logo" aria-hidden="true"></i></a>
-          </nav>
-        </div>
-
-        <!-- Right — Cal.com embed -->
-        <div class="cal-embed-wrapper fade-up">
-          <p class="cal-embed-wrapper__label">• Book a call</p>
-          <h2 class="cal-embed-wrapper__heading">30 minutes. No agenda needed.</h2>
-          <p class="cal-embed-wrapper__desc">
-            Pick a time that works for you. We&rsquo;ll talk about your project,
-            your stack, or whatever you&rsquo;re building.
-          </p>
-          <button
-            class="btn btn-primary"
-            data-cal-namespace="30min"
-            data-cal-link="mgbah/30min"
-            data-cal-config='{"theme":"dark"}'
-            aria-label="Book a 30-minute call with Michael"
-            style="align-self: flex-start;"
-          >Book a Call</button>
-        </div>
-
-      </div>
-
-      <!-- Contact form -->
-      <div class="contact-form" id="contact-form-section">
-        <h2 class="contact-form__heading">Or send a message</h2>
-
-        <form id="contact-form" novalidate aria-label="Contact form">
-          <div class="form-fields form-fields--row">
-            <div class="form-field">
-              <label for="contact-name">Name</label>
-              <input
-                type="text"
-                id="contact-name"
-                name="name"
-                placeholder="Your name"
-                autocomplete="name"
-                required
-              >
-            </div>
-            <div class="form-field">
-              <label for="contact-email">Email</label>
-              <input
-                type="email"
-                id="contact-email"
-                name="email"
-                placeholder="your@email.com"
-                autocomplete="email"
-                required
-              >
-            </div>
+          <textarea class="gap gap--long" id="contact-message" name="message" rows="1" placeholder="Tell it like you&rsquo;d tell a friend." aria-label="Your message" required></textarea>
+          <p>Write back to <input class="gap" type="email" id="contact-email" name="email" placeholder="your email" aria-label="Your email address" autocomplete="email" inputmode="email" spellcheck="false" required></p>
+          <div class="letter__error" id="form-error" role="alert"></div>
+          <div class="letter__send">
+            <button type="submit" class="ch-link" id="form-submit">Send it</button>
+            <a class="ch-link ch-link--line" id="letter-whatsapp" target="_blank" rel="noopener" hidden>Send it on WhatsApp</a>
           </div>
-
-          <div class="form-fields">
-            <div class="form-field">
-              <label for="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows="6"
-                placeholder="What are you working on?"
-                required
-              ></textarea>
-            </div>
-          </div>
-
-          <div class="form-feedback form-feedback--error" id="form-error" role="alert" aria-live="polite"></div>
-
-          <button type="submit" class="btn btn-primary" id="form-submit">
-            Send Message
-          </button>
         </form>
-      </div>
+        <div class="letter__in letter__sent" id="contact-success" tabindex="-1" hidden></div>
+      </section>
 
-      <!-- Success state — shown after form submit -->
-      <div class="contact-success" id="contact-success" aria-live="polite">
-        <div class="contact-success__icon" aria-hidden="true">
-          <i class="ph ph-check-circle"></i>
+      <section class="ways" aria-label="Other ways to reach me">
+        <button type="button" class="way way--call" data-cal-namespace="30min" data-cal-link="mgbah/30min" data-cal-config='{"theme":"dark"}'>
+          <b>Book 30 minutes</b><span>Bring the messy version. You don&rsquo;t need a brief to talk to me.</span>
+        </button>
+        <a class="way way--wa" id="way-whatsapp" target="_blank" rel="noopener" hidden>
+          <b>WhatsApp</b><span>For when it&rsquo;s one question, or it&rsquo;s urgent.</span>
+        </a>
+        <div class="way way--mail">
+          <b><a href="mailto:${EMAIL}">${EMAIL}</a></b><span><button type="button" class="way__copy" data-copy>Copy the address</button></span>
         </div>
-        <h2 class="contact-success__heading">Message sent.</h2>
-        <p class="contact-success__text">
-          I&rsquo;ll get back to you shortly. Check your inbox for a confirmation.
-        </p>
-      </div>
+      </section>
 
-    </section>
-  `;
+      <section class="ct-else container" aria-label="Where else I am">
+        <h2 class="sv-h2">Where else I am</h2>
+        <div class="jobs">${SOCIAL.map(([name, handle, href]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${name}<span>${handle}</span></a>`).join('')}</div>
+      </section>
+    </article>`;
 }
 
-// ── Init ─────────────────────────────────────────────────────────────────
+/** My time, and how far that is from the visitor's. Lagos is an hour ahead of UTC all year. */
+function clock(el) {
+  const now = new Date();
+  const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
+  const apart = (60 + now.getTimezoneOffset()) / 60, h = Math.abs(apart);
+  const gap = `${h % 1 ? h.toFixed(h * 2 % 1 ? 2 : 1) : h} hour${h === 1 ? '' : 's'}`;
+  el.textContent = `It's ${time} in Port Harcourt${apart ? `, ${gap} ${apart > 0 ? 'ahead of' : 'behind'} you` : ', same as you'}.`;
+}
 
 export function init() {
-  const form       = document.getElementById('contact-form');
-  const submitBtn  = document.getElementById('form-submit');
-  const errorBox   = document.getElementById('form-error');
-  const successBox = document.getElementById('contact-success');
-  const formSection = document.getElementById('contact-form-section');
-
+  const form = document.getElementById('contact-form');
   if (!form) return;
+  const $ = id => document.getElementById(id);
+  const nameEl = $('contact-name'), emailEl = $('contact-email'), messageEl = $('contact-message'), needEl = $('contact-need');
+  const submitBtn = $('form-submit'), errorBox = $('form-error'), sent = $('contact-success');
+  const leaving = new AbortController();
+  window.addEventListener('routechange', () => leaving.abort(), { once: true });
 
-  // ── Form submit handler ────────────────────────────────────────────────
-  form.addEventListener('submit', async (e) => {
+  // The footer has a small message form too. One is enough here.
+  const footer = document.getElementById('site-footer');
+  footer?.classList.add('is-short');
+
+  const clockEl = document.querySelector('[data-clock]');
+  clock(clockEl);
+  const tick = setInterval(() => clock(clockEl), 20000);
+  leaving.signal.addEventListener('abort', () => { clearInterval(tick); footer?.classList.remove('is-short'); });
+
+  // ── The gaps grow with what's typed in them ──────────────────────────────
+  const ruler = document.createElement('span');
+  ruler.className = 'gap-ruler'; ruler.setAttribute('aria-hidden', 'true');
+  form.append(ruler);
+  const fit = () => {
+    const room = messageEl.clientWidth;
+    [nameEl, emailEl, needEl].forEach(el => {
+      ruler.textContent = el.value || el.placeholder;
+      const wide = Math.ceil(ruler.getBoundingClientRect().width) + 6;
+      el.style.width = `${wide}px`;
+      el.style.fontSize = wide > room ? `${Math.max(0.5, room / wide).toFixed(3)}em` : '';   // long ones shrink to fit the line
+    });
+    messageEl.style.height = 'auto';
+    messageEl.style.height = `${messageEl.scrollHeight}px`;
+  };
+
+  // ── The same letter, on WhatsApp ─────────────────────────────────────────
+  const number = window.WHATSAPP_NUMBER;
+  const wa = text => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  const need = () => (needEl.value === 'something else' ? 'something that isn\'t on your list' : needEl.value);
+  const letter = () => {
+    const who = nameEl.value.trim(), said = messageEl.value.trim();
+    return `Hi Michael, ${who ? `I'm ${who} and ` : ''}I need ${need()}.${said ? `\n\n${said}` : ''}`;
+  };
+  const update = () => { fit(); if (number) $('letter-whatsapp').href = wa(letter()); };
+  if (number) {
+    $('letter-whatsapp').hidden = false;
+    $('way-whatsapp').hidden = false;
+    $('way-whatsapp').href = wa('Hi Michael, ');
+  }
+  form.addEventListener('input', () => { clearError(); update(); });
+  window.addEventListener('resize', fit, { signal: leaving.signal });
+  document.fonts?.ready.then(fit);
+  update();
+
+  // ── Send ─────────────────────────────────────────────────────────────────
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-
-    const nameEl    = document.getElementById('contact-name');
-    const emailEl   = document.getElementById('contact-email');
-    const messageEl = document.getElementById('contact-message');
-
-    const name    = nameEl.value.trim();
-    const email   = emailEl.value.trim();
-    const message = messageEl.value.trim();
-
-    // Clear previous states
     clearError();
-    [nameEl, emailEl, messageEl].forEach(el => el.classList.remove('is-invalid'));
+    const name = nameEl.value.trim(), email = emailEl.value.trim(), message = messageEl.value.trim();
+    if (!name) return showError('Your name is missing.', nameEl);
+    if (!message) return showError('The letter is empty. Tell me what you need.', messageEl);
+    if (!email) return showError('I need an email address to write back to.', emailEl);
+    if (!isValidEmail(email)) return showError('That email address doesn\'t look complete. Check it once more.', emailEl);
 
-    // Client-side validation
-    if (!name) {
-      showError('Please enter your name.', nameEl);
-      return;
-    }
-    if (!email) {
-      showError('Please enter your email address.', emailEl);
-      return;
-    }
-    if (!isValidEmail(email)) {
-      showError('Please provide a valid email address.', emailEl);
-      return;
-    }
-    if (!message) {
-      showError('Please enter a message.', messageEl);
-      return;
-    }
-
-    // Loading state
     setLoading(true);
-
     try {
       const response = await fetch('/api/contact.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message: `I need ${need()}.\n\n${message}` }),
       });
-
-      // Guard: non-JSON or non-200 from server
-      const contentType = response.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        throw new Error('Unexpected server response.');
-      }
-
+      if (!(response.headers.get('content-type') || '').includes('application/json')) throw new Error('Unexpected server response.');
       const data = await response.json();
-
-      if (data.status === 'success') {
-        showToast("Message sent. I'll be in touch.", 'success');
-        showSuccess();
-      } else {
-        const msg = data.message || 'Something went wrong. Please try again.';
-        showError(msg);
-        showToast(msg, 'error');
-      }
+      if (data.status === 'success') showSent(name, email);
+      else showError(data.message || 'It didn\'t send. Try again, or use WhatsApp below.');
     } catch {
-      const msg = 'Unable to send message. Check your connection and try again.';
-      showError(msg);
-      showToast(msg, 'error');
+      showError('It didn\'t send. Check your connection and try again. Your letter is still here.');
     } finally {
       setLoading(false);
     }
   });
 
-  // ── Cal.com re-init on dynamically rendered buttons ────────────────────
+  document.querySelector('[data-copy]').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(EMAIL); b.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(document.querySelector('.way--mail a')); b.textContent = 'Selected, now copy it'; }
+    setTimeout(() => { b.textContent = 'Copy the address'; }, 2000);
+  });
+
   if (typeof Cal !== 'undefined' && Cal.ns?.['30min']) {
     Cal.ns['30min']('ui', { theme: 'dark', hideEventTypeDetails: false, layout: 'month_view' });
   }
 
-  // ── Scroll entrance animations ─────────────────────────────────────────
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
-
-  document.querySelectorAll('[aria-label="Contact"] .fade-up, [aria-label="Contact"] .fade-in')
-    .forEach(el => observer.observe(el));
-
-  // ── Helpers ───────────────────────────────────────────────────────────
-
-  function setLoading(loading) {
-    submitBtn.disabled = loading;
-    submitBtn.innerHTML = loading
-      ? '<span class="btn-spinner" aria-hidden="true"></span>Sending…'
-      : 'Send Message';
+  function setLoading(on) {
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? 'Sending…' : 'Send it';
   }
-
-  function showError(msg, fieldEl = null) {
+  function showError(msg, field) {
     errorBox.textContent = msg;
-    errorBox.classList.add('is-visible');
-    if (fieldEl) {
-      fieldEl.classList.add('is-invalid');
-      fieldEl.focus();
-    }
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
   }
-
   function clearError() {
     errorBox.textContent = '';
-    errorBox.classList.remove('is-visible');
+    [nameEl, emailEl, messageEl].forEach(el => el.removeAttribute('aria-invalid'));
   }
-
-  function showSuccess() {
-    formSection.style.display = 'none';
-    successBox.classList.add('is-visible');
-    successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function showSent(name, email) {
+    sent.innerHTML = `<p>Got it, ${escape(name)}.</p><p>I&rsquo;ll write back to ${escape(email)}. A confirmation should already be in your inbox, so check your spam if you don&rsquo;t see it.</p>`;
+    form.hidden = true; sent.hidden = false;
+    sent.focus({ preventScroll: true });
+    sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('Your letter is on its way to me.', 'success');
   }
 }

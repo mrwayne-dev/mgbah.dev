@@ -1,28 +1,186 @@
 /**
- * projects.js — Central project data
- * Single source of truth used by projects.js, home.js, casestudy.js, and designstudy.js.
+ * projects.js: Central project data
+ * Single source of truth used by work-deck.js, projects.js, casestudy.js, and designstudy.js.
+ *
+ * SHOWCASE (bottom of file) decides which projects are listed and in what order.
+ * Entries left out of it are hidden from the site; their old URLs still open.
  */
 
 export const PROJECTS_DATA = [
+
+  // ── Featured projects (see SHOWCASE at the bottom; each story in /stories) ───
+
+  {
+    slug:      'fintech-platform',
+    name:      'Kolanut',
+    shortDesc: 'A demo bank. I built it to prove I can handle the hard part, which is making the money add up.',
+    category:  'platforms',
+    year:      '2026',
+    status:    'Demo',
+    stackLine: 'Laravel, React, a proper ledger',
+    preview:   { src: '/assets/images/projects/work/kolanut-app.webp', alt: 'Kolanut dashboard: a naira balance, wallets and recent transactions, all sample data' },
+  },
+
+  {
+    slug:      'africhart-emr',
+    name:      'AfriChart EMR',
+    shortDesc: 'Runs a private clinic from the front desk to the owner\'s phone. Every clinic gets its own database, so nobody sees anybody else\'s patients.',
+    category:  'platforms',
+    year:      '2026',
+    status:    'Live',
+    role:      'Solo, Full Stack',
+    overview:  'AfriChart runs a private clinic from the front desk to the owner\'s phone. Reception checks the patient in, the nurse records vitals, the doctor consults and prescribes, and the invoice totals itself from the visit. It began as a single-clinic system and was rebuilt as a platform that many clinics share without sharing any data.',
+    problem:   'Clinics here run on paper files and memory. Visits go unbilled, records go missing, and an owner has to be in the building to know how the day went.',
+    features: [
+      { title: 'Live queue',            desc: 'Reception, nurse and doctor work from one list that updates by itself, so everyone knows who is waiting and for what.' },
+      { title: 'One database per clinic', desc: 'Clinical records live in a separate database for each clinic. A query in one clinic has no path to another clinic\'s patients.' },
+      { title: 'Four staff roles',      desc: 'Admin, doctor, nurse and receptionist each see the screens their job needs.' },
+      { title: 'Billing from the visit', desc: 'Consultation fees and prescribed drugs flow into the invoice at the clinic\'s own prices, with PDF receipts.' },
+      { title: 'Audit trail',           desc: 'Every change is recorded against the person who made it, so the owner can see what happened and when.' },
+      { title: 'Encrypted backups',     desc: 'Each clinic is backed up daily, encrypted, and copied off the server. The restore has been rehearsed.' },
+    ],
+    challenges: [
+      {
+        problem:  'Proving that one clinic can never see another clinic\'s records.',
+        solution: 'I moved to a database per clinic with the connection chosen by subdomain, then wrote a test suite whose only job is to try to cross the line: queries, cache, files and background jobs. Nothing else shipped until it passed.',
+      },
+      {
+        problem:  'Creating a clinic touches a database, migrations, settings and an owner account. A failure halfway leaves a broken clinic behind.',
+        solution: 'A single command provisions the whole clinic, and rolls every step back if any of them fails. I check the rollback by looking at what is left on the server.',
+      },
+      {
+        problem:  'Queue numbers reset at the wrong hour because PHP and MySQL disagreed about what "today" meant.',
+        solution: 'The database connection is pinned to UTC and each clinic has its own timezone, so "today" is always the clinic\'s day.',
+      },
+    ],
+    stack: {
+      backend:  ['PHP 8.3', 'Laravel 13', 'stancl/tenancy'],
+      database: ['MySQL 8'],
+      frontend: ['Blade', 'Tailwind CSS', 'Alpine.js', 'Chart.js'],
+      tools:    ['Sanctum', 'OpenAPI', 'dompdf', 'rclone'],
+    },
+    caseStudyReady: true,
+    howToUse: null,
+    tags:   ['Laravel', 'MySQL', 'Multi-tenant'],
+    images: ['/assets/images/projects/work/africhart.webp'],
+    links:  { github: null, live: 'https://africhartemr.com', docs: null },
+    stackLine: 'Laravel, MySQL, one database per clinic',
+    preview:   { src: '/assets/images/projects/work/africhart.webp', alt: 'AfriChart home page: See everything your clinic does' },
+  },
+
+  {
+    slug:      'csc-fyb',
+    name:      'CSC FYB',
+    shortDesc: 'My class needed a flyer for every student, so I built something that makes them. Then it became the whole class portal.',
+    category:  'platforms',
+    year:      '2026',
+    status:    'Live',
+    role:      'Solo, Full Stack',
+    overview:  'Every final-year class wants a "Personality of the Day" flyer for each student. Designing them by hand takes weeks. This started as a system that turns a Google Form into finished, print-quality flyers, and grew into the class portal where students find their flyer, nominate for awards and vote.',
+    problem:   'One flyer per student, all in the same design, each with different photos, names and answers of wildly different lengths. By hand, every one is a new layout problem.',
+    features: [
+      { title: 'Flyers from a form',  desc: 'Student answers sync from Google Forms, photos come from Drive, and each entry renders to a finished flyer.' },
+      { title: 'Layouts that adapt',  desc: 'Long answers print smaller and empty fields drop their row, so nothing overflows and nothing looks blank.' },
+      { title: 'Review and publish',  desc: 'An admin previews, crops the photo, and publishes one flyer or a numbered range at once.' },
+      { title: 'Student access',      desc: 'Students enter the last digits of their matric number and a PIN to reach their own page.' },
+      { title: 'Awards and voting',   desc: 'Nominations narrow to finalists, then a secret final vote and a public results reveal.' },
+      { title: 'Render queue',        desc: 'Renders run in the background with a fixed limit, so a bulk import never takes the site down.' },
+    ],
+    challenges: [
+      {
+        problem:  'The flyer an admin approves on screen has to be exactly the flyer that gets downloaded.',
+        solution: 'There is one template. The preview is that page in a frame, and the image is a headless Chromium screenshot of the same page. Two renders of the same entry come out byte for byte identical.',
+      },
+      {
+        problem:  'Deploys broke pages for anyone browsing while new assets were building.',
+        solution: 'New assets build beside the old ones and swap in at the end. I tested it by loading pages throughout a real deploy: 1,319 loads, every one succeeded.',
+      },
+      {
+        problem:  'A matric number lookup is easy to abuse, and logging lookups means holding personal data.',
+        solution: 'Lookups are recorded with the address and number hashed, kept for 30 days. That is enough to spot scraping without storing who looked for whom.',
+      },
+    ],
+    stack: {
+      backend:  ['PHP 8.3', 'Laravel 13', 'Horizon'],
+      database: ['MySQL 8', 'Redis'],
+      frontend: ['React 19', 'Inertia', 'TypeScript', 'Tailwind CSS'],
+      tools:    ['Docker', 'Browsershot', 'Google Forms API', 'Paystack'],
+    },
+    caseStudyReady: true,
+    howToUse: null,
+    tags:   ['Laravel', 'React', 'Docker'],
+    images: ['/assets/images/projects/work/cscfyb.webp'],
+    links:  { github: null, live: 'https://fyb.lymoralabs.com', docs: null },
+    stackLine: 'Laravel, React, headless Chromium',
+    preview:   { src: '/assets/images/projects/work/cscfyb.webp', alt: 'CSC FYB sign-in: Enter your matric number' },
+  },
+
+  {
+    slug:      'opscenter',
+    name:      'opscenter',
+    shortDesc: 'I got tired of clients telling me their site was down. Now this tells me first.',
+    category:  'platforms',
+    year:      '2026',
+    status:    'Building',
+    role:      'Solo, Full Stack',
+    overview:  'I host a lot of sites, across shared hosting and a VPS. opscenter watches all of it from one place: server health, uptime, certificates, domain expiry, DNS changes, mail setup and security events. Critical problems reach me by email and Telegram straight away, and everything else waits for a daily digest.',
+    problem:   'I was finding out about problems from clients. Certificates, domains, mail records and servers each had their own panel, and nobody checks ten panels a day.',
+    features: [
+      { title: 'Site discovery',    desc: 'It reads each server over SSH and finds the sites itself, so there is no list to keep up to date.' },
+      { title: 'Uptime and SSL',    desc: 'Every site is checked on a schedule for response, speed and certificate expiry.' },
+      { title: 'Domains and DNS',   desc: 'Registration expiry is tracked, and DNS records are compared over time so an unexpected change stands out.' },
+      { title: 'Mail health',       desc: 'SPF, DKIM, DMARC, MX and blacklist checks, plus a real message sent and received.' },
+      { title: 'Security events',   desc: 'SSH logins, new keys, cron changes and altered files are collected and ranked by severity.' },
+      { title: 'Two alert levels',  desc: 'Critical alerts are immediate. The rest is one short email a day.' },
+    ],
+    challenges: [
+      {
+        problem:  'A monitoring dashboard is a sensitive thing to put online, so its own sign-in had to come first. My home IP changes too often to trust a network.',
+        solution: 'Access control shipped in the first phase. It trusts devices: a new one needs a one-time code and triggers an alert.',
+      },
+      {
+        problem:  'Some certificates expire after 2038, past what the date column could store.',
+        solution: 'I moved those dates to a column type with the range to hold them.',
+      },
+      {
+        problem:  'Noisy alerts get ignored, and an ignored alert is worse than none.',
+        solution: 'Each finding gets a severity. Only problems worth waking up for interrupt me.',
+      },
+    ],
+    stack: {
+      backend:  ['PHP 8.3', 'Laravel 13'],
+      database: ['MySQL', 'Redis'],
+      frontend: ['React 19', 'Inertia', 'TypeScript', 'Tailwind CSS'],
+      tools:    ['Pest', 'Vitest', 'GitHub Actions', 'Telegram Bot API'],
+    },
+    caseStudyReady: false,
+    howToUse: null,
+    tags:   ['Laravel', 'React', 'DevOps'],
+    images: [],
+    links:  { github: null, live: null, docs: null },
+    stackLine: 'Laravel, React, SSH monitoring',
+    preview:   'ops',
+  },
+
   // ── Platforms ──────────────────────────────────────────────────────────────
 
   {
     slug:      'lymora-learn',
     name:      'Lymora Learn',
-    shortDesc: 'AI exam prep platform analysing 10+ years of past questions. 200+ active users.',
+    shortDesc: 'Exam prep for Nigerian university students, built from three to five years of real past papers per course. 200+ paying students.',
     category:  'platforms',
     year:      '2026',
     status:    'Live',
     role:      'Solo, Full Stack + Product',
-    overview:  'Lymora Learn is an AI-powered exam prep platform built for Nigerian university students. It processes 10+ years of past exam papers per course, identifies topic frequency distributions and recurring patterns, then uses Claude AI to generate targeted study paths and predict high-yield areas. Over 200 RSU students actively use it to prepare for WAEC and university examinations.',
+    overview:  'Lymora Learn is exam prep for Nigerian university students. Course reps send in three to five years of past papers and the lecturer\'s notes from their own department. Learn works out what that examiner keeps asking, ranks every topic high, medium or low, and builds notes, flash cards and mock exam questions around it. Across ten validated courses at RSU, about 85% of the real exam paper was already in our material. Over 200 students have paid for it.',
     problem:   'Nigerian students spend hundreds of hours studying content that rarely appears in exams while neglecting topics that come up repeatedly. No tool existed that used historical exam data to guide study focus intelligently.',
     features: [
-      { title: 'Pattern Analysis',    desc: 'Ingests and processes past exam papers to extract topic frequency distributions and identify high-probability question areas across all submitted years.' },
-      { title: 'AI Study Paths',      desc: 'Uses Claude AI to generate personalised study plans based on identified patterns, weighted by topic recency and the student\'s declared weak areas.' },
-      { title: 'Predicted Topics',    desc: 'Surfaces the most likely topics to appear in upcoming exams, ranked by a prediction score combining frequency, trend direction, and recency.' },
-      { title: 'Subscription Tiers',  desc: 'Free preview, standard, and premium plans with server-enforced access gates. Subscription state managed via Paystack webhooks.' },
-      { title: 'Course Coverage',     desc: 'Supports multiple university courses with fully isolated data sets per subject, preventing cross-contamination between course histories.' },
-      { title: 'Progress Tracking',   desc: 'Students mark topics complete and resume from where they left off. Completion percentage shown per course so study focus is always clear.' },
+      { title: 'Real Past Papers',   desc: 'Course reps upload past papers from their own department, at least three years per course with the session in the file name. Blurry or wrong-session papers get rejected.' },
+      { title: 'Examiner Patterns',  desc: 'Each course is read for what that lecturer keeps asking: favourite topics, question styles and how the marks are split between sections.' },
+      { title: 'Ranked Topics',      desc: 'Every topic is ranked high, medium or low. High means it came out in 4 or more of the last 5 exams, medium 2 or 3, low once or never.' },
+      { title: 'Study Materials',    desc: 'Notes, flash cards, mock exam questions with the answers in a separate document, and a short summary for the last hour before the exam.' },
+      { title: 'Published Results',  desc: 'After each exam we compare the real paper with what we gave students and post the number for every course. CSC 301 came back at 92.4%. CSC 323 came back at 45.2%.' },
+      { title: 'Paystack Payments',  desc: 'Plans are paid through Paystack. Each webhook event is processed once, because Paystack does send the same event twice.' },
     ],
     challenges: [
       {
@@ -30,7 +188,7 @@ export const PROJECTS_DATA = [
         solution: 'Built a PHP pipeline that extracts text from PDFs, normalises inconsistent formatting, then maps questions to course topics using keyword matching and AI classification, with an unclassified bucket for low-confidence results reviewed manually.',
       },
       {
-        problem:  'Keeping Claude AI responses accurate and on-topic for exam content without hallucinating.',
+        problem:  'Keeping AI output accurate and on-topic for exam content without making things up.',
         solution: 'Implemented a structured prompt system with strict course-context injection per request, output schema validation, and a fallback path for low-confidence responses that returns a partial answer rather than failing silently.',
       },
       {
@@ -42,20 +200,20 @@ export const PROJECTS_DATA = [
       backend:  ['PHP', 'Laravel'],
       database: ['MySQL'],
       frontend: ['JavaScript', 'HTML', 'CSS'],
-      tools:    ['Claude AI', 'Paystack', 'PHPMailer'],
+      tools:    ['Paystack', 'PHPMailer'],
     },
     caseStudyReady: false,
     howToUse: {
       install: null,
       steps: [
-        { step: '01', title: 'Visit the platform', code: null, desc: 'Go to lymora.tech to access Lymora Learn. No download or installation required. The platform runs entirely in the browser.' },
-        { step: '02', title: 'Create an account', code: null, desc: 'Sign up with your university email. Your course selections determine which exam data sets and AI analysis you have access to under your chosen plan.' },
-        { step: '03', title: 'Select your course', code: null, desc: 'Choose from available subjects. The platform loads the full exam history and frequency analysis for your selected course immediately.' },
-        { step: '04', title: 'Review your study path', code: null, desc: 'Claude AI generates a personalised study path based on identified patterns and your declared weak areas. High-yield topics are ranked and surfaced first.' },
-        { step: '05', title: 'Prepare with focus', code: null, desc: 'Work through the predicted high-yield topics in ranked order. Track your progress and revisit the analysis as your exam date approaches.' },
+        { step: '01', title: 'Visit the platform', code: null, desc: 'Go to lymoralabs.com. It runs in the browser, so there is nothing to install.' },
+        { step: '02', title: 'Create an account', code: null, desc: 'Sign up and pick your university, department and level.' },
+        { step: '03', title: 'Choose your courses', code: null, desc: 'Pick the courses you are writing this semester and a plan for them.' },
+        { step: '04', title: 'Wait for the unlock', code: null, desc: 'Materials for each course unlock at a set time before exams start.' },
+        { step: '05', title: 'Start with what repeats', code: null, desc: 'Read the high topics first, then medium. Use the flash cards and mock questions to test yourself before the paper.' },
       ],
     },
-    tags:   ['PHP', 'JavaScript', 'MySQL', 'Claude AI'],
+    tags:   ['PHP', 'Laravel', 'MySQL', 'AI'],
     images: [
       '/assets/images/projects/lymora-learn/01.png',
       '/assets/images/projects/lymora-learn/02.png',
@@ -63,66 +221,7 @@ export const PROJECTS_DATA = [
     ],
     links: {
       github: null,
-      live:   'https://lymora.tech',
-      docs:   null,
-    },
-  },
-
-  {
-    slug:      'lymora-housing',
-    name:      'Lymora Student Housing',
-    shortDesc: 'Verified student accommodation marketplace with escrow payments.',
-    thumbnail: '/assets/images/projects/escrowlogo.webp',
-    category:  'platforms',
-    year:      '2026',
-    status:    'In Development',
-    role:      'Solo, Full Stack + Product',
-    overview:  'Lymora Student Housing is a verified accommodation marketplace for university students in Port Harcourt, currently under active development. It connects students seeking housing near RSU with vetted landlords and agents, handling the full transaction on one platform: listing inspection, escrow payment, and move-in confirmation.',
-    problem:   'Student accommodation in Nigerian university towns is rife with fraud. Agents collect fees for listings that don\'t exist or misrepresent conditions, and students have no reliable way to verify a property before paying.',
-    features: [
-      { title: 'Verified Listings',  desc: 'All accommodation listings go through a physical inspection process with agent-submitted photo evidence and GPS verification before going live on the platform.' },
-      { title: 'Escrow Payments',    desc: 'Rent payments are collected and held in escrow, released to the landlord only after the student confirms successful move-in via a time-limited confirmation window.' },
-      { title: 'Agent Fee Caps',     desc: 'Platform-enforced limits on agent commissions, displayed to the student before payment. Agents exceeding the cap are flagged and suspended.' },
-      { title: 'Search & Filter',    desc: 'Location-based search with filters for price range, room type, amenities, and walking distance to campus gates.' },
-      { title: 'End-to-End Booking', desc: 'Full flow from enquiry through inspection scheduling to escrow payment and move-in confirmation, tracked per booking with status notifications.' },
-      { title: 'Review System',      desc: 'Post-move-in tenants leave verified ratings and written reviews for landlords and agents, surfaced on active listings to help future students decide.' },
-    ],
-    challenges: [
-      {
-        problem:  'Implementing escrow without a native escrow product from Nigerian payment processors.',
-        solution: 'Built a custom escrow layer on top of Paystack. Funds collected into a designated merchant account, held in an internal ledger, and released via a dual-confirmation trigger that requires both parties to confirm before a payout is initiated.',
-      },
-      {
-        problem:  'Preventing fraudulent listings from reaching the platform before an in-person inspection.',
-        solution: 'Designed a two-stage inspection workflow: agents submit photo evidence and a GPS-tagged verification report, then an internal reviewer approves or rejects the listing before it becomes visible to students.',
-      },
-    ],
-    stack: {
-      backend:  ['PHP', 'Laravel'],
-      database: ['MySQL'],
-      frontend: ['JavaScript', 'CSS'],
-      tools:    ['Paystack', 'Google Maps API'],
-    },
-    caseStudyReady: false,
-    howToUse: {
-      install: null,
-      steps: [
-        { step: '01', title: 'Visit the platform', code: null, desc: 'Navigate to the Lymora Student Housing platform. Students and landlords both access it through the same entry point. Account type is selected at signup.' },
-        { step: '02', title: 'Create an account', code: null, desc: 'Register as a student or landlord/agent. Students need a valid university email; agents go through a brief verification process before listings are enabled for their account.' },
-        { step: '03', title: 'Browse verified listings', code: null, desc: 'Search by location, price range, room type, and walking distance to campus. Every visible listing has passed a physical inspection. Unverified properties are never shown to students.' },
-        { step: '04', title: 'Book an inspection', code: null, desc: 'Request an in-person inspection for any listing that interests you. The agent is notified and confirms a time slot. All scheduling is handled through the platform.' },
-        { step: '05', title: 'Pay via escrow', code: null, desc: 'Once satisfied, pay rent through the platform escrow. Funds are held until you confirm successful move-in. The landlord receives payment only after your confirmation.' },
-      ],
-    },
-    tags:   ['PHP', 'MySQL', 'JavaScript'],
-    images: [
-      '/assets/images/projects/lymora-housing/01.png',
-      '/assets/images/projects/lymora-housing/02.png',
-      '/assets/images/projects/lymora-housing/03.png',
-    ],
-    links: {
-      github: null,
-      live:   null,
+      live:   'https://lymoralabs.com',
       docs:   null,
     },
   },
@@ -432,7 +531,7 @@ export const PROJECTS_DATA = [
       { title: 'ID Card Generation',   desc: 'Front card includes student photo, full name, student ID, course, semester code, batch, duration, expiry date, and holder\'s signature. Back carries a QR code linking to verification, institution address, and authorised signatory.' },
       { title: 'Admin Dashboard',      desc: 'Secure admin login with Argon2ID password hashing. Dashboard lists all generated IDs with search, pagination at 20 per page, and expiry status badges. Download disabled for expired cards.' },
       { title: 'Live Card Preview',    desc: 'Real-time card preview updates as the admin types each field, giving a full visual confirmation of the card before any PDF is generated or downloaded.' },
-      { title: 'QR Verification',      desc: 'Public verify page — enter a student ID to get the full card details, a validity badge (Valid or Expired), and a rich details modal. QR code on the card back links directly to the verification result.' },
+      { title: 'QR Verification',      desc: 'Public verify page. Enter a student ID to get the full card details, a validity badge (Valid or Expired), and a rich details modal. QR code on the card back links directly to the verification result.' },
       { title: 'Secure File Handling', desc: 'MIME-validated photo uploads (JPEG/PNG only), 32-char hex filenames, private uploads stored outside the webroot. CSRF tokens on all forms, rate limiting on login, and security headers throughout.' },
       { title: 'PWA & Dark Mode',      desc: 'Installable as a Progressive Web App on mobile via a manifest and service worker. Dark mode toggle persisted to localStorage, with toast notifications and an animated line loader.' },
     ],
@@ -542,14 +641,14 @@ export const PROJECTS_DATA = [
     year:      '2026',
     status:    'In Development',
     role:      'Solo, Full Stack + Product',
-    overview:  'web2stack is a CLI tool that takes any website URL and produces clean, editable source code in a chosen framework — React, Vue, Next.js, HTML, or Laravel Blade. It operates at the DOM level (not screenshot-based), extracting computed styles, interactions, and animations into an intermediate representation (IR) schema before converting to idiomatic, framework-native components. It\'s the only tool on the market that combines DOM-level extraction with multi-framework output and animation preservation in a single command.',
+    overview:  'web2stack is a CLI tool that takes any website URL and produces clean, editable source code in a chosen framework: React, Vue, Next.js, HTML, or Laravel Blade. It reads the live DOM, extracting computed styles, interactions, and animations into an intermediate representation (IR) schema before converting to idiomatic, framework-native components. It\'s the only tool on the market that combines DOM-level extraction with multi-framework output and animation preservation in a single command.',
     problem:   'Converting a website to a framework codebase takes 20-80 hours of manual work per project. Developers inspect elements, copy structure and styles piece by piece, and rebuild manually. Existing tools either lock you to React-only output, drop all animations, or rely on screenshot-based approaches that lose computed DOM state entirely.',
     features: [
-      { title: 'Multi-Framework Output',  desc: 'Converts any URL to React, Vue, Next.js, HTML, or Laravel Blade. Target framework is passed as a flag. No competitor offers this flexibility — every existing tool outputs React only.' },
-      { title: 'DOM-Level Extraction',    desc: 'Crawls the live DOM and computed CSS — not a screenshot. Captures element hierarchy, computed styles, and interaction handlers with full fidelity that screenshot-based tools cannot match.' },
+      { title: 'Multi-Framework Output',  desc: 'Converts any URL to React, Vue, Next.js, HTML, or Laravel Blade. Target framework is passed as a flag. No competitor offers this flexibility. Every existing tool outputs React only.' },
+      { title: 'DOM-Level Extraction',    desc: 'Crawls the live DOM and computed CSS instead of reading a screenshot. Captures element hierarchy, computed styles, and interaction handlers with full fidelity that screenshot-based tools cannot match.' },
       { title: 'Animation Preservation',  desc: 'Detects and preserves GSAP sequences, Framer Motion springs, CSS keyframes, and Lottie integrations. Every existing competitor drops animations entirely during conversion.' },
       { title: 'IR Schema',               desc: 'Extracted DOM data is normalised into a framework-agnostic intermediate representation before any code is written. Each framework adapter reads from the same IR, keeping output consistent.' },
-      { title: 'Multi-Agent Pipeline',    desc: 'Orchestrates specialised AI agents for crawling, DOM analysis, conversion, and output validation. The compound system is the core defensible asset — no single feature can be easily replicated in isolation.' },
+      { title: 'Multi-Agent Pipeline',    desc: 'Orchestrates specialised AI agents for crawling, DOM analysis, conversion, and output validation. The compound system is the core defensible asset: no single feature can be easily replicated in isolation.' },
       { title: 'CLI-First Interface',     desc: 'Single-command conversion: web2stack convert <url> --framework react. No browser required. Built for developer workflows, CI pipelines, and agency batch processing across 20+ client sites.' },
     ],
     challenges: [
@@ -563,7 +662,7 @@ export const PROJECTS_DATA = [
       },
       {
         problem:  'Making a token-intensive multi-agent AI pipeline commercially viable at $39-199/month pricing.',
-        solution: 'Switched to Claude Opus 4.6 at $5/$25 per MTok — 67% cheaper than Opus 4.1 — and designed the agent pipeline to batch DOM extraction, reducing total API calls per conversion. Context passing between agents is minimised to avoid redundant token spend.',
+        solution: 'Switched to Claude Opus 4.6 at $5/$25 per MTok, 67% cheaper than Opus 4.1, and designed the agent pipeline to batch DOM extraction, reducing total API calls per conversion. Context passing between agents is minimised to avoid redundant token spend.',
       },
     ],
     stack: {
@@ -579,7 +678,7 @@ export const PROJECTS_DATA = [
         { step: '01', title: 'Install the CLI', code: 'npm install -g web2stack', desc: 'Install web2stack globally via npm. One-time setup. No browser extension, account dashboard, or API key configuration required to get started.' },
         { step: '02', title: 'Run a conversion', code: 'web2stack convert https://stripe.com --framework react', desc: 'Point web2stack at any URL and specify your target framework. The CLI crawls the live site, extracts DOM structure and computed styles, and generates framework-native components.' },
         { step: '03', title: 'Review the output', code: null, desc: 'Generated files are written to a local output directory. Components are named after their DOM role, styles are scoped, and animation definitions are preserved in framework-compatible form.' },
-        { step: '04', title: 'Use in your project', code: null, desc: 'Drop the generated components into your existing project. They\'re clean, editable source code — not a black box or a dependency. Modify freely. The conversion gives you a working starting point, not a lock-in.' },
+        { step: '04', title: 'Use in your project', code: null, desc: 'Drop the generated components into your existing project. They\'re clean, editable source code, with no black box and no dependency. Modify freely. The code is yours from the first run.' },
       ],
     },
     tags:   ['Node.js', 'CLI', 'AI', 'Multi-Framework'],
@@ -805,7 +904,7 @@ export const PROJECTS_DATA = [
       },
       {
         title: 'Named presets',
-        desc:  'Save a full configuration to ~/.webstarterrc.json once, then reuse it with --preset=name on any machine. Zero prompts, zero flags — pulls mode, stack, auth, DB, Docker, CI, and testing from the saved config.',
+        desc:  'Save a full configuration to ~/.webstarterrc.json once, then reuse it with --preset=name on any machine. Zero prompts, zero flags. It pulls mode, stack, auth, DB, Docker, CI, and testing from the saved config.',
       },
     ],
     challenges: [
@@ -858,18 +957,18 @@ export const DESIGNS_DATA = [
   {
     slug:      'creedlance-videos',
     name:      'Creedlance Video Production',
-    shortDesc: 'Brand video content — editing, motion graphics, and social cuts for a creative freelance platform.',
+    shortDesc: 'Brand video content for a creative freelance platform: editing, motion graphics, and social cuts.',
     thumbnail: '/assets/images/projects/designs/creedlancemain.webp',
     linkLabel: 'View Materials',
     tools:    ['CapCut'],
     year:     '2025',
     client:   'Creedlance',
     category: 'motion',
-    brief:    'Creedlance needed a consistent video content identity across platform tutorials, founder-led explainers, and social media promos. Raw footage was strong but unstructured — the brief was to cut it into branded, retention-optimised content with motion graphics that felt native to the product\'s visual language.',
+    brief:    'Creedlance needed a consistent video content identity across platform tutorials, founder-led explainers, and social media promos. Raw footage was strong but unstructured. The brief was to cut it into branded, retention-optimised content with motion graphics that felt native to the product\'s visual language.',
     process: [
       { phase: 'Structure',        desc: 'Defined a repeatable edit structure across video types: 0–15s hook, core content block, and a branded CTA end card. Applied consistently so each video felt part of a content series rather than a one-off.' },
       { phase: 'Edit',             desc: 'Cut and assembled footage in CapCut. Trimmed dead air and redundant takes while preserving the natural presenter delivery. Pacing decisions were based on script density, not a fixed rhythm.' },
-      { phase: 'Motion Graphics',  desc: 'Built lower thirds, section titles, and callout animations using CapCut\'s motion tools. Style kept minimal — kinetic type and subtle slides rather than heavy transitions — so the motion supported content without competing with it.' },
+      { phase: 'Motion Graphics',  desc: 'Built lower thirds, section titles, and callout animations using CapCut\'s motion tools. Style kept minimal, mostly kinetic type and subtle slides, so the motion supported the content without competing with it.' },
       { phase: 'Delivery',         desc: 'Exported masters for YouTube and compressed platform cuts at the required dimensions for social. Each final file reviewed against the original brief before handoff.' },
     ],
     outcome:  'Delivered a library of edited video assets for Creedlance\'s content pipeline. The consistent structure and motion system gave the channel a clear visual identity and reduced turnaround time on each subsequent video.',
@@ -889,10 +988,10 @@ export const DESIGNS_DATA = [
     year:     '2025',
     client:   'CyberCyn',
     category: 'branding',
-    brief:    'CyberCyn, a web development and tech agency, needed a brand identity that communicated technical capability and modern execution. The identity had to position the agency as a serious, forward-thinking outfit — credible enough to win enterprise clients, sharp enough to appeal to startups. It had to scale across a website, proposals, and social presence.',
+    brief:    'CyberCyn, a web development and tech agency, needed a brand identity that communicated technical capability and modern execution. The identity had to position the agency as a serious, forward-thinking outfit: credible enough to win enterprise clients, sharp enough to appeal to startups. It had to scale across a website, proposals, and social presence.',
     process: [
       { phase: 'Direction',    desc: 'Researched the agency branding space and identified a gap for identities that feel genuinely tech-native rather than generic creative-studio. Three visual directions explored: typographic mark, abstract symbol, and a geometric monogram.' },
-      { phase: 'Identity',     desc: 'Developed the primary mark and wordmark in Illustrator. Focused on form clarity and precision — the identity needed to read as confident and technical at small digital sizes and large print applications alike.' },
+      { phase: 'Identity',     desc: 'Developed the primary mark and wordmark in Illustrator. Focused on form clarity and precision, because the identity needed to read as confident and technical at small digital sizes and large print applications alike.' },
       { phase: 'System',       desc: 'Built out the full colour system, type pairing, and usage rules in Figma. Defined primary, secondary, and surface palette with both dark and light application contexts suited to an agency that builds across industries.' },
       { phase: 'Delivery',     desc: 'Packaged all assets in SVG, PNG, and PDF with a one-page brand reference. Variants included: primary, reversed, monochrome, and icon-only for favicon and app use.' },
     ],
@@ -965,7 +1064,7 @@ export const DESIGNS_DATA = [
     year:     '2025',
     client:   'Springfield',
     category: 'print',
-    brief:    'Design a series of warm, approachable promotional and informational flyers for Springfield, a mental health centre. Each piece had to feel calm and trustworthy rather than clinical — the kind of visual that would make someone in a vulnerable moment feel welcomed rather than processed. The designs needed to work both digitally and in print.',
+    brief:    'Design a series of warm, approachable promotional and informational flyers for Springfield, a mental health centre. Each piece had to feel calm and trustworthy: the kind of visual that makes someone in a vulnerable moment feel welcome. The designs needed to work both digitally and in print.',
     process: [
       { phase: 'Direction',          desc: 'Defined the visual territory: soft, warm, and human rather than medical or corporate. Reviewed colour psychology for healthcare contexts and established a palette that communicated care without feeling sterile.' },
       { phase: 'Layout & Hierarchy', desc: 'Built initial layouts in Illustrator focused on calm information hierarchy and generous whitespace. Lead with reassurance, not information overload. Key contact details and calls to action kept prominent and legible.' },
@@ -998,7 +1097,7 @@ export const DESIGNS_DATA = [
       { phase: 'Colour & Type', desc: 'Built a colour system anchored by a strong primary with a neutral palette for surfaces and type. Typography pairing uses a confident display face for headlines and a clean sans-serif for body copy.' },
       { phase: 'Applications',  desc: 'Extended the identity to mockups: gym apparel, water bottles, digital ad templates, and social profile assets. Packaged and delivered with full brand guidelines.' },
     ],
-    outcome:  'The brand identity gave the client a clear, scalable visual presence that stood apart from typical fitness branding. The apparel applications were the most-used deliverable — the mark held well across embroidery, screen print, and sublimation.',
+    outcome:  'The brand identity gave the client a clear, scalable visual presence that stood apart from typical fitness branding. The apparel applications were the most-used deliverable. The mark held well across embroidery, screen print, and sublimation.',
     images:  [
       '/assets/images/projects/case-study/fitnesscasestudy.webp',
       '/assets/images/projects/case-study/fitnessbrand/mockup2.webp',
@@ -1017,14 +1116,14 @@ export const DESIGNS_DATA = [
     year:     '2025',
     client:   'Vibehouse',
     category: 'branding',
-    brief:    'Vibehouse is a crypto trading platform positioning itself around energy, culture, and community — not just charts and numbers. The brief was to build a brand identity that felt alive and culturally connected while still communicating the credibility required for a financial product. The identity needed to work across a web app, marketing, and social content.',
+    brief:    'Vibehouse is a crypto trading platform positioning itself around energy, culture, and community as much as charts and numbers. The brief was to build a brand identity that felt alive and culturally connected while still communicating the credibility required for a financial product. The identity needed to work across a web app, marketing, and social content.',
     process: [
       { phase: 'Brand Strategy', desc: 'Defined the core brand tension: financial credibility meets cultural energy. Researched the visual language of both fintech brands and cultural/music platforms to find a position between them that felt genuinely differentiated.' },
       { phase: 'Identity Design', desc: 'Designed the primary wordmark and visual mark in Illustrator. Explored gradient and motion-influenced treatments to inject energy, then pulled back to a mark that reads cleanly in static contexts while hinting at movement.' },
       { phase: 'Visual System',   desc: 'Built an expressive colour system anchored by a vibrant primary palette with structured neutrals for UI surfaces. Typography uses a bold display face with high tracking for the brand voice alongside a functional sans-serif for product copy.' },
       { phase: 'Delivery',        desc: 'Packaged the full identity in Figma with component variants, colour tokens, motion usage notes, and a brand guidelines document covering do\'s, don\'ts, and application examples.' },
     ],
-    outcome:  'The Vibehouse identity landed the brief — it reads as a financial product without looking like one. The colour system and typography gave the brand room to be expressive across marketing while remaining controlled inside the product UI.',
+    outcome:  'The Vibehouse identity landed the brief. It reads as a financial product without looking like one. The colour system and typography gave the brand room to be expressive across marketing while remaining controlled inside the product UI.',
     images:  [
       '/assets/images/projects/case-study/vibehousecase-study.webp',
       '/assets/images/projects/case-study/vibehouse/Billboard mockup.png',
@@ -1033,4 +1132,27 @@ export const DESIGNS_DATA = [
     caseStudyReady: true,
     href:    'https://drive.google.com/drive/folders/1dlS5v6M6g13JwfG6DVTihfS9y2ipICwE?usp=sharing',
   },
+];
+
+
+// ── What the site lists, in order ──────────────────────────────────────────────
+
+const pick = (slug, extra = {}) => ({ ...PROJECTS_DATA.find(p => p.slug === slug), ...extra });
+
+export const SHOWCASE = [
+  pick('africhart-emr'),
+  pick('fintech-platform'),
+  pick('csc-fyb'),
+  pick('opscenter'),
+  pick('webstarter-cli', {
+    status:    'On npm',
+    stackLine: 'Node.js, command line',
+    shortDesc: 'One command sets up a PHP or Laravel project so you can skip the boring first hour. It\'s on npm.',
+    preview:   'cli',
+  }),
+  pick('id-card-generator', {
+    stackLine: 'PHP, MySQL, QR codes',
+    shortDesc: 'ID cards for the school that taught me. Fill a form, print the card, scan it to check it\'s real.',
+    preview:   { src: '/assets/images/projects/case-study/idcard.webp', alt: 'NIIT student ID card' },
+  }),
 ];

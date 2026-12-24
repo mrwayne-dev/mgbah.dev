@@ -1,0 +1,137 @@
+/* ==========================================================================
+   story.css: The player every case study runs in, plus the small ledger demo.
+   Each story's own drawings and type live in assets/css/stories/<name>.css and
+   load only when that story opens.
+
+   Everything inside a slide is sized in --u, so a scene keeps its composition
+   on any screen: 1u = 10px at 1440x900 on desktop and at 390x844 on a phone.
+   ========================================================================== */
+
+body.in-story { overflow: hidden; }
+body.in-story--page { overflow: auto; }
+/* GSAP leaves a transform on #app, which would trap position: fixed inside it. */
+body.in-story #app { transform: none !important; }
+body.in-story #nav,
+body.in-story #site-footer,
+body.in-story #chat-widget { display: none; }
+
+.story {
+  --u: min(calc(100vw / 144), calc(100svh / 90));
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  color: var(--ink);
+}
+@media (max-width: 899px) { .story { --u: min(calc(100vw / 39), calc(100svh / 84)); } }
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+
+.st-bars {
+  position: absolute;
+  z-index: 9;
+  top: max(12px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 4px;
+}
+.st-bars span { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--ink) 28%, transparent); }
+.st-bars i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+
+.st-chrome {
+  position: absolute;
+  z-index: 9;
+  top: calc(max(12px, env(safe-area-inset-top)) + 10px);
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+}
+.st-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9375rem; font-weight: 500; }
+.st-ctl {
+  min-width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: inherit;
+  border-radius: 999px;
+}
+.st-ctl--text { flex: none; padding: 0 14px; font-size: 0.875rem; white-space: nowrap; }
+@media (max-width: 380px) { .st-ctl--text { padding: 0 8px; font-size: 0.8125rem; } }
+.st-ctl:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.story :focus-visible { outline-color: var(--ink); }
+
+.st-nav { display: none; }
+@media (min-width: 900px) {
+  .st-nav {
+    position: absolute;
+    z-index: 9;
+    bottom: 28px;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    font-size: 1.375rem;
+    color: var(--on-ink);
+    background: var(--ink);
+    border-radius: 50%;
+  }
+  .st-nav:disabled { display: none; }
+  .st-nav--next { right: 28px; }
+  .st-nav--prev { right: 90px; }
+}
+
+/* ── Slides ─────────────────────────────────────────────────────────────── */
+
+.st-slides { position: absolute; inset: 0; overflow: hidden; }
+
+.sl {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: var(--u);
+  color: var(--ink);
+  visibility: hidden;
+}
+.sl.is-on { visibility: visible; z-index: 2; }
+.sl.was-on { visibility: visible; z-index: 1; }
+
+/* The words. Each story places this block slide by slide. */
+.copy { position: absolute; z-index: 5; }
+.copy h1, .copy h2 { color: inherit; text-wrap: balance; }
+.copy p { font-size: max(16px, 2em); line-height: 1.45; text-wrap: pretty; }
+.story .art { position: absolute; }
+.story svg { display: block; overflow: visible; }
+
+.st-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.6em; }
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--on-ink);
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
+.st-btn--line { background: transparent; color: var(--ink); }
+.st-built { opacity: 0.8; }
+
+/* ── Read as a page ─────────────────────────────────────────────────────── */
+
+.is-page.story { position: relative; inset: auto; }
+.is-page .st-bars, .is-page .st-nav, .is-page [data-pause] { display: none; }
+.is-page .st-chrome { position: fixed; top: 0; left: 0; right: 0; padding: 6px 8px; color: #fff; background: #000; }
+.is-page .st-slides { position: static; }
+.is-page .sl { position: relative; inset: auto; height: 100svh; visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .story .sl, .story .sl *, .story .sl *::before, .story .sl *::after { animation: none !important; transition: none !important; }
+}

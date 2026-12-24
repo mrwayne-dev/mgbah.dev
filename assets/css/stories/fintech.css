@@ -1,0 +1,216 @@
+/* Fintech: banknote paper, engraved lines, one coral serial number. */
+
+@font-face { font-family: 'Rozha One'; src: url('/assets/fonts/RozhaOne.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Rozha One'; src: url('/assets/fonts/naira-rozha.woff2') format('woff2'); font-display: swap; unicode-range: U+20A6; }
+
+.story--fintech { --plum: #3a0f3d; --paper: #f8dfe8; --coral: #f0502b; --teal: #0b7a75; }
+.story--fintech .roz,
+.story--fintech .copy h1,
+.story--fintech .copy h2 { font-family: 'Rozha One', serif; font-weight: 400; letter-spacing: -0.025em; }
+.story--fintech .copy h1 { font-size: 11.6em; line-height: 0.9; }
+.story--fintech .copy h2 { font-size: 8.6em; line-height: 0.93; }
+.story--fintech .copy p { margin-top: 1.1em; }
+.story--fintech .sl { background: var(--paper); }
+
+/* Paper feeds through the press: one long sheet moving up. */
+.story--fintech .sl.is-on { animation: fxFeed 720ms cubic-bezier(0.75, 0, 0.15, 1); }
+.story--fintech .sl.was-on { animation: fxFeedOut 720ms cubic-bezier(0.75, 0, 0.15, 1); }
+.story--fintech[data-dir='prev'] .sl.is-on { animation-name: fxFeedDown; }
+.story--fintech[data-dir='prev'] .sl.was-on { animation-name: none; }
+@keyframes fxFeed { from { transform: translateY(100%); } }
+@keyframes fxFeedOut { to { transform: translateY(-100%); } }
+@keyframes fxFeedDown { from { transform: translateY(-100%); } }
+
+/* 1: the note fills the screen */
+.fx-sheet { inset: 0; background: linear-gradient(100deg, #f8dfe8 20%, #fbd2c4 60%, #cfe6dd); }
+.fx-ros { position: absolute; }
+.fx-ros--a { width: 88em; right: -20em; top: -1em; }
+.fx-ros--b { width: 63em; right: -7.5em; top: 11.5em; }
+.is-on .fx-ros--a { animation: fxTurn 160s linear infinite; }
+.is-on .fx-ros--b { animation: fxTurn 110s linear infinite reverse; }
+@keyframes fxTurn { to { transform: rotate(360deg); } }
+.fx-frame { inset: 7.4em 1.4em 1.4em; border: 0.45em solid var(--plum); outline: 0.14em solid var(--plum); outline-offset: -1.2em; }
+.fx-serial { right: 7em; top: 11em; font-size: 1em; font-weight: 700; color: #d93a17; letter-spacing: 0.06em; }
+.story--fintech .fx-serial { font-size: 2.4em; right: auto; left: 3.34em; top: auto; bottom: 2.6em; }
+.fx-big { right: 0.3em; bottom: 0.12em; font-family: 'Rozha One', serif; font-size: 34em; line-height: 0.9; letter-spacing: -0.05em; color: var(--plum); }
+.story--fintech .sl--cover .copy { left: 8em; top: 13.4em; width: 84em; }
+.story--fintech .sl--cover .copy p { font-size: max(17px, 2.4em); max-width: 19em; line-height: 1.3; }
+
+/* 2: the app itself */
+.story--fintech .sl--app { background: linear-gradient(100deg, #cfe6dd, #f8dfe8 60%); }
+.fx-app-ros { width: 70em; right: -34em; top: 22em; }
+.story--fintech figure :is(video, img) { width: 100%; height: 100%; object-fit: cover; object-position: top; background: #fff; }
+.fx-desk { left: 8em; bottom: -5em; width: 101em; aspect-ratio: 16 / 10; padding: 1.1em; background: #1c0720; border-radius: 1.6em; box-shadow: 0 3em 5em -1em rgba(58, 15, 61, 0.5); }
+.fx-desk video { border-radius: 0.7em; }
+.fx-phone, .fx-got { padding: 0.9em; background: #1c0720; border-radius: 3.8em; box-shadow: 0 3em 5em -1em rgba(58, 15, 61, 0.6); aspect-ratio: 390 / 800; }
+.fx-phone { right: 6em; bottom: 12em; width: 27em; }
+.fx-phone video, .fx-got img { border-radius: 3em; }
+.story--fintech .sl--app .copy { left: 8em; top: max(8.4em, 76px); width: 100em; }
+.story--fintech .sl--app .copy h2 { font-size: 6.6em; }
+.story--fintech .sl--app .copy p { margin-top: 0.4em; }
+
+/* 3: in between */
+.story--fintech .sl--nowhere { background: var(--plum); }
+.fx-shreds { left: 8em; top: 13em; width: 122em; height: 40em; }
+.fx-shreds span { position: absolute; left: 0; top: 0; width: 82em; clip-path: inset(0 calc(100% - (var(--i) + 1) * 6.25%) 0 calc(var(--i) * 6.25%)); --d: calc((var(--i) - 7.5) * 1em); transform: translate(calc(var(--i) * 1em + var(--i) * var(--i) * 0.12em), calc(sin(var(--i) * 1.9) * var(--i) * 0.42em)) rotate(calc(sin(var(--i) * 2.3) * var(--i) * 0.3deg)); opacity: calc(1.12 - var(--i) * 0.055); transform-origin: calc(var(--i) * 6.25% + 3%) 50%; }
+.fx-shreds text { fill: #b3266b; }
+.fx-shreds [stroke='#3a0f3d'] { stroke: #b3266b; }
+.is-on .fx-shreds span { animation: fxShred 1100ms cubic-bezier(0.3, 0, 0.1, 1) 700ms backwards; }
+@keyframes fxShred { from { transform: none; opacity: 1; } }
+.story--fintech .sl--nowhere .copy { left: 8em; bottom: 7em; width: 118em; display: grid; grid-template-columns: 1.15fr 1fr; gap: 6em; align-items: end; }
+.story--fintech .sl--nowhere .copy h2 { font-size: 6.8em; }
+.story--fintech .sl--nowhere .copy p { padding-right: 4em; }
+
+/* 3: floating point */
+.fx-digits { left: 5.4em; top: 4em; }
+.story--fintech .fx-digits { left: 0.2em; top: 0.32em; font-family: 'Rozha One', serif; font-size: 24.5em; line-height: 0.78; letter-spacing: -0.045em; color: var(--plum); font-variant-numeric: lining-nums; }
+.fx-digits span { display: block; }
+.fx-digits b { font-weight: 400; color: var(--coral); }
+.is-on .fx-digits span { animation: fxPrint 380ms steps(5) backwards; }
+.is-on .fx-digits span:nth-child(1) { animation-delay: 500ms; }
+.is-on .fx-digits span:nth-child(2) { animation-delay: 880ms; }
+.is-on .fx-digits span:nth-child(3) { animation-delay: 1260ms; }
+.is-on .fx-digits span:nth-child(4) { animation-delay: 1640ms; }
+@keyframes fxPrint { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+.story--fintech .sl--decimals .copy { right: 5em; bottom: 12em; width: 47em; }
+.story--fintech .sl--decimals .copy h2 { font-size: 6.6em; }
+
+/* 4: the door */
+.story--fintech .sl--door { background: var(--coral); }
+.fx-vault { right: -8em; top: 9em; width: 86em; }
+.is-on .fx-vault .spin { animation: fxDial 2600ms cubic-bezier(0.5, 0, 0.1, 1) 500ms backwards; }
+@keyframes fxDial { from { transform: rotate(-220deg); } 55% { transform: rotate(40deg); } }
+.story--fintech .sl--door .copy { left: 8em; bottom: 12em; width: 54em; }
+
+/* 5: the ledger */
+.story--fintech .sl--ledger { background: #cfe6dd; }
+.story--fintech .sl--ledger .copy { left: 8em; top: 18em; width: 56em; }
+.fx-send { display: grid; gap: 1.2em; margin-top: 3.2em; justify-items: start; }
+.fx-send button { min-height: 54px; padding: 0 1.3em; font-family: 'Rozha One', serif; font-size: max(20px, 2.8em); color: #fff; background: var(--plum); }
+.fx-send button:hover { background: var(--teal); }
+.fx-send button:active { transform: translateY(2px); }
+.fx-printer { right: 12em; top: 8.4em; width: 56em; height: 81.6em; overflow: hidden; }
+.fx-slot { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 5em; background: var(--plum); border-radius: 1em; box-shadow: 0 1.4em 1.6em -0.8em rgba(20, 0, 24, 0.5); }
+.fx-slot::after { content: ''; position: absolute; left: 3em; right: 3em; bottom: 1em; height: 0.8em; background: #14001a; border-radius: 1em; }
+.fx-receipt { position: absolute; left: 4em; right: 4em; top: 3em; padding: 6em 4em 5em; color: var(--plum); background: #fff; font-variant-numeric: tabular-nums; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.4em), 97.5% 100%, 95% calc(100% - 1.4em), 92.5% 100%, 90% calc(100% - 1.4em), 87.5% 100%, 85% calc(100% - 1.4em), 82.5% 100%, 80% calc(100% - 1.4em), 77.5% 100%, 75% calc(100% - 1.4em), 72.5% 100%, 70% calc(100% - 1.4em), 67.5% 100%, 65% calc(100% - 1.4em), 62.5% 100%, 60% calc(100% - 1.4em), 57.5% 100%, 55% calc(100% - 1.4em), 52.5% 100%, 50% calc(100% - 1.4em), 47.5% 100%, 45% calc(100% - 1.4em), 42.5% 100%, 40% calc(100% - 1.4em), 37.5% 100%, 35% calc(100% - 1.4em), 32.5% 100%, 30% calc(100% - 1.4em), 27.5% 100%, 25% calc(100% - 1.4em), 22.5% 100%, 20% calc(100% - 1.4em), 17.5% 100%, 15% calc(100% - 1.4em), 12.5% 100%, 10% calc(100% - 1.4em), 7.5% 100%, 5% calc(100% - 1.4em), 2.5% 100%, 0 calc(100% - 1.4em)); }
+.is-on .fx-receipt, .fx-receipt.is-new { animation: fxPrintOut 620ms steps(9); }
+.fx-receipt.is-new { animation-name: fxNudge; animation-duration: 420ms; }
+@keyframes fxPrintOut { from { transform: translateY(-100%); } }
+@keyframes fxNudge { from { transform: translateY(-5em); } }
+.fx-receipt p, .fx-receipt li { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; font-size: max(15px, 2em); line-height: 1.3; padding: 0.42em 0; }
+.fx-bal b { font-family: 'Rozha One', serif; font-weight: 400; font-size: 1.9em; line-height: 1; }
+.fx-receipt ol { min-height: 21em; margin: 1.4em 0; padding: 1em 0; border-block: 2px dashed var(--plum); }
+.fx-receipt li b { font-weight: 600; }
+.fx-receipt .no { color: #c4300f; }
+.fx-sum { font-weight: 600; }
+.fx-sum b { font-family: 'Rozha One', serif; font-weight: 400; font-size: 2.2em; line-height: 1; color: var(--teal); }
+.fx-receipt small { font-size: max(13px, 1.5em); }
+
+/* 6: the race */
+.story--fintech .sl--race { background: linear-gradient(var(--plum) 0 0) 63em 0 / 1.4em 100% no-repeat, #fbd2c4; }
+.fx-lane { width: 62em; filter: drop-shadow(0 1.6em 1.6em rgba(58, 15, 61, 0.35)); }
+.fx-lane--a { right: 5em; top: 9em; }
+.fx-lane--b { left: -1em; top: 33em; transform: rotate(-3deg); }
+.fx-lane b { position: absolute; left: 74%; top: 96%; padding: 0.05em 0.3em 0.1em; font-family: 'Rozha One', serif; font-size: 11em; font-weight: 400; line-height: 1; border: 0.05em solid; border-radius: 0.12em; transform: translate(-50%, -50%) rotate(-6deg); color: var(--teal); background: #fff; }
+.fx-lane--b b { left: 72%; top: 108%; color: #d1330f; font-size: 8.4em; }
+.is-on .fx-lane--a { animation: fxPass 900ms cubic-bezier(0.6, 0, 0.1, 1) 500ms backwards; }
+.is-on .fx-lane--b { animation: fxWait 900ms cubic-bezier(0.6, 0, 0.1, 1) 700ms backwards; }
+@keyframes fxPass { from { transform: translateX(-130em); } }
+@keyframes fxWait { from { transform: translateX(-80em); } }
+.is-on .fx-lane b { animation: fxStamp 220ms cubic-bezier(0.7, 0, 1, 0.6) 1700ms backwards; }
+.is-on .fx-lane--b b { animation-delay: 2300ms; }
+@keyframes fxStamp { from { opacity: 0; transform: translate(-50%, -50%) rotate(-18deg) scale(2); } }
+.story--fintech .sl--race .copy { left: 69em; bottom: 12em; width: 66em; }
+.story--fintech .sl--race .copy h2 { font-size: 7.4em; }
+
+/* 7: security features */
+.story--fintech .sl--features { background: #fff; }
+.fx-leaflet { left: 8em; top: 30em; width: 74em; box-shadow: 0 2.4em 4em -1em rgba(58, 15, 61, 0.45); transform: rotate(-3deg); }
+.story--fintech .fx-leaflet { top: 33em; }
+.fx-leaflet i { position: absolute; left: var(--x); top: var(--y); width: 4.4em; height: 4.4em; margin: -2.2em; display: grid; place-items: center; background: var(--coral); border-radius: 50%; counter-increment: spot; }
+.fx-leaflet i::after { content: counter(spot); font-family: 'Rozha One', serif; font-style: normal; font-size: 2.6em; color: #fff; line-height: 1; }
+.fx-leaflet, .fx-points { counter-reset: spot; }
+.fx-points { right: 6em; top: 31em; width: 46em; }
+.fx-points li { position: relative; padding: 1.1em 0 1.1em 3.4em; font-size: max(16px, 2em); line-height: 1.3; counter-increment: spot; border-top: 1px solid var(--plum); }
+.fx-points li::before { content: counter(spot); position: absolute; left: 0; top: 0.62em; font-family: 'Rozha One', serif; font-size: 1.8em; line-height: 1; color: var(--coral); }
+.fx-points b { display: block; font-size: 1.25em; font-weight: 600; letter-spacing: -0.02em; }
+.story--fintech .sl--features .copy { left: 8em; top: 11em; width: 100em; }
+
+/* 8: end */
+.story--fintech .sl--end { background: var(--plum); }
+.fx-got { right: 13em; top: 12em; width: 32em; transform: rotate(4deg); }
+.fx-ghost { right: -17em; top: 7.4em; width: 92em; }
+.story--fintech .sl--end .copy { left: 8em; bottom: 11em; width: 78em; }
+.story--fintech .sl--end .copy h2 { font-size: 11em; }
+.story--fintech .sl--end .copy p { max-width: 31em; }
+
+/* ── Phones ─────────────────────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  .story--fintech .sl .copy { left: 2em; right: 2em; width: auto; }
+  .story--fintech .sl .copy h2 { font-size: 4.5em; }
+  .story--fintech .sl .copy p { margin-top: 0.9em; font-size: max(15px, 1.7em); line-height: 1.42; }
+
+  .fx-ros--a { width: 56em; right: -20em; top: 38em; }
+  .fx-ros--b { width: 40em; right: -12em; top: 46em; }
+  .fx-frame { inset: 7em 1.2em 1.6em; border-width: 0.3em; outline-offset: -0.9em; }
+  .story--fintech .fx-serial { font-size: 1.5em; left: 2.4em; top: 6.4em; bottom: auto; }
+  .fx-big { font-size: 12.4em; right: auto; left: 0.27em; bottom: 0.26em; }
+  .story--fintech .sl--cover .copy { left: 3.6em; right: 3em; top: 13.4em; }
+  .story--fintech .sl .copy h1 { font-size: 5.7em; }
+  .story--fintech .sl--cover .copy p { font-size: max(16px, 1.9em); }
+
+  .story--fintech .fx-app-ros { display: none; }
+  .fx-desk { left: -4em; bottom: 28em; width: 48em; padding: 0.6em; border-radius: 1em; }
+  .fx-phone { right: 2em; bottom: 3em; width: 21em; padding: 0.7em; border-radius: 3em; }
+  .fx-phone video, .fx-got img { border-radius: 2.4em; }
+  .story--fintech .sl--app .copy { top: 8em; }
+  .story--fintech .sl--app .copy h2 { font-size: 4.2em; }
+
+  .fx-shreds { left: -6em; top: 14em; width: 60em; height: 30em; }
+  .fx-shreds span { width: 40em; }
+  .story--fintech .sl--nowhere .copy { display: block; bottom: 3.4em; }
+  .story--fintech .sl--nowhere .copy h2 { font-size: 4.2em; }
+  .story--fintech .sl--nowhere .copy p { padding: 0; }
+
+  .story--fintech .fx-digits { font-size: 12.6em; left: 0.12em; top: 0.62em; }
+  .story--fintech .sl--decimals .copy { bottom: 3.4em; }
+  .story--fintech .sl--decimals .copy h2 { font-size: 4.2em; }
+
+  .fx-vault { right: auto; left: 0; top: 8em; width: 39em; }
+  .story--fintech .sl--door .copy { bottom: 3.4em; }
+
+  .story--fintech .sl--ledger .copy { top: 8em; }
+  .fx-send { grid-template-columns: repeat(3, 1fr); gap: 0.8em; margin-top: 1.6em; justify-items: stretch; }
+  .fx-send button { padding: 0 0.3em; min-height: 58px; font-size: max(15px, 1.7em); line-height: 1.05; }
+  .fx-printer { left: 2em; right: 2em; width: auto; top: 35em; height: 49em; }
+  .fx-slot { height: 3em; }
+  .fx-slot::after { bottom: 0.7em; height: 0.5em; }
+  .fx-receipt { left: 2em; right: 2em; top: 2em; padding: 2.4em 2em 3em; }
+  .fx-receipt p, .fx-receipt li { font-size: max(14px, 1.5em); padding: 0.28em 0; }
+  .fx-receipt ol { min-height: 16.5em; margin: 0.5em 0; padding: 0.4em 0; }
+  .fx-bal b, .fx-sum b { font-size: 1.6em; }
+
+  .story--fintech .sl--race { background: linear-gradient(var(--plum) 0 0) 0 27em / 100% 0.7em no-repeat, #fbd2c4; }
+  .fx-lane { width: 34em; }
+  .fx-lane--a { right: 2.5em; top: 9em; }
+  .fx-lane--b { left: 2.5em; top: 31em; }
+  .fx-lane b { font-size: 6em; }
+  .fx-lane--b b { font-size: 4.8em; }
+  .story--fintech .sl--race .copy { left: 2em; bottom: 3.4em; }
+  .story--fintech .sl--race .copy h2 { font-size: 4em; }
+
+  .story--fintech .sl--features .copy { top: 8.5em; }
+  .story--fintech .sl--features .copy h2 { font-size: 4em; }
+  .story--fintech .fx-leaflet { left: 2em; top: 24em; width: 35em; }
+  .fx-leaflet i { width: 3em; height: 3em; margin: -1.5em; }
+  .fx-leaflet i::after { font-size: 1.8em; }
+  .fx-points { left: 2em; right: 2em; width: auto; top: 44em; }
+  .fx-points li { font-size: max(14px, 1.6em); padding: 0.75em 0 0.75em 2.6em; }
+  .fx-points li::before { top: 0.42em; }
+
+  .fx-got { right: 3em; top: 8.4em; width: 18.5em; padding: 0.6em; border-radius: 2.6em; }
+  .fx-got img { border-radius: 2.1em; }
+  .fx-ghost { right: -9em; top: 7.6em; width: 42em; }
+  .story--fintech .sl--end .copy { bottom: 3.4em; }
+  .story--fintech .sl--end .copy h2 { font-size: 6em; }
+}

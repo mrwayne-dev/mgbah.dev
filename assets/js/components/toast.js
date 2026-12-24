@@ -1,5 +1,5 @@
 /**
- * toast.js — Lightweight toast notification system
+ * toast.js: Lightweight toast notification system
  * Usage: showToast('Message sent!', 'success')
  *        showToast('Something went wrong.', 'error')
  */
@@ -18,9 +18,9 @@ function getContainer() {
 }
 
 /**
- * @param {string} message  — Text to display
- * @param {'success'|'error'|'info'} type — Visual style
- * @param {number} duration — Auto-dismiss delay in ms (default 4000)
+ * @param {string} message: Text to display
+ * @param {'success'|'error'|'info'} type: Visual style
+ * @param {number} duration: Auto-dismiss delay in ms (default 4000)
  */
 export function showToast(message, type = 'success', duration = 4000) {
   const c = getContainer();

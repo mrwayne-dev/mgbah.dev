@@ -1,5 +1,5 @@
 /**
- * footer.js — Global site footer
+ * footer.js: Global site footer
  * 3-column layout: brand | nav | quick-message form
  * Mounted once into #site-footer (outside #app) so it persists across all routes.
  */
@@ -15,8 +15,9 @@ export function initFooter() {
       <div class="footer__brand">
         <a href="/" class="footer__logo">mgbah.</a>
         <p class="footer__tagline">
-          Backend developer &amp; entrepreneur<br>
-          building software, running a company.
+          Full stack developer in Port Harcourt. I build websites and the
+          platforms behind them, and I run <a href="/lymora">Lymora</a>, where
+          we make software for Nigerian students.
         </p>
         <div class="footer__socials">
           <a href="https://github.com/mrwayne-dev" target="_blank" rel="noopener noreferrer"

@@ -1,14 +1,14 @@
 /**
- * designstudy.js — Design case study page (editorial layout)
- * Reusable page module — receives a slug, looks up from DESIGNS_DATA,
+ * designstudy.js: Design case study page (editorial layout)
+ * Reusable page module: receives a slug, looks up from DESIGNS_DATA,
  * renders the editorial case study layout for all design projects.
  *
  * Layout: Back nav → Hero → Full-width hero image → Pull quote (brief)
  *         → Image duo → Vertical process timeline → Outcome card
  *         → Tools → Next Design
  *
- * render(slug) — returns HTML string
- * init(slug)   — wires interactivity and scroll animations
+ * render(slug): returns HTML string
+ * init(slug): wires interactivity and scroll animations
  */
 
 import { DESIGNS_DATA } from '../data/projects.js';

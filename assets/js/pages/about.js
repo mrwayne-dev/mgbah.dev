@@ -1,9 +1,11 @@
 /**
- * about.js — About page
+ * about.js: About page
  * Sections: Header → Two-column (bio/skills/exp + portrait) →
  *           Philosophy → Stats → What I Bring → Companies → CTA
  * Experience rows open role-detail modals (bottom drawer on mobile).
  */
+
+import { initAllWorkCarousels } from '../utils/work-carousel.js';
 
 const SKILLS_PRIMARY = [
   'PHP', 'Laravel', 'JavaScript', 'MySQL', 'PostgreSQL',
@@ -24,10 +26,10 @@ const EXPERIENCE = [
   { role: 'Freelance Developer',        company: 'Freelance',          year: '2019 to Present', key: 'freelance'      },
 ];
 
-// Role detail content — one entry per EXPERIENCE key.
+// Role detail content: one entry per EXPERIENCE key.
 const ROLE_DETAILS = {
   freelance: [
-    '6+ years building backend-heavy web apps for startups, small teams, and individual founders.',
+    'Building backend-heavy web apps for startups, small teams, and individual founders since 2019.',
     'Clients across West Africa and Europe. Remote, async, no hand-holding required.',
     'Work spans REST API design, database architecture, payment integrations (Paystack, Flutterwave), and full-stack builds.',
     'Primary stack: PHP (native + Laravel), JavaScript (Node.js + vanilla), MySQL, PostgreSQL.',
@@ -40,12 +42,12 @@ const ROLE_DETAILS = {
     'Design thinking directly informs how I approach UI and product decisions in development work.',
   ],
   lymora: [
-    'Founded Lymora in 2023. No co-founder, no external funding. Built from zero.',
+    'Founded Lymora in January 2024. No co-founder, no external funding. Built from zero.',
     'Architected the full backend: multi-tenant PHP API, JWT auth, Paystack integration, role-based access control.',
-    'Shipped Lymora Learn, AI exam prep powered by Claude, analysing 10+ years of past questions.',
-    'Built and launched Lymora Student Housing, a verified accommodation marketplace with escrow payments.',
+    'Shipped Lymora Learn. It works from the department\'s own past papers and ranks every topic by how often that examiner asks it.',
+    'Lymora Verify, an editor for student projects, is in the works.',
     'Grew the team to nine people across engineering, design, and operations.',
-    '200+ active users. ₦500k+ revenue. Self-funded entirely through freelance work.',
+    '200+ paying students. ₦650k+ revenue. Self-funded entirely through freelance work.',
   ],
   creedlance: [
     'Edited the full library of tutorial, how-to, and marketing videos for Creedlance across late 2024 into early 2025.',
@@ -53,53 +55,30 @@ const ROLE_DETAILS = {
     'Delivered consistently to a fast-moving content schedule without missing a deadline.',
   ],
   niit: [
-    'Taught web development fundamentals to new students at NIIT Port Harcourt in early 2025.',
+    'Taught web development fundamentals to new students at NIIT Port Harcourt.',
     'Covered HTML, CSS, JavaScript, and introductory PHP across structured practical sessions.',
     'Ran hands-on code reviews and project walkthroughs for class cohorts.',
     'Interesting being on the other side of the classroom after spending five years as a student there.',
   ],
   zirostack: [
-    'Leading development at Zirostack from 2025.',
+    'Leading development at Zirostack since January 2026.',
     'Overseeing technical direction, system architecture, and the engineering workflow.',
   ],
 };
 
 const STATS = [
-  { number: '5+',   label: 'Years coding'      },
+  { number: '8',    label: 'Years in tech'     },
   { number: '10+',  label: 'Projects shipped'  },
-  { number: '2',    label: 'Live products'     },
+  { number: '9',    label: 'People at Lymora'  },
   { number: '200+', label: 'Users on Lymora'   },
 ];
 
 const CLIENTS = [
-  { name: 'Lymora',             image: '/assets/images/clients/lymora.webp',     href: 'https://lymora.tech'    },
+  { name: 'Lymora',             image: '/assets/images/clients/lymora.webp',     href: 'https://lymoralabs.com'    },
   { name: 'NIIT Port Harcourt', image: '/assets/images/clients/niit.webp',      href: 'https://niit.mgbah.dev'  },
   { name: 'Zirostack',          image: '/assets/images/clients/zirostack.webp',  href: 'https://zirostack.com'  },
   { name: 'Creedlance',         image: '/assets/images/clients/creedlance.webp', href: 'https://creedlance.com' },
   { name: 'CyberCyn', image: '/assets/images/clients/cybercyn.webp', href: '/projects' },
-];
-
-const WHAT_I_BRING = [
-  {
-    icon: 'ph-brain',
-    title: 'Systems Thinking',
-    desc: "I don't write features, I design systems. Every decision traces back to how it holds under load, edge cases, and the next engineer who reads it.",
-  },
-  {
-    icon: 'ph-rocket-launch',
-    title: 'Founder Mentality',
-    desc: "I built and fund Lymora myself. I know what it costs to ship slowly, and I know what it means to own an outcome. Not just a ticket.",
-  },
-  {
-    icon: 'ph-code',
-    title: 'Backend Depth',
-    desc: 'PHP, Laravel, MySQL, REST APIs. Not just functional, but clean, maintainable, and built to last beyond the first deployment.',
-  },
-  {
-    icon: 'ph-lock-key',
-    title: 'Ownership Mindset',
-    desc: "No co-founder, no external capital. I take full responsibility for what I ship. That's not a flex, it's just how I'm wired.",
-  },
 ];
 
 function animateCounter(el, target, duration = 1400) {
@@ -114,11 +93,34 @@ function animateCounter(el, target, duration = 1400) {
   requestAnimationFrame(tick);
 }
 
-function clientCard({ name, image, href }) {
+/**
+ * Client card as a work-carousel slide, solid dark card, centred client
+ * logo, small-caps client name below, ↗ arrow bottom-right. Same peek +
+ * autoplay behaviour as the home-page Selected Work carousel.
+ */
+function clientCarouselCard({ name, image, href }, index, total) {
   return `
-    <a class="client-card" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${name}">
-      <img src="${image}" alt="${name}" loading="lazy" width="120" height="40">
-    </a>
+    <article class="work-carousel__slide"
+             data-index="${index}"
+             aria-roledescription="slide"
+             aria-label="${index + 1} of ${total}: ${name}">
+      <a href="${href}"
+         class="work-carousel__slide-link"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Visit ${name}">
+        <div class="work-carousel__slide-media work-carousel__slide-media--client">
+          <img class="work-carousel__client-logo"
+               src="${image}"
+               alt="${name}"
+               loading="lazy"
+               width="1280" height="720">
+          <span class="work-carousel__slide-cta" aria-hidden="true">
+            <i class="ph ph-arrow-up-right"></i>
+          </span>
+        </div>
+      </a>
+    </article>
   `;
 }
 
@@ -149,7 +151,7 @@ export function render() {
     </tr>
   `).join('');
 
-  // ── Stats — split into numeric + suffix for counter animation ────────────
+  // ── Stats: split into numeric + suffix for counter animation ────────────
   const statCells = STATS.map(({ number, label }) => {
     const match  = number.match(/^(\d+)(.*)$/);
     const num    = match ? match[1] : number;
@@ -164,21 +166,9 @@ export function render() {
     `;
   }).join('');
 
-  // ── What I Bring cards ────────────────────────────────────────────────────
-  const wibCards = WHAT_I_BRING.map(({ icon, title, desc }) => `
-    <div class="wib-card fade-up">
-      <div class="wib-card__icon"><i class="ph ${icon}"></i></div>
-      <p class="wib-card__title">${title}</p>
-      <p class="wib-card__desc">${desc}</p>
-    </div>
-  `).join('');
-
-  // ── Client cards ──────────────────────────────────────────────────────────
-  const clientCards = CLIENTS.map(clientCard).join('');
-
   // ── About H1: word-split across two lines ─────────────────────────────────
-  const line1Words = 'Five years in.'.split(' ');
-  const line2Words = 'Still shipping.'.split(' ');
+  const line1Words = 'Started in 2019.'.split(' ');
+  const line2Words = 'Still going.'.split(' ');
   const baseDelay = 0.1;
   const stagger   = 0.08;
 
@@ -199,7 +189,7 @@ export function render() {
 
       <!-- Header -->
       <header style="padding-top: var(--space-xl); margin-bottom: var(--space-xl);">
-        <p class="section-label fade-in">• About</p>
+        <p class="section-label fade-in">About</p>
         <h1 class="hero__name words-split" style="font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl)); letter-spacing: -0.03em; line-height: 1.05;">
           ${aboutHeading}
         </h1>
@@ -212,16 +202,16 @@ export function render() {
         <div class="about-left">
 
           <div class="about-bio">
-            <p class="fade-up" style="animation-delay:0s">
-              I started tech at 15, not because someone pointed me toward it, but because I couldn't leave it alone. Graphic design first, then web development, then the full stack program at NIIT Port Harcourt, which didn't start me so much as give structure to something already moving.
+            <p class="fade-up">
+              It was Blender first, then graphic design, then websites. By 15 I was writing code. The full stack program at NIIT Port Harcourt gave some structure to something that was already moving.
             </p>
-            <p class="fade-up" style="margin-top: var(--space-md); animation-delay:0.1s">
-              I'm 20 now. I run Lymora, a startup I built from scratch in the Nigerian market, solving problems I watched go unsolved, funded through freelance. Backend is where I'm most dangerous, but I've never handed off a frontend and called it done. I design it, build it, ship it.
+            <p class="fade-up" style="margin-top: var(--space-md);">
+              These days I run Lymora, a startup I built from scratch and pay for with freelance work. Backend is where I&rsquo;m most dangerous, but I&rsquo;ve never handed off a frontend and called it done. I build it, design it and ship it.
             </p>
-            <p class="fade-up" style="margin-top: var(--space-md); animation-delay:0.2s">
-              That's not a workflow. It's how I think. The design decisions inform the engineering. The engineering exposes what the design got wrong and you can't fake that kind of understanding. You can't get it any other way.
+            <p class="fade-up" style="margin-top: var(--space-md);">
+              Doing both teaches you things. The code tells me what the design got wrong, and the design tells me what the code still has to do.
             </p>
-            <p class="fade-up" style="margin-top: var(--space-md); animation-delay:0.3s">
+            <p class="fade-up" style="margin-top: var(--space-md);">
               All credit to God.
             </p>
           </div>
@@ -275,12 +265,7 @@ export function render() {
       <div class="philosophy-block fade-up">
         <p class="section-label fade-in">Philosophy</p>
         <p class="philosophy-block__quote">
-          &ldquo;I&rsquo;ve never had the luxury of building the wrong thing twice.
-          No funding, no co-founder. Just the problem, the code, and whatever
-          time I have between classes and client work. That constraint taught me
-          something: most software fails before the first line is written, because
-          nobody sat with the problem long enough. I sit with it. I question every
-          decision until the right one feels obvious. Then I build.&rdquo;
+          I am a man of fortune, and I must seek my fortune
         </p>
       </div>
 
@@ -289,28 +274,98 @@ export function render() {
         ${statCells}
       </div>
 
-      <!-- What I Bring -->
-      <section class="what-i-bring">
-        <div class="what-i-bring__header">
-          <p class="section-label fade-in">• What I bring</p>
-          <h2 class="section-h2 fade-up">More than just code.</h2>
-          <p class="what-i-bring__sub fade-up">Five years of building taught me that the best engineers
-            think like founders and the best founders think like engineers.
-            I try to be both.</p>
-        </div>
-        <div class="what-i-bring__grid">
-          ${wibCards}
+      <!-- What you're hiring -->
+      <section class="hire" aria-labelledby="hire-title">
+        <h2 class="hire__title fade-up" id="hire-title">What you&rsquo;re actually hiring.</h2>
+        <div class="hire__grid">
+          <article class="hp hp--code fade-up">
+<pre aria-hidden="true">DB::<b>transaction</b>(function () {
+
+  $from-&gt;<b>lock</b>();
+
+  if ($from-&gt;balance &lt; $kobo) {
+    throw new <b>NotEnoughMoney</b>;
+  }
+
+  $ledger-&gt;<b>debit</b>($from, $kobo);
+  $ledger-&gt;<b>credit</b>($to, $kobo);
+
+});</pre>
+            <h3>The boring parts, done right.</h3>
+            <p>Payments, backups, permissions. Nobody claps for them until they break, so I start there.</p>
+          </article>
+          <article class="hp hp--lymora fade-up">
+            <img src="/assets/images/clients/lymora.webp" alt="Lymora" loading="lazy" width="500" height="500">
+            <h3>I run a company too.</h3>
+            <p>Lymora is my startup, and I pay for it with freelance work. A wasted week comes out of my own pocket, so I won&rsquo;t waste yours.</p>
+          </article>
+          <article class="hp hp--class fade-up">
+            <img src="/assets/images/clients/niit.webp" alt="NIIT" loading="lazy" width="96" height="96">
+            <h3>Student, then teacher.</h3>
+            <p>I spent five years learning at NIIT Port Harcourt. Then they called me back to teach the class.</p>
+          </article>
+          <article class="hp hp--eye fade-up">
+            <h3>And an eye.</h3>
+            <p>I made flyers before I made databases. You can tell from the software.</p>
+          </article>
         </div>
       </section>
 
-      <!-- Companies worked with -->
+      <!-- Companies worked with: peek-through carousel (same shell as home Selected Work) -->
       <div class="clients-section">
-        <p class="section-label fade-in">• Companies</p>
+        <p class="section-label fade-in">Companies</p>
         <h2 class="section-h2 fade-up">
           Some of the teams <span class="text-muted">I&rsquo;ve built for</span>
         </h2>
-        <div class="clients-grid">
-          ${clientCards}
+      </div>
+
+      <div class="work-carousel work-carousel--clients"
+           role="region"
+           aria-roledescription="carousel"
+           aria-label="Companies I've worked with"
+           tabindex="0">
+        <div class="work-carousel__viewport">
+          <div class="work-carousel__track">
+            ${CLIENTS.map((c, i) => clientCarouselCard(c, i, CLIENTS.length)).join('')}
+          </div>
+        </div>
+
+        <div class="container work-carousel__container">
+          <div class="work-carousel__controls">
+            <div class="work-carousel__dots" role="tablist" aria-label="Slide navigation">
+              ${CLIENTS.map((_, i) => `
+                <button type="button"
+                        class="work-carousel__dot"
+                        role="tab"
+                        aria-label="Go to slide ${i + 1} of ${CLIENTS.length}"
+                        data-index="${i}">
+                  <span class="work-carousel__dot-fill" aria-hidden="true"></span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="work-carousel__arrows">
+              <button type="button"
+                      class="work-carousel__arrow work-carousel__playpause"
+                      aria-label="Pause autoplay"
+                      aria-pressed="false">
+                <i class="ph ph-pause work-carousel__playpause-icon work-carousel__playpause-icon--pause" aria-hidden="true"></i>
+                <i class="ph ph-play work-carousel__playpause-icon work-carousel__playpause-icon--play" aria-hidden="true"></i>
+              </button>
+              <button type="button"
+                      class="work-carousel__arrow"
+                      data-dir="prev"
+                      aria-label="Previous company">
+                <i class="ph ph-arrow-left" aria-hidden="true"></i>
+              </button>
+              <button type="button"
+                      class="work-carousel__arrow"
+                      data-dir="next"
+                      aria-label="Next company">
+                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -332,7 +387,7 @@ export function render() {
     <!-- ===== EXPERIENCE ROLE MODAL (desktop: centered / mobile: bottom drawer) ===== -->
     <div class="exp-modal-overlay" id="exp-modal-overlay" aria-hidden="true">
       <div class="exp-modal" id="exp-modal" role="dialog" aria-modal="true" aria-labelledby="exp-modal-role">
-        <!-- Drag handle — only visible on mobile (bottom drawer) -->
+        <!-- Drag handle: only visible on mobile (bottom drawer) -->
         <div class="exp-modal__drag-indicator" aria-hidden="true"></div>
         <div class="exp-modal__header">
           <div class="exp-modal__title-wrap">
@@ -371,6 +426,9 @@ export function init() {
   );
 
   animatables.forEach((el) => observer.observe(el));
+
+  // ── Companies carousel (same shell as home Selected Work) ───────────────
+  initAllWorkCarousels();
 
   // ── Skill pills staggered reveal ─────────────────────────────────────────
   const skillsWrap = document.getElementById('skill-pills-wrap');
@@ -413,7 +471,7 @@ export function init() {
   }
 
   // ── Experience role modals ─────────────────────────────────────────────────
-  // Move the overlay to document.body so position:fixed works correctly —
+  // Move the overlay to document.body so position:fixed works correctly:
   // GSAP leaves a transform on #app which would otherwise create a new
   // containing block and break fixed positioning inside it.
   const overlay   = document.getElementById('exp-modal-overlay');
@@ -437,7 +495,7 @@ export function init() {
 
     overlay.removeAttribute('aria-hidden');
     // Force a reflow so the browser registers the closed state (opacity:0 /
-    // translateY offset) before we add 'is-open' — otherwise the move to body
+    // translateY offset) before we add 'is-open', otherwise the move to body
     // and the class addition collapse into one paint and the transition is skipped.
     overlay.getBoundingClientRect();
     requestAnimationFrame(() => {
@@ -466,7 +524,7 @@ export function init() {
     if (e.target === overlay) closeModal();
   });
 
-  // Close on Escape — removed when page changes
+  // Close on Escape: removed when page changes
   const onKeydown = (e) => {
     if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
   };

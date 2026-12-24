@@ -1,5 +1,5 @@
 /**
- * transitions.js — Page transition and scroll animation utilities
+ * transitions.js: Page transition and scroll animation utilities
  * Uses GSAP for smooth, GPU-accelerated transitions (opacity + transform only)
  */
 
@@ -15,7 +15,7 @@ export function pageExit() {
     // Skip animation if nothing is rendered yet (initial load)
     if (!el || !el.children.length) { resolve(); return; }
 
-    // Safety net — always resolve within 400ms regardless of GSAP state
+    // Safety net: always resolve within 400ms regardless of GSAP state
     const fallback = setTimeout(resolve, 400);
 
     gsap.to(el, {
@@ -56,7 +56,7 @@ export function pageEnter() {
 /**
  * Sets up a global Intersection Observer that watches for elements
  * with .fade-up or .fade-in and adds .is-visible when they enter the viewport.
- * Call once on app init — survives page navigation because it uses a MutationObserver
+ * Call once on app init, survives page navigation because it uses a MutationObserver
  * to watch for new elements added to #app after each route render.
  */
 export function initScrollAnimations() {

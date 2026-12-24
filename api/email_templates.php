@@ -1,6 +1,6 @@
 <?php
 /**
- * email_templates.php — HTML email builder for contact notifications
+ * email_templates.php: HTML email builder for contact notifications
  */
 
 function buildContactNotification(string $name, string $email, string $message): string {
@@ -14,7 +14,7 @@ function buildContactNotification(string $name, string $email, string $message):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>New Contact — mgbah.dev</title>
+  <title>New Contact | mgbah.dev</title>
 </head>
 <body style="margin:0;padding:0;background-color:#0a0a0a;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0a0a0a;padding:48px 16px;">

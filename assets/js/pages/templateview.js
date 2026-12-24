@@ -1,4 +1,10 @@
+/**
+ * templateview.js: One template, full size, with a bar on top for trying a
+ * business name on it.
+ */
+
 import { TEMPLATES_DATA } from '../data/templates.js';
+import { rename, askFor, savedName, saveName } from '../utils/rename.js';
 
 export function render(slug) {
   const tpl = TEMPLATES_DATA.find(t => t.slug === slug);
@@ -6,42 +12,26 @@ export function render(slug) {
   if (!tpl) {
     return `
       <section class="page-container" style="padding-top:160px;text-align:center;">
-        <p class="text-muted" style="font-size:var(--text-sm);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:var(--space-md);">404</p>
-        <h1 style="font-size:var(--text-2xl);margin-bottom:var(--space-md);">Template not found</h1>
-        <a href="/templates" style="color:var(--color-text);text-decoration:underline;text-underline-offset:4px;">Back to templates</a>
+        <h1 style="font-size:var(--text-2xl);margin-bottom:var(--space-md);">I don&rsquo;t have that template.</h1>
+        <a href="/templates" class="link-arrow">See the ones I do have</a>
       </section>
     `;
   }
 
   return `
-    <div style="display:flex;flex-direction:column;padding-top:80px;">
-
-      <div id="template-bar" style="display:flex;align-items:center;justify-content:space-between;padding:0 var(--space-lg);height:52px;border-bottom:1px solid var(--color-border);background:var(--color-bg);flex-shrink:0;gap:var(--space-md);">
-        <a href="/templates" style="display:flex;align-items:center;gap:6px;color:var(--color-text-muted);font-size:var(--text-sm);text-decoration:none;white-space:nowrap;flex-shrink:0;" aria-label="Back to templates">
-          <i class="ph ph-arrow-left" aria-hidden="true"></i>
-          Templates
+    <div class="tv">
+      <div class="tv__bar">
+        <a class="tv__back" href="/templates" aria-label="Back to all templates">
+          <i class="ph ph-arrow-left" aria-hidden="true"></i><span>${tpl.kind}</span>
         </a>
-
-        <div style="display:flex;align-items:center;gap:var(--space-sm);overflow:hidden;">
-          <span style="font-size:11px;padding:2px 8px;border:1px solid var(--color-border);color:var(--color-text-dim);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;flex-shrink:0;">${tpl.niche}</span>
-        </div>
-
-        <a href="/templates/${tpl.slug}/preview" target="_blank" rel="noopener noreferrer"
-           style="display:flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--color-text-muted);text-decoration:none;border:1px solid var(--color-border);padding:6px 14px;white-space:nowrap;flex-shrink:0;transition:color 0.15s,border-color 0.15s;"
-           onmouseover="this.style.color='var(--color-text)';this.style.borderColor='var(--color-text-dim)';"
-           onmouseout="this.style.color='var(--color-text-muted)';this.style.borderColor='var(--color-border)';">
-          Open <i class="ph ph-arrow-square-out" aria-hidden="true"></i>
-        </a>
+        ${tpl.brand ? `
+        <label class="tv__name">
+          <span>Your business name</span>
+          <input id="tv-name" type="text" maxlength="32" placeholder="Type your business name" autocomplete="organization" spellcheck="false">
+        </label>` : ''}
+        <a class="tv__ask" id="tv-ask">I want this one</a>
       </div>
-
-      <iframe
-        id="template-frame"
-        src="/templates/${tpl.slug}/preview"
-        title="${tpl.business} — ${tpl.niche} template preview"
-        style="width:100%;border:none;display:block;"
-        loading="lazy"
-      ></iframe>
-
+      <iframe class="tv__frame" id="template-frame" src="/templates/${tpl.slug}/preview" title="${tpl.business}, a ${tpl.kind.toLowerCase()} website"></iframe>
     </div>
   `;
 }
@@ -50,25 +40,43 @@ export function init(slug) {
   const tpl = TEMPLATES_DATA.find(t => t.slug === slug);
   if (!tpl) return;
 
-  document.title = `${tpl.name} Template | Michael Mgbah`;
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', tpl.description);
+  document.title = `${tpl.kind} template | Michael Mgbah`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', tpl.description);
 
-  function setFrameHeight() {
-    const frameEl = document.getElementById('template-frame');
-    if (!frameEl) return;
-    const top = frameEl.getBoundingClientRect().top;
-    frameEl.style.height = `${window.innerHeight - top}px`;
+  const frame = document.getElementById('template-frame');
+  const input = document.getElementById('tv-name');
+  const ask = document.getElementById('tv-ask');
+
+  function put() {
+    const name = input?.value || '';
+    rename(frame.contentDocument, tpl.brand, name);
+    ask.href = askFor(tpl, name);
+    if (ask.href.startsWith('https://wa.me')) { ask.target = '_blank'; ask.rel = 'noopener'; }
   }
 
-  setFrameHeight();
-  window.addEventListener('resize', setFrameHeight);
+  if (input) {
+    input.value = savedName();
+    input.addEventListener('input', () => { saveName(input.value); put(); });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+  }
+
+  const ready = () => { put(); frame.contentDocument.fonts?.ready.then(put); };
+  frame.addEventListener('load', ready);
+  if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.body?.childElementCount) ready();
+  put();
+
+  const fit = () => {
+    frame.style.height = `${window.innerHeight - frame.getBoundingClientRect().top - window.scrollY}px`;
+    put();
+  };
+  fit();
+  window.addEventListener('resize', fit);
 
   const fab = document.getElementById('fab');
-  if (fab) fab.classList.add('fab--left');
+  fab?.classList.add('fab--left');
 
   window.addEventListener('routechange', () => {
-    window.removeEventListener('resize', setFrameHeight);
-    if (fab) fab.classList.remove('fab--left');
+    window.removeEventListener('resize', fit);
+    fab?.classList.remove('fab--left');
   }, { once: true });
 }

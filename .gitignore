@@ -13,3 +13,5 @@ Thumbs.db
 mgbah.dev.test.pem
 mgbah.dev.test-key.pem
 google-chrome-stable_current_amd64.deb
+# Outreach sent log: contact data, never commit
+/sent-addresses.xlsx

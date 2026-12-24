@@ -1,6 +1,6 @@
 <?php
 /**
- * api/contact.php — Contact form endpoint
+ * api/contact.php: Contact form endpoint
  * POST /api/contact.php
  * Body: { "name": string, "email": string, "message": string }
  */
@@ -47,7 +47,7 @@ if (isEmpty($message)) {
 // ── Send ────────────────────────────────────────────────────────────────────
 // Flush the HTTP response to the browser first, then send emails in the
 // background. SMTP latency (TLS handshake, auth, DATA transfer) can take
-// 5–60 seconds — the user should never wait for it.
+// 5–60 seconds: the user should never wait for it.
 
 $responseJson = json_encode([
     'status'  => 'success',
@@ -72,9 +72,9 @@ if (function_exists('fastcgi_finish_request')) {
 ignore_user_abort(true);
 set_time_limit(60);
 
-// Load mailer only after flush — a missing vendor/ causes fatal before response otherwise
+// Load mailer only after flush, a missing vendor/ causes fatal before response otherwise
 if (!file_exists(__DIR__ . '/../vendor/autoload.php')) {
-    error_log('[mgbah.dev] vendor/autoload.php missing — run composer install on production');
+    error_log('[mgbah.dev] vendor/autoload.php missing: run composer install on production');
     return;
 }
 

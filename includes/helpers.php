@@ -1,7 +1,7 @@
 <?php
 /**
- * helpers.php — Input utility functions
- * sanitize() trims whitespace only — HTML escaping is done at output time.
+ * helpers.php: Input utility functions
+ * sanitize() trims whitespace only: HTML escaping is done at output time.
  */
 
 function sanitize(string $value): string {

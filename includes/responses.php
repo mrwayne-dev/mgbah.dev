@@ -1,7 +1,7 @@
 <?php
 /**
- * responses.php — JSON response helpers
- * Always exits after output — call these as the final step.
+ * responses.php: JSON response helpers
+ * Always exits after output: call these as the final step.
  */
 
 function jsonSuccess(string $message, array $data = []): void {

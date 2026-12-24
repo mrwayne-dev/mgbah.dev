@@ -1,0 +1,192 @@
+/* opscenter: one night over a city. The sky is the background colour and it
+   moves from midnight to morning as the slides go by. */
+
+@font-face { font-family: 'Doto'; src: url('/assets/fonts/Doto.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.story--opscenter { --lamp: #ffd166; --alarm: #ff4b33; }
+.story--opscenter .copy h2 { font-size: 7.4em; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.story--opscenter .copy p { margin-top: 1.1em; }
+
+/* Lights down, lights up. */
+.story--opscenter .sl.is-on { animation: opFade 900ms ease-in-out; }
+@keyframes opFade { from { opacity: 0; } }
+
+.story--opscenter .sl { background: linear-gradient(#070d3a, #1b2a8a 62%, #6a4a9c 84%, #ff8a4c); }
+.story--opscenter .sl--client { background: linear-gradient(#060b32, #16247c 66%, #4f3c8e 88%, #c8674f); }
+.story--opscenter .sl--windows { background: linear-gradient(#050a2b, #111d6b 70%, #36307f); }
+.story--opscenter .sl--dark { background: linear-gradient(#040822, #0d1859 72%, #232a74); }
+.story--opscenter .sl--letter { background: linear-gradient(#050a30, #14248a 64%, #2f58b8); }
+
+.street { left: 0; right: 0; bottom: 0; height: 35vw; }
+.city { width: 100%; height: 100%; }
+.w.on { fill: var(--lamp); }
+.w.dead { fill: #000; }
+.is-on .w.on:nth-child(17n) { animation: opBlink 7s steps(1) infinite; }
+.is-on .w.on:nth-child(23n) { animation: opBlink 9s steps(1) 3s infinite; }
+@keyframes opBlink { 46%, 58% { fill: #202c74; } }
+
+.moon { right: 13em; top: 11em; width: 17em; height: 17em; border-radius: 50%; background: radial-gradient(circle at 34% 32%, #ffffff, #f2edd6 46%, #cfc9b4); box-shadow: 0 0 12em 3em rgba(255, 244, 205, 0.32); }
+.moon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 62% 30%, rgba(120, 112, 88, 0.3) 0 1.6em, transparent 1.7em), radial-gradient(circle at 38% 66%, rgba(120, 112, 88, 0.24) 0 2.4em, transparent 2.5em), radial-gradient(circle at 74% 66%, rgba(120, 112, 88, 0.22) 0 1.1em, transparent 1.2em); }
+
+/* The clock: dot matrix, like the sign over a bus stop. */
+.clock { left: 6.4em; top: 9em; }
+.story--opscenter .clock { font-family: 'Doto', monospace; font-weight: 900; font-size: 9em; left: 0.66em; top: 1em; line-height: 1; letter-spacing: -0.04em; color: var(--lamp); }
+
+/* 1: cover */
+.story--opscenter .copy h1 { font-family: 'Doto', monospace; font-weight: 900; font-size: 25em; line-height: 0.8; letter-spacing: -0.075em; color: #fff; margin-left: -0.03em; }
+.story--opscenter .sl--cover .copy { left: 6.4em; top: 25em; }
+.story--opscenter .sl--cover .copy p { font-size: max(18px, 3em); line-height: 1.25; max-width: 19em; margin-top: 1.5em; }
+.sl--cover .street { bottom: -9em; }
+.is-on.sl--cover h1 { animation: opSign 1500ms steps(1) 500ms backwards; }
+@keyframes opSign { 0% { opacity: 0; } 12% { opacity: 0.8; } 18% { opacity: 0.1; } 40% { opacity: 1; } 46% { opacity: 0.2; } 58%, 100% { opacity: 1; } }
+
+/* 2: the client */
+.chat { right: 8em; top: 14em; width: 70em; display: flex; flex-direction: column; align-items: flex-start; gap: 1.8em; }
+.chat p { padding: 0.36em 0.62em 0.42em; font-size: 6em; font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; color: #10184f; background: #fff; border-radius: 0.55em 0.55em 0.55em 0.1em; }
+.is-on .chat p { animation: opMsg 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; animation-delay: calc(500ms + var(--i) * 900ms); transform-origin: 0 100%; }
+@keyframes opMsg { from { opacity: 0; transform: scale(0.6); } }
+.typing { display: flex; gap: 0.9em; padding: 2.4em 2.8em; background: rgba(255, 255, 255, 0.24); border-radius: 3.4em 3.4em 3.4em 0.6em; }
+.typing i { width: 1.5em; height: 1.5em; border-radius: 50%; background: #fff; animation: opType 1.1s ease-in-out infinite; }
+.typing i:nth-child(2) { animation-delay: 140ms; }
+.typing i:nth-child(3) { animation-delay: 280ms; }
+@keyframes opType { 0%, 60%, 100% { transform: none; opacity: 0.5; } 30% { transform: translateY(-0.8em); opacity: 1; } }
+.sl--client .street { bottom: -22em; }
+.story--opscenter .sl--client .copy { left: 6.4em; top: 34em; width: 48em; }
+
+/* 3: every window */
+.story--opscenter .sl--windows .copy { left: 42em; top: 9.4em; width: 90em; }
+.story--opscenter .sl--windows .copy h2 { font-size: 6.6em; }
+.tags { left: 0; right: 0; bottom: 0; height: 60em; }
+.tags li { position: absolute; left: var(--x); top: var(--y); padding: 0.4em 0.75em; font-size: max(14px, 2.3em); font-weight: 600; letter-spacing: -0.02em; color: #10184f; background: var(--lamp); border-radius: 0.3em; transform: translateX(-50%); }
+.tags li::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 2.6em; background: var(--lamp); }
+.is-on .tags li { animation: opTag 300ms cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards; animation-delay: calc(700ms + var(--i) * 160ms); }
+@keyframes opTag { from { opacity: 0; transform: translate(-50%, 2em); } }
+
+/* 4: one goes dark */
+.sl--dark .street { cursor: pointer; }
+.story--opscenter .sl--dark .copy { left: 6.4em; top: 21em; width: 60em; pointer-events: none; }
+.story--opscenter .sl--dark .copy h2 { font-size: 6.4em; }
+.put-out { pointer-events: auto; min-height: 50px; margin-top: 1.4em; padding: 0 22px; font-size: 1.0625rem; font-weight: 600; color: #10184f; background: var(--lamp); border-radius: 0.6em; }
+.log { right: 6em; top: 13em; width: 56em; display: grid; gap: 1em; pointer-events: none; }
+.log li { display: grid; grid-template-columns: auto 1fr; gap: 0.9em; align-items: baseline; padding: 0.8em 1.1em; font-size: max(15px, 2.1em); line-height: 1.3; font-weight: 500; color: #10184f; background: #fff; border-radius: 0.6em; animation: opMsg 280ms cubic-bezier(0.2, 0.9, 0.3, 1.2); transform-origin: 100% 0; }
+.log time { font-family: 'Doto', monospace; font-weight: 900; font-size: 1.25em; line-height: 1; }
+.log .loud { color: #fff; background: var(--alarm); animation: opMsg 280ms ease-out, opBuzz 90ms linear 280ms 9 alternate; }
+.log .good { background: #7be0a3; }
+@keyframes opBuzz { from { transform: translateX(-0.35em); } to { transform: translateX(0.35em); } }
+.sl--dark::after { content: ''; position: absolute; inset: 0; background: var(--alarm); opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+.sl--dark.alarm::after { animation: opAlarm 760ms ease-in-out infinite alternate; }
+@keyframes opAlarm { to { opacity: 0.34; } }
+
+/* 5: the letter */
+.sl--letter .street { bottom: -20em; }
+.loop { left: 56em; top: 9em; width: 84em; }
+.story--opscenter .sl--letter .copy { left: 6.4em; top: 29em; width: 52em; }
+
+/* 6: 2038 */
+.story--opscenter .sl--epoch { background: #04061c; }
+.odo { left: 0; right: 0; top: 10em; font-family: 'Doto', monospace; font-weight: 900; color: var(--lamp); }
+.odo b, .odo span { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+.odo b { top: 0; font-size: 30em; line-height: 0.9; letter-spacing: -0.06em; font-weight: 900; }
+.odo span { top: 4.4em; font-size: 7em; line-height: 1; }
+.odo__b { color: var(--alarm); }
+.is-on .odo__a { animation: opOut 10ms linear 2600ms both; }
+.is-on .odo__b { animation: opIn 700ms steps(1) 2600ms backwards; }
+@keyframes opOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes opIn { 0% { opacity: 0; } 14% { opacity: 1; } 28% { opacity: 0; } 42% { opacity: 1; } 56% { opacity: 0; } 70%, 100% { opacity: 1; } }
+.story--opscenter .sl--epoch .copy { left: 6.4em; bottom: 9em; width: 112em; display: grid; grid-template-columns: 1fr 1.1fr; gap: 5em; align-items: end; }
+.story--opscenter .sl--epoch .copy h2 { font-size: 5.6em; }
+
+/* 7: morning */
+.story--opscenter .sl--morning, .story--opscenter .sl--end { background: linear-gradient(#8fb8ff, #ffd9c2 58%, #ffb27a); }
+.sun { left: 66%; bottom: 10em; width: 44em; height: 44em; margin-left: -22em; border-radius: 50%; background: #ff6a3d; }
+.is-on .sun { animation: opRise 2400ms cubic-bezier(0.2, 0.6, 0.2, 1) 200ms backwards; }
+@keyframes opRise { from { transform: translateY(46em); } }
+.sl--morning .street, .sl--end .street { bottom: -14em; }
+.sl--morning .clock { color: #1a1245; }
+.mail { right: 8em; top: 14em; width: 50em; padding: 3.4em 3.6em 3em; color: #1a1245; background: #fff; border-radius: 0.6em; transform: rotate(2deg); box-shadow: 0 3em 5em -1.6em rgba(26, 18, 69, 0.55); }
+.mail strong { font-size: 4.4em; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.mail ul { margin: 1.6em 0 1.2em; }
+.mail li { padding: 0.75em 0; font-size: max(16px, 2.1em); font-weight: 500; border-top: 1px solid #cfcbe4; }
+.mail small { font-size: max(13px, 1.5em); }
+.story--opscenter .sl--morning .copy { left: 6.4em; top: 22em; width: 62em; }
+
+/* 8: the room */
+.story--opscenter .sl--room { background: linear-gradient(#0d1859, #2b3aa6); }
+.screen { left: 6.4em; bottom: -6em; width: 104em; aspect-ratio: 16 / 10; padding: 1.1em; background: #04061c; border-radius: 1.6em; box-shadow: 0 0 14em 2em rgba(120, 150, 255, 0.4); }
+.hand-held { right: 6em; bottom: 12em; width: 27em; aspect-ratio: 390 / 800; padding: 0.9em; background: #04061c; border-radius: 3.8em; box-shadow: 0 3em 5em -1em rgba(0, 0, 0, 0.7), 0 0 0 0.2em #3f50c4; }
+.story--opscenter figure video { width: 100%; height: 100%; object-fit: cover; object-position: top; background: #000; }
+.screen video { border-radius: 0.7em; }
+.hand-held video { border-radius: 3em; }
+.story--opscenter .sl--room .copy { left: 6.4em; top: max(7.8em, 74px); }
+.story--opscenter .sl--room .copy h2 { font-size: 6em; }
+.story--opscenter .sl--room .copy p { margin-top: 0.6em; }
+
+/* 9: end */
+.story--opscenter .sl--end .copy { left: 6.4em; top: 14em; width: 92em; }
+.story--opscenter .sl--end .copy h2 { font-size: 9em; }
+
+/* ── Phones ─────────────────────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  .story--opscenter .sl .copy { left: 2em; right: 2em; width: auto; }
+  .story--opscenter .sl .copy h2 { font-size: 3.9em; }
+  .story--opscenter .sl .copy p { margin-top: 0.9em; font-size: max(15px, 1.7em); line-height: 1.42; }
+  .story--opscenter .clock { font-size: 5.4em; left: 0.36em; top: 1.5em; }
+
+  .street { bottom: 0 !important; }
+  .moon { right: 3em; top: 9em; width: 10em; height: 10em; }
+  .story--opscenter .sl .copy h1 { font-size: 7.5em; }
+  .story--opscenter .sl--cover .copy { top: 23em; }
+  .story--opscenter .sl--cover .copy p { font-size: max(18px, 2.2em); margin-top: 0.8em; }
+  .sl--cover .street { height: 40em; }
+
+  .chat { right: auto; left: 2em; top: 16em; width: 35em; gap: 1em; }
+  .chat p { font-size: 2.9em; }
+  .typing { padding: 1.4em 1.8em; gap: 0.6em; border-radius: 2.4em 2.4em 2.4em 0.5em; }
+  .typing i { width: 0.9em; height: 0.9em; }
+  .sl--client .street { height: 13em; }
+  .story--opscenter .sl--client .copy { top: auto; bottom: 15em; }
+
+  .sl--windows .street, .tags { height: 42em; }
+  .story--opscenter .sl--windows .copy { left: 2em; top: 15em; }
+  .story--opscenter .sl--windows .copy h2 { font-size: 3.7em; }
+  .tags li { font-size: max(13px, 1.5em); }
+  .tags li:nth-child(1) { --x: 17% !important; --y: 14% !important; }
+  .tags li:nth-child(2) { --x: 45% !important; --y: 36% !important; }
+  .tags li:nth-child(3) { --x: 76% !important; --y: 18% !important; }
+  .tags li:nth-child(4) { --x: 22% !important; --y: 58% !important; }
+  .tags li:nth-child(5) { --x: 56% !important; --y: 74% !important; }
+  .tags li:nth-child(6) { --x: 84% !important; --y: 52% !important; }
+
+  .sl--dark .street { height: 30em; }
+  .story--opscenter .sl--dark .copy { top: 15.4em; }
+  .story--opscenter .sl--dark .copy h2 { font-size: 3.5em; }
+  .log { left: 2em; right: 2em; top: auto; bottom: 17em; width: auto; gap: 0.6em; align-content: end; }
+  .log li { font-size: max(14px, 1.5em); padding: 0.6em 0.9em; }
+
+  .loop { left: 0; right: 0; top: 14em; width: 39em; }
+  .sl--letter .street { height: 17em; }
+  .story--opscenter .sl--letter .copy { top: auto; bottom: 19em; }
+
+  .odo { top: 16em; }
+  .odo b { font-size: 8.6em; }
+  .odo span { font-size: 3em; top: 3em; }
+  .story--opscenter .sl--epoch .copy { display: block; bottom: 3.4em; }
+  .story--opscenter .sl--epoch .copy h2 { font-size: 3.7em; }
+
+  .sun { left: 58%; width: 30em; height: 30em; margin-left: -15em; bottom: 8em; }
+  .sl--morning .street, .sl--end .street { height: 17em; }
+  .mail { left: 2em; right: 2em; width: auto; top: auto; bottom: 9em; padding: 1.8em 2em; }
+  .mail strong { font-size: 2.6em; }
+  .mail ul { margin: 0.9em 0 0.8em; }
+  .mail li { font-size: max(14px, 1.6em); padding: 0.55em 0; }
+  .story--opscenter .sl--morning .copy { top: 15em; }
+
+  .story--opscenter .sl--room .copy { top: 9em; }
+  .story--opscenter .sl--room .copy h2 { font-size: 4em; }
+  .screen { left: -4em; bottom: 30em; width: 48em; padding: 0.6em; border-radius: 1em; }
+  .hand-held { right: 2em; bottom: 4em; width: 21em; padding: 0.7em; border-radius: 3em; }
+  .hand-held video { border-radius: 2.4em; }
+
+  .story--opscenter .sl--end .copy { top: 9.5em; }
+  .story--opscenter .sl--end .copy h2 { font-size: 4.8em; }
+}

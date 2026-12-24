@@ -1,5 +1,5 @@
 /**
- * nav.js — Navigation component
+ * nav.js: Navigation component
  * Desktop: logo (left) | links (center) | Book a Call CTA (right)
  * On scroll > 50px: .nav__inner morphs into a compact floating glassmorphism pill.
  * Mobile: logo (left) | hamburger (right); full overlay with links + CTA inside.
@@ -8,7 +8,7 @@
 const NAV_HTML = `
   <div class="nav__inner">
 
-    <!-- Col 1: Logo — supports image, text, or both -->
+    <!-- Col 1: Logo: supports image, text, or both -->
     <a href="/" class="nav__logo" aria-label="mgbah.dev home">
       <img class="nav__logo-img" src="/assets/images/profile/logo.svg" alt="mgbah.dev" aria-hidden="true" width="22" height="26" onerror="this.style.display='none'">
       <span class="nav__logo-text">mgbah.</span>
@@ -19,6 +19,7 @@ const NAV_HTML = `
       <li><a href="/about"    class="nav__link" data-nav-link aria-current="false">About</a></li>
       <li><a href="/projects" class="nav__link" data-nav-link aria-current="false">Projects</a></li>
       <li><a href="/services" class="nav__link" data-nav-link aria-current="false">Services</a></li>
+      <li><a href="/templates" class="nav__link" data-nav-link aria-current="false">Templates</a></li>
       <li><a href="/lymora"   class="nav__link" data-nav-link aria-current="false">Lymora</a></li>
       <li><a href="/contact"  class="nav__link" data-nav-link aria-current="false">Contact</a></li>
     </ul>
@@ -31,7 +32,7 @@ const NAV_HTML = `
         data-cal-link="mgbah/30min"
         data-cal-config='{"theme":"dark"}'
         aria-label="Book a 30-minute call"
-      >Book a Call</button>
+      >Book a call</button>
 
       <button
         class="nav__hamburger"
@@ -65,6 +66,7 @@ const NAV_HTML = `
       <li><a href="/about"    class="nav-overlay__link" data-nav-link aria-current="false">About</a></li>
       <li><a href="/projects" class="nav-overlay__link" data-nav-link aria-current="false">Projects</a></li>
       <li><a href="/services" class="nav-overlay__link" data-nav-link aria-current="false">Services</a></li>
+      <li><a href="/templates" class="nav-overlay__link" data-nav-link aria-current="false">Templates</a></li>
       <li><a href="/lymora"   class="nav-overlay__link" data-nav-link aria-current="false">Lymora</a></li>
       <li><a href="/contact"  class="nav-overlay__link" data-nav-link aria-current="false">Contact</a></li>
     </ul>
@@ -76,7 +78,7 @@ const NAV_HTML = `
         data-cal-link="mgbah/30min"
         data-cal-config='{"theme":"dark"}'
         aria-label="Book a 30-minute call"
-      >Book a Call</button>
+      >Book a call</button>
     </div>
   </div>
 `;

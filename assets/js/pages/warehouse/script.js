@@ -34,8 +34,8 @@ const responses = {
   'menu & pricing': 'Our menu features Steak Platters, Grilled Chicken, Local Delicacies, Small Chops and much more! We also have Bowling + Meal bundles. Want to make a reservation?',
   'book a lane': 'Great choice! Our bowling lanes are available daily from 12PM. You can book via WhatsApp on 0806 993 6994 or fill out the reservation form. How many people are in your group?',
   'opening hours': 'The Warehouse is open daily from 12:00 PM until late. We host events and DJ nights on weekends!',
-  'location': 'We are located at Plot 181 Peter Odili Road, Trans Amadi, Port Harcourt — beside Livichun. Want to make a booking?',
-  'private events': 'We love hosting private events! Birthdays, corporate events, anniversaries, tournaments — contact us on WhatsApp at 0806 993 6994.',
+  'location': 'We are located at Plot 181 Peter Odili Road, Trans Amadi, Port Harcourt, beside Livichun. Want to make a booking?',
+  'private events': 'We love hosting private events! Birthdays, corporate events, anniversaries, tournaments. Contact us on WhatsApp at 0806 993 6994.',
   'default': 'Thanks for reaching out! Contact us on WhatsApp at 0806 993 6994 or fill out the reservation form. We reply within minutes!'
 };
 

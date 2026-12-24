@@ -1,47 +1,12 @@
 /**
- * home.js — Home page
- * Sections: Hero → Marquee → Selected Work → About Strip → Lymora Block
+ * home.js: Home page
+ * Sections: Hero → Selected Work → About Strip → Lymora Block
  *           → Testimonials → FAQ → CTA Banner
  */
 
 import { initParticles } from '../components/particles.js';
 import { initParallax } from '../utils/parallax.js';
-
-const MARQUEE_ITEMS = [
-  'PHP', 'JavaScript', 'MySQL', 'Laravel', 'React',
-  'Node.js', 'PostgreSQL', 'MongoDB', 'REST APIs', 'Linux',
-];
-
-const PROJECTS = [
-  {
-    name:      'Lymora',
-    desc:      'Nigerian edtech startup. AI exam prep live, student housing in development. 200+ users. ₦650k+ revenue.',
-    tags:      ['EdTech', 'PropTech', 'PHP', 'Claude AI'],
-    href:      '/lymora',
-    thumbnail: '/assets/images/projects/lymora.svg',
-  },
-  {
-    name:      'Mock Investment Platform',
-    desc:      'Simulated forex and stock trading with real-time charting, virtual portfolios, and live P&L tracking.',
-    tags:      ['PHP', 'Laravel', 'JavaScript', 'WebSockets'],
-    href:      '/projects',
-    thumbnail: '/assets/images/projects/investment.webp',
-  },
-  {
-    name:      'Logistics Tracking Platform',
-    desc:      'End-to-end shipment tracking, waybill generation, transit stage updates, and automated SMS notifications.',
-    tags:      ['PHP', 'Laravel', 'MySQL', 'JavaScript'],
-    href:      '/projects',
-    thumbnail: '/assets/images/projects/logistics.webp',
-  },
-  {
-    name:      'Laravel Audit Trail',
-    desc:      'Drop-in Composer package logging every Eloquent model mutation who changed what, when, and from which IP.',
-    tags:      ['PHP', 'Laravel', 'Composer', 'MySQL'],
-    href:      '/projects',
-    thumbnail: '/assets/images/projects/laravel-audit.svg',
-  },
-];
+import { workDeck, initDeck } from '../components/work-deck.js';
 
 const TESTIMONIALS = [
   {
@@ -105,34 +70,6 @@ const FAQS = [
 
 // ── Template helpers ────────────────────────────────────────────────────────
 
-function marqueeTrack() {
-  const items = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
-    .map(item => `<span>${item}</span><span class="marquee__dot"></span>`)
-    .join('');
-  return `<div class="marquee__item">${items}</div>`;
-}
-
-function projectCard({ name, desc, tags, href, thumbnail }) {
-  const tagHTML = tags.map(t => `<span class="tag">${t}</span>`).join('');
-  return `
-    <article class="project-card fade-up">
-      <a href="${href}" aria-label="View ${name}">
-        <div class="project-card__image-wrap">
-          ${thumbnail
-            ? `<img src="${thumbnail}" alt="${name} thumbnail" loading="lazy" width="1280" height="720">`
-            : `<div class="project-card__placeholder" aria-hidden="true">${name}</div>`
-          }
-        </div>
-        <div class="project-card__body">
-          <h3 class="project-card__name">${name}</h3>
-          <p class="project-card__desc">${desc}</p>
-          <div class="project-card__tags">${tagHTML}</div>
-        </div>
-      </a>
-    </article>
-  `;
-}
-
 function testimonialCard({ quote, name, role }, index) {
   const num = `${index + 1}/${TESTIMONIALS.length}`;
   return `
@@ -184,7 +121,7 @@ export function render() {
   return `
     <!-- ===== HERO ===== -->
     <section class="hero" id="hero" aria-label="Hero">
-      <!-- Background image carousel — slides crossfade, parallax applied to wrapper -->
+      <!-- Background image carousel: slides crossfade, parallax applied to wrapper -->
       <!-- Slides 2-4 have no background-image at mount; JS sets them lazily when first shown -->
       <div class="hero__bg" aria-hidden="true">
         <div class="hero__carousel-slide is-active" style="background-image:url('/assets/images/profile/bgimage.webp')"></div>
@@ -194,47 +131,26 @@ export function render() {
       </div>
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
 
-      <div class="hero__content">
+      <div class="hero__content container">
         <h1 class="hero__name words-split">${splitIntoWordSpans('Michael Mgbah', 0.1, 0.12)}</h1>
-        <p class="hero__tagline">Backend-leaning full stack developer.<br>Founder of Lymora. Building things that matter.</p>
+        <p class="hero__tagline">Backend-leaning full stack developer and founder of Lymora. So far I've built clinic records, a banking platform, a system that predicts exam questions, and one that messages me when a server goes down.</p>
         <div class="hero__ctas">
-          <a href="/projects" class="btn btn-primary">See My Work</a>
+          <a href="#work" class="btn btn-primary" data-scroll-to="work">See my work</a>
+          <button
+            class="btn btn-ghost"
+            data-cal-namespace="30min"
+            data-cal-link="mgbah/30min"
+            data-cal-config='{"theme":"dark"}'
+          >Book a call</button>
         </div>
       </div>
-
-      <div class="hero__scroll-indicator" aria-hidden="true">
-        <span class="hero__scroll-mouse">
-          <span class="hero__scroll-dot"></span>
-        </span>
-        <span class="hero__scroll-label">Welcome to the 6</span>
-      </div>
     </section>
-
-    <!-- ===== MARQUEE ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__inner">
-        ${marqueeTrack()}
-        ${marqueeTrack()}
-      </div>
-    </div>
 
     <!-- ===== SELECTED WORK ===== -->
     <section class="section" id="work" aria-label="Selected work">
       <div class="container">
-        <p class="section-label fade-in">• Selected Work</p>
-        <h2 class="section-h2 fade-up">
-          Things I&rsquo;ve built <span class="text-muted">so far</span>
-        </h2>
-
-        <div class="project-grid">
-          ${PROJECTS.map(projectCard).join('')}
-        </div>
-
-        <div style="margin-top: var(--space-lg);">
-          <a href="/projects" class="link-arrow">
-            View all projects &rarr;
-          </a>
-        </div>
+        <h2 class="section-h2 fade-up">Selected work</h2>
+        ${workDeck()}
       </div>
     </section>
 
@@ -243,11 +159,10 @@ export function render() {
       <div class="container">
         <div class="about-strip__inner fade-up">
           <div class="about-strip__text-col">
-            <p class="section-label">• About</p>
             <p class="about-strip__text">
-              The boy is a 20 year old backend-leaning full-stack developer, running Lymora. the rest? <br> 
-              graphics, video editing, anything the moment calls for. i've figured most of it out along the way. either way i'm just trying to have fun with everything i touch.<br>
-              <b>all credit to GOD!</b>
+              <strong>The boy is a 20 year old backend-leaning full-stack developer, running Lymora.</strong>
+              The rest? Graphics, video editing, anything the moment calls for. I&rsquo;ve figured most of it out along the way, and I&rsquo;m just trying to have fun with everything I touch.
+              <strong>All credit to God.</strong>
             </p>
             <a href="/about" class="link-arrow">More about me &rarr;</a>
           </div>
@@ -260,41 +175,42 @@ export function render() {
       </div>
     </section>
 
-    <!-- ===== LYMORA BLOCK ===== -->
-    <section class="section" aria-label="Lymora">
-      <div class="container">
-        <div class="lymora-block fade-up">
-          <div class="lymora-block__left">
-            <p class="lymora-block__eyebrow">• Company</p>
-            <h2 class="lymora-block__name">Lymora</h2>
-            <p class="lymora-block__tagline">&ldquo;Academic Operating System.&rdquo;</p>
-            <p class="lymora-block__desc">
-              Lymora is a Nigerian edtech startup. AI exam prep live, student housing
-              in development. Built for RSU students. 200+ users. &#8358;650k+ revenue. Nine-person team.
-            </p>
-            <a href="/lymora" class="btn btn-ghost" style="margin-top: var(--space-lg);">Learn about Lymora &rarr;</a>
-          </div>
-          <div class="lymora-block__products">
-            <div class="lymora-product">
-              <p class="lymora-product__name">Lymora Learn</p>
-              <p class="lymora-product__desc">
-                Analyses ten years of past exam questions to tell students what&rsquo;s
-                likely to come up next. Subscription-based, powered by Claude AI.
-              </p>
-            </div>
-            <div class="lymora-product lymora-product--wip">
-              <div class="lymora-product__blur-content">
-                <p class="lymora-product__name">Lymora Student Housing</p>
-                <p class="lymora-product__desc">
-                  Verified student accommodation listings with escrow payments
-                  and capped agent fees. Starting with RSU, scaling nationally.
-                </p>
-              </div>
-              <div class="lymora-product__wip-overlay" aria-hidden="true">
-                <span class="lymora-wip-badge">In Development</span>
-              </div>
-            </div>
-          </div>
+    <!-- ===== LYMORA: second hero ===== -->
+    <section class="lymora-feature" id="lymora-feature" aria-label="Lymora">
+      <div class="lymora-feature__bg" aria-hidden="true">
+        <img src="/assets/images/lymora/lymora.webp"
+             alt=""
+             loading="lazy"
+             width="1600" height="900">
+        <div class="lymora-feature__overlay"></div>
+      </div>
+
+      <!-- Bottom-left: description + CTA -->
+      <div class="lymora-feature__content fade-up">
+        <p class="lymora-feature__desc">
+          Lecturers repeat themselves. Lymora reads the past papers, works out
+          what keeps coming back, and tells students where to start. Across ten
+          courses at RSU, about 85% of what came out in the exam was already in
+          our material. One course came back at 45.2%. We posted that one too.
+        </p>
+        <a href="/lymora" class="btn btn-primary lymora-feature__cta">
+          Learn about Lymora &rarr;
+        </a>
+      </div>
+
+      <!-- Right side: stats stacked vertically, count up on scroll into view -->
+      <div class="lymora-feature__stats" role="list">
+        <div class="lymora-feature__stat" role="listitem" data-count="200" data-suffix="+">
+          <span class="lymora-feature__stat-num">0+</span>
+          <span class="lymora-feature__stat-label">Paying students</span>
+        </div>
+        <div class="lymora-feature__stat" role="listitem" data-count="650" data-prefix="&#8358;" data-suffix="k+">
+          <span class="lymora-feature__stat-num">&#8358;0k+</span>
+          <span class="lymora-feature__stat-label">Revenue</span>
+        </div>
+        <div class="lymora-feature__stat" role="listitem" data-count="9">
+          <span class="lymora-feature__stat-num">0</span>
+          <span class="lymora-feature__stat-label">Person team</span>
         </div>
       </div>
     </section>
@@ -302,7 +218,6 @@ export function render() {
     <!-- ===== TESTIMONIALS ===== -->
     <section class="section" id="testimonials" aria-label="Testimonials">
       <div class="container">
-        <p class="section-label fade-in">• Testimonials</p>
         <h2 class="section-h2 fade-up">
           What others say <span class="text-muted">about my work</span>
         </h2>
@@ -325,7 +240,6 @@ export function render() {
     <!-- ===== FAQ ===== -->
     <section class="section" id="faq" aria-label="FAQ">
       <div class="container">
-        <p class="section-label fade-in">• FAQ</p>
         <h2 class="section-h2 fade-up">
           Your questions, <span class="text-muted">answered.</span>
         </h2>
@@ -364,6 +278,12 @@ export function render() {
 // ── Init ────────────────────────────────────────────────────────────────────
 
 export function init() {
+  // In-page scroll (the router ignores # links; this keeps the URL clean)
+  document.querySelector('[data-scroll-to]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById(e.currentTarget.dataset.scrollTo)?.scrollIntoView({ behavior: 'smooth' });
+  });
+
   // Particles + Parallax
   initParticles();
   initParallax();
@@ -390,6 +310,66 @@ export function init() {
     window.addEventListener('routechange', () => clearInterval(timer), { once: true });
   }
 
+  // ── Selected work ─────────────────────────────────────────────────────────
+  initDeck();
+
+
+  // ── Lymora stat counters ──────────────────────────────────────────────────
+  // Count each stat number from 0 up to its data-count target on scroll in.
+  // Ease-out cubic over ~1.6s. Reduced motion sets the final value instantly.
+  (function initLymoraCounters() {
+    const stats = Array.from(document.querySelectorAll('.lymora-feature__stat[data-count]'));
+    if (!stats.length) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function format(el, value) {
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      return `${prefix}${value}${suffix}`;
+    }
+
+    if (reduced) {
+      stats.forEach((el) => {
+        const target = parseInt(el.dataset.count, 10);
+        const numEl  = el.querySelector('.lymora-feature__stat-num');
+        if (numEl) numEl.textContent = format(el, target);
+      });
+      return;
+    }
+
+    function animate(el) {
+      const target = parseInt(el.dataset.count, 10);
+      const numEl  = el.querySelector('.lymora-feature__stat-num');
+      if (!numEl || !Number.isFinite(target)) return;
+
+      const duration = 1600;
+      const start    = performance.now();
+
+      function step(now) {
+        const t     = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+        const value = Math.round(target * eased);
+        numEl.textContent = format(el, value);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animate(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    stats.forEach((s) => io.observe(s));
+
+    window.addEventListener('routechange', () => io.disconnect(), { once: true });
+  })();
+
   // Cal.com namespace
   if (typeof Cal !== 'undefined' && Cal.ns?.['30min']) {
     Cal.ns['30min']('ui', { theme: 'dark', hideEventTypeDetails: false, layout: 'month_view' });
@@ -406,7 +386,7 @@ export function init() {
     let index     = 0;
 
     function getCardStep() {
-      // Card width + gap (16px) — read from DOM so it's responsive-aware
+      // Card width + gap (16px), read from DOM so it's responsive-aware
       const card = cards[0];
       const gap  = parseInt(getComputedStyle(track).gap) || 16;
       return card.offsetWidth + gap;
@@ -445,7 +425,7 @@ export function init() {
       }, 5000);
     }
 
-    // Pause on hover — flag approach avoids stale interval ID bugs
+    // Pause on hover: flag approach avoids stale interval ID bugs
     const wrap = track.closest('.testimonials-wrap');
     if (wrap) {
       wrap.addEventListener('mouseenter', () => { isPaused = true; });

@@ -4,6 +4,8 @@
 cat assets/css/main.css \
     assets/css/layout.css \
     assets/css/components.css \
+    assets/css/pages.css \
+    assets/css/story.css \
     assets/css/animations.css \
     > /tmp/css-raw.css
 
@@ -13,7 +15,9 @@ css = open('/tmp/css-raw.css').read()
 original = len(css)
 css = re.sub(r'/\*[\s\S]*?\*/', '', css)
 css = re.sub(r'\s+', ' ', css)
-css = re.sub(r'\s*([{}:;,>~+])\s*', r'\1', css)
+# Not + here: calc(1px + 2px) stops working without its spaces.
+css = re.sub(r'\s*([{};,>~])\s*', r'\1', css)
+css = re.sub(r':\s+', ':', css)
 css = re.sub(r';\s*}', '}', css)
 css = css.strip()
 open('assets/css/bundle.css','w').write(css)

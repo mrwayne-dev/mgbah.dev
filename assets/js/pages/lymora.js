@@ -1,215 +1,279 @@
 /**
- * lymora.js — Lymora company page
- * Sections: Hero → Products → Traction (counter animation) → Team → Vision → CTA
+ * lymora.js: Lymora, the company
+ * Learn gets five years of papers you can put in a better order, then the
+ * results with the miss shown as big as the win. Verify gets one badly written
+ * paragraph with the edits showing. Then the company in three lines, where
+ * it's going, and the way in.
  */
 
-// Traction data — prefix/target/suffix separated so the counter
-// can animate only the numeric part while preserving context.
-const TRACTION = [
-  { prefix: '',  target: 200, suffix: '+',  label: 'Active users'       },
-  { prefix: '₦', target: 650, suffix: 'k+', label: 'Revenue generated'  },
-  { prefix: '',  target: 2,   suffix: '',   label: 'Live products'       },
-  { prefix: '~', target: 9,   suffix: '',   label: 'Team members'        },
-];
+const SITE = 'https://lymoralabs.com';
 
-// ── Counter animation ──────────────────────────────────────────────────────
+// ── Learn: a made-up course. One mark is one question in that year's paper. ──
 
-/**
- * Animate a number from 0 → target over `duration` ms using rAF.
- * Writes only the numeric portion into `el`; caller wraps prefix/suffix.
- */
-function animateCounter(el, target, duration = 1500) {
-  const start = performance.now();
+const YEARS = [2021, 2022, 2023, 2024, 2025];
+const TOPICS = [                       // in the order a syllabus would list them
+  ['Introduction',      '01000'],
+  ['Number systems',    '00100'],
+  ['Arrays',            '10110'],
+  ['Linked lists',      '11011'],
+  ['Stacks and queues', '11101'],
+  ['Recursion',         '01010'],
+  ['Searching',         '00010'],
+  ['Sorting',           '11111'],
+  ['Binary trees',      '10111'],
+  ['Graphs',            '00101'],
+].map(([name, marks], i) => ({ name, marks, i, n: [...marks].filter(m => m === '1').length }));
 
-  function tick(now) {
-    const elapsed  = now - start;
-    const progress = Math.min(elapsed / duration, 1);
-    // Ease-out cubic
-    const eased    = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.round(eased * target);
-    if (progress < 1) requestAnimationFrame(tick);
+// High: asked in 4 or more of the last 5 papers. Medium: 2 or 3. Low: once or never.
+const level = n => (n >= 4 ? 'High' : n >= 2 ? 'Medium' : 'Low');
+
+const ALL = TOPICS.reduce((sum, t) => sum + t.n, 0);
+const ORDERS = {
+  syllabus: TOPICS.map(t => t.i),
+  papers: [...TOPICS].sort((a, b) => b.n - a.n || a.i - b.i).map(t => t.i),
+};
+
+const papers = () => `
+  <div class="pp" data-papers>
+    <div class="pp__tabs" role="group" aria-label="What order to read in">
+      <button type="button" data-order="syllabus" aria-pressed="true">Start from page one</button>
+      <button type="button" data-order="papers" aria-pressed="false">Start with what repeats</button>
+    </div>
+    <label class="pp__nights"><span>Nights left, one topic a night: <b data-n>3</b></span><input type="range" min="1" max="8" value="3"></label>
+    <div class="pp__grid" role="img" aria-label="Ten topics against the last five papers, 2021 to 2025. A mark means the topic was asked that year. Each topic is ranked high, medium or low.">
+      <div class="pp__years" aria-hidden="true"><span></span><span></span>${YEARS.map(y => `<i>&rsquo;${String(y).slice(2)}</i>`).join('')}</div>
+      <ol aria-hidden="true">
+        ${TOPICS.map(t => `<li data-topic="${t.i}"><span>${t.name}</span><em class="pp__lvl pp__lvl--${level(t.n).toLowerCase()}">${level(t.n)}</em>${[...t.marks].map(m => `<i class="${m === '1' ? 'on' : ''}"></i>`).join('')}</li>`).join('')}
+      </ol>
+    </div>
+    <p class="pp__out" aria-live="polite"><strong data-got></strong> <span>of the ${ALL} questions they&rsquo;ve asked are about what you read.</span></p>
+  </div>`;
+
+function initPapers() {
+  const el = document.querySelector('[data-papers]');
+  if (!el) return;
+  const rows = [...el.querySelectorAll('[data-topic]')], range = el.querySelector('input');
+  const tabs = [...el.querySelectorAll('[data-order]')], list = el.querySelector('ol');
+  let order = 'syllabus';
+
+  function draw() {
+    const nights = Number(range.value), seq = ORDERS[order];
+    rows.forEach(r => {
+      const place = seq.indexOf(Number(r.dataset.topic));
+      r.style.setProperty('--y', place);
+      r.classList.toggle('is-read', place < nights);
+    });
+    el.querySelector('[data-n]').textContent = nights;
+    el.querySelector('[data-got]').textContent = seq.slice(0, nights).reduce((sum, i) => sum + TOPICS[i].n, 0);
+    range.style.setProperty('--at', `${((nights - 1) / 7) * 100}%`);
+    tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.order === order)));
   }
 
-  requestAnimationFrame(tick);
+  list.style.setProperty('--rows', TOPICS.length);
+  range.addEventListener('input', draw);
+  tabs.forEach(b => b.addEventListener('click', () => { order = b.dataset.order; draw(); }));
+  draw();
 }
 
-// ── HTML helpers ──────────────────────────────────────────────────────────
+// ── Verify: a made-up project paragraph with every change showing ───────────
 
-function tractionStats() {
-  return TRACTION.map(({ prefix, target, suffix, label }, i) => `
-    <div class="stat fade-up" data-index="${i}">
-      <div class="lymora-stat__number">
-        <span class="traction-prefix">${prefix}</span><span
-          class="traction-count"
-          data-target="${target}"
-        >0</span><span class="traction-suffix">${suffix}</span>
+const EDITS = [
+  { was: 'In this modern era of today, social media have became', now: 'Social media has become',
+    why: 'Cut the warm-up, so the sentence starts at the point. &ldquo;Have became&rdquo; should be &ldquo;has become&rdquo;.' },
+  { was: 'a very integral part of the life of students', now: 'a large part of student life',
+    why: '&ldquo;A very integral part&rdquo; says one thing three times.' },
+  { was: ', and it is in light of this that this study seeks to investigate the impact of it on there academic performance',
+    now: '. This study looks at how it affects their academic performance',
+    why: 'One sentence was doing two jobs, so now there are two. &ldquo;There&rdquo; should be &ldquo;their&rdquo;.' },
+  { was: 'It is important to note that many students spends up to five hours daily', now: 'Many students spend up to five hours a day',
+    why: '&ldquo;It is important to note&rdquo; adds nothing, and &ldquo;students spends&rdquo; should be &ldquo;students spend&rdquo;. The five hours stay, because that&rsquo;s your data.' },
+];
+const CITATION = '(Okafor, 2019)';
+const LOCKED = 'Locked. Citations, quotes and data stay exactly as you wrote them.';
+// The paragraph in order: a number is an edit, 'cite' is the citation, the rest is text nobody touched.
+const PARAGRAPH = [0, ' ', 1, 2, ' ', 'cite', '. ', 3, ' on these platforms.'];
+
+const verify = () => `
+  <div class="vf" data-verify>
+    <p class="vf__doc">${PARAGRAPH.map(part => {
+      if (typeof part === 'number') {
+        const e = EDITS[part];
+        return `<span class="vf__e" data-e="${part}" tabindex="0" role="button" aria-label="Change ${part + 1} of ${EDITS.length}">`
+          + `<del>${e.was}</del><ins>${e.now}</ins></span>`;
+      }
+      if (part === 'cite') return `<span class="vf__lock" data-lock tabindex="0" role="button" aria-label="Citation, locked"><i class="ph ph-lock-simple" aria-hidden="true"></i>${CITATION}</span>`;
+      return part;
+    }).join('')}</p>
+    <div class="vf__panel">
+      <p class="vf__which" data-which></p>
+      <p class="vf__why" data-why aria-live="polite"></p>
+      <div class="vf__do">
+        <button type="button" data-pick="keep">Keep</button>
+        <button type="button" data-pick="back">Put it back</button>
+        <button type="button" data-pick="again" hidden>Start again</button>
       </div>
-      <span class="lymora-stat__label">${label}</span>
     </div>
-  `).join('');
+    <p class="vf__count" data-count aria-live="polite"></p>
+  </div>`;
+
+function initVerify() {
+  const el = document.querySelector('[data-verify]');
+  if (!el) return;
+  const edits = [...el.querySelectorAll('[data-e]')];
+  const lock = el.querySelector('[data-lock]');
+  const btn = pick => el.querySelector(`[data-pick="${pick}"]`);
+  let picked = EDITS.map(() => null);   // 'keep' or 'back' once chosen
+  let current = 0;                      // an edit's index, 'cite', or null when all are done
+
+  function draw() {
+    edits.forEach((span, i) => {
+      span.classList.toggle('is-keep', picked[i] === 'keep');
+      span.classList.toggle('is-back', picked[i] === 'back');
+      span.classList.toggle('is-on', current === i);
+    });
+    lock.classList.toggle('is-on', current === 'cite');
+
+    const onEdit = typeof current === 'number';
+    const which = el.querySelector('[data-which]'), why = el.querySelector('[data-why]');
+    if (onEdit) {
+      which.textContent = `Change ${current + 1} of ${EDITS.length}`;
+      why.innerHTML = EDITS[current].why;
+    } else if (current === 'cite') {
+      which.textContent = 'The citation';
+      why.textContent = LOCKED;
+    } else {
+      which.textContent = 'All done';
+      why.textContent = 'That’s the paragraph you’d hand in.';
+    }
+    btn('keep').hidden = btn('back').hidden = !onEdit;
+    btn('again').hidden = current !== null;
+    ['keep', 'back'].forEach(p => btn(p).setAttribute('aria-pressed', String(onEdit && picked[current] === p)));
+
+    const kept = picked.filter(p => p === 'keep').length;
+    const left = picked.filter(p => p === null).length;
+    el.querySelector('[data-count]').textContent = `${EDITS.length} changes, you kept ${kept}${left ? ' so far' : ''}`;
+  }
+
+  function choose(pick) {
+    const had = el.contains(document.activeElement);
+    if (pick === 'again') {
+      picked = EDITS.map(() => null);
+      current = 0;
+    } else {
+      picked[current] = pick;
+      const next = [...picked.keys()].map(k => (current + 1 + k) % EDITS.length).find(k => picked[k] === null);
+      current = next ?? null;
+    }
+    draw();
+    if (had) (current === null ? btn('again') : btn('keep')).focus({ preventScroll: true });
+  }
+
+  const open = to => { current = to; draw(); };
+  const onKey = to => e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(to); } };
+  edits.forEach((span, i) => { span.addEventListener('click', () => open(i)); span.addEventListener('keydown', onKey(i)); });
+  lock.addEventListener('click', () => open('cite'));
+  lock.addEventListener('keydown', onKey('cite'));
+  ['keep', 'back', 'again'].forEach(p => btn(p).addEventListener('click', () => choose(p)));
+  draw();
 }
+
+// Panels pin while the next one slides over. A tall one pins by its bottom edge,
+// so nothing in it is covered before you've seen it.
+function initPins() {
+  const panels = [...document.querySelectorAll('.lym-chs > .ch')];
+  const pin = () => panels.forEach(ch => ch.style.setProperty('--pin', `${Math.min(0, window.innerHeight - ch.offsetHeight)}px`));
+  const observer = new ResizeObserver(pin);
+  panels.forEach(ch => observer.observe(ch));
+  window.addEventListener('resize', pin);
+  window.addEventListener('routechange', () => {
+    observer.disconnect();
+    window.removeEventListener('resize', pin);
+  }, { once: true });
+}
+
+// ── The page ────────────────────────────────────────────────────────────────
+
+const arrow = '<i class="ph ph-arrow-right" aria-hidden="true"></i>';
+
+const RESULTS = [['92.4%', 'CSC 301'], ['74.3%', 'CSC 309'], ['45.2%', 'CSC 323']];
 
 export function render() {
   return `
-    <div class="page-container" aria-label="Lymora company page">
-
-      <!-- ===== HERO ===== -->
-      <div style="padding-top: var(--space-xl);">
-        <div class="lymora-hero fade-up">
-          <p class="lymora-hero__eyebrow">• Company, Est. 2023</p>
-          <h1 class="lymora-hero__name">Lymora</h1>
-          <p class="lymora-hero__tagline">&ldquo;Academic Operating System.&rdquo;</p>
-          <div class="lymora-hero__meta">
-            <span class="lymora-badge">Port Harcourt, NG</span>
-            <span class="lymora-badge">EdTech &amp; PropTech</span>
-            <span class="lymora-badge">Seed Stage</span>
-          </div>
+    <article class="lym" aria-label="Lymora">
+      <header class="lym-head">
+        <img class="lym-head__art" src="/assets/images/lymora/lymora.webp" alt="Lymora" width="1600" height="900" fetchpriority="high">
+        <div class="container">
+          <h1 class="sv-title">Your semester doesn&rsquo;t have to be this hard.</h1>
+          <p class="sv-lead">Lymora is my company. I started it in January 2024, and we build for Nigerian students. Most of what&rsquo;s out there was made for somebody else&rsquo;s students, so we start from papers that came out of our own departments.</p>
         </div>
+      </header>
+
+      <div class="lym-chs">
+        <section class="ch ch--learn">
+          <div class="ch-in ch-in--rich">
+            <div class="ch-text">
+              <h2 class="ch-title">Lymora Learn</h2>
+              <p class="ch-lead">Lecturers repeat themselves. Somebody should be keeping count.</p>
+              <p class="ch-more">So we do. Course reps send in the real past papers and the lecturer&rsquo;s own notes. Learn works out what that examiner keeps asking, ranks every topic high, medium or low, and builds the notes, flash cards and practice questions around it.</p>
+              <p class="ch-more">31 of the 33 students we asked told us our topics were on their paper.</p>
+              <a class="ch-link lym-go" href="${SITE}" target="_blank" rel="noopener">Go to Lymora ${arrow}</a>
+            </div>
+            <div class="ch-try">
+              ${papers()}
+              <p class="ch-note">I made this course up so you can see how it thinks. The real ones come from real papers. High means a topic came out in 4 or more of the last 5 exams, medium 2 or 3, low once or never.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ch ch--res" aria-labelledby="lym-res">
+          <div class="ch-in ch-in--res">
+            <h2 class="res-title" id="lym-res">We post the misses too.</h2>
+            <ol class="res">
+              ${RESULTS.map(([pct, course]) => `<li><b>${pct}</b><span>${course}</span></li>`).join('')}
+            </ol>
+            <p class="res-more">That&rsquo;s how much of the real exam paper was already in what we gave them. The average across ten courses is about 85%. CSC 323 is up there because that examiner threw the pattern out, and a list with only good numbers on it tells you nothing.</p>
+          </div>
+        </section>
+
+        <section class="ch ch--verify">
+          <div class="ch-in ch-in--rich">
+            <div class="ch-text">
+              <p class="lym-soon">In the works</p>
+              <h2 class="ch-title">Lymora Verify</h2>
+              <p class="ch-lead">Your project came back again. Nobody said what was wrong with it.</p>
+              <p class="ch-more">Supervisors send projects back over structure, formatting and referencing long before they get to the findings, and most students here have never had an editor. Verify will be that editor. You&rsquo;ll upload the project, it will mark what&rsquo;s weak, and you&rsquo;ll get it back with every change showing, so you choose what stays. Your data, your quotes and your citations stay exactly as you wrote them.</p>
+            </div>
+            <div class="ch-try">
+              ${verify()}
+              <p class="ch-note">I wrote this one badly on purpose.</p>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <!-- ===== PROBLEM / SOLUTION — two products ===== -->
-      <section aria-label="Products">
-        <p class="section-label fade-in">• What We Build</p>
-        <h2
-          style="font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
-                 letter-spacing: -0.02em; margin-bottom: var(--space-xl); max-width: 560px;"
-          class="fade-up"
-        >
-          One live. One building. Both for Nigerian students.
-        </h2>
-
-        <div class="lymora-products">
-
-          <!-- Lymora Learn -->
-          <div class="lymora-product-card fade-up">
-            <p class="lymora-product-card__name">Lymora Learn</p>
-            <p class="lymora-product-card__desc">
-              AI-powered exam preparation that analyses over a decade of past questions
-              to surface patterns, predict likely topics, and help students study smarter.
-              Subscription-based. Mobile-first.
-            </p>
-            <div class="lymora-product-card__points">
-              <p class="lymora-product-card__point">Pattern analysis of 10+ years of past questions</p>
-              <p class="lymora-product-card__point">Subscription model, affordable at ₦2,500/month</p>
-              <p class="lymora-product-card__point">AI-generated study paths per course</p>
-              <p class="lymora-product-card__point">Built for WAEC, JAMB, and university exams</p>
-            </div>
-          </div>
-
-          <!-- Lymora Student Housing -->
-          <div class="lymora-product-card lymora-product-card--wip fade-up">
-            <div class="lymora-product-card__blur-content">
-              <p class="lymora-product-card__name">Lymora Student Housing</p>
-              <p class="lymora-product-card__desc">
-                A verified student accommodation marketplace that removes the scams,
-                inflated agent fees, and blind bookings that define student housing in Nigeria.
-                Trust infrastructure for students and landlords.
-              </p>
-              <div class="lymora-product-card__points">
-                <p class="lymora-product-card__point">Verified listings with physical inspection</p>
-                <p class="lymora-product-card__point">Escrow payments, held until move-in</p>
-                <p class="lymora-product-card__point">Agent fee caps enforced on platform</p>
-                <p class="lymora-product-card__point">RSU-first, expanding to all PH campuses</p>
-              </div>
-            </div>
-            <div class="lymora-product-card__wip-overlay" aria-hidden="true">
-              <span class="lymora-badge lymora-badge--dev">In Development</span>
-            </div>
-          </div>
-
+      <section class="lym-us container" aria-label="The company">
+        <p>200+ students.</p>
+        <p>₦650k+ earned.</p>
+        <p>About nine of us.</p>
+        <div>
+          <p>Engineers, designers and operations people, and everybody does more than one job.</p>
+          <p>No investors. Lymora earns some of its keep, and my freelance work pays for the rest.</p>
         </div>
       </section>
 
-      <!-- ===== TRACTION ===== -->
-      <section class="lymora-traction" id="lymora-traction" aria-label="Traction">
-        <p class="section-label" style="margin-bottom: var(--space-lg);">• Traction</p>
-        <div class="lymora-traction__grid">
-          ${tractionStats()}
+      <section class="lym-next container">
+        <h2 class="sv-h2">Where it&rsquo;s going</h2>
+        <p>The plan is to walk with a student from first week to graduation. The exam came first because it hurts every semester. The project comes next.</p>
+        <div>
+          <a class="ch-link" href="${SITE}" target="_blank" rel="noopener">lymoralabs.com ${arrow}</a>
+          <a class="ch-link ch-link--line" href="/contact">Talk to me about Lymora</a>
         </div>
       </section>
-
-      <!-- ===== TEAM ===== -->
-      <div class="lymora-section fade-up" aria-label="Team">
-        <p class="section-label">• Team</p>
-        <h2 class="lymora-section__heading">~9 people building this</h2>
-        <p class="lymora-section__text">
-          Lymora runs on a small, high-conviction team: engineers, designers, and
-          operations people who believe Nigerian students deserve better infrastructure.
-          Everyone wears multiple hats. We move fast because we have to.
-        </p>
-      </div>
-
-      <!-- ===== VISION ===== -->
-      <div class="lymora-section fade-up" aria-label="Vision">
-        <p class="section-label">• Vision</p>
-        <h2 class="lymora-section__heading">Where we&rsquo;re going</h2>
-        <p class="lymora-section__text">
-          Lymora&rsquo;s goal is to become the default operating layer for Nigerian student
-          life, the platform students open when they need to study, find housing,
-          manage their academic calendar, or connect with opportunities. We started where
-          the pain is loudest. We&rsquo;re not stopping at two products.
-        </p>
-      </div>
-
-      <!-- ===== CTA ===== -->
-      <div
-        style="padding: var(--space-xl) 0 var(--space-xl);"
-        class="fade-up"
-      >
-        <a href="/contact" class="link-arrow" style="font-size: var(--text-lg);">
-          Get in touch about Lymora &rarr;
-        </a>
-      </div>
-
-      <!-- ===== BRAND IMAGE ===== -->
-      <div class="lymora-brand-image fade-in" style="margin: 0 0 var(--space-2xl); border-radius: 12px; overflow: hidden; border: 1px solid var(--color-border);">
-        <img src="/assets/images/lymora/lymora.webp" alt="Lymora" loading="lazy" width="1600" height="500" style="width: 100%; display: block; height: auto;">
-      </div>
-
-    </div>
-  `;
+    </article>`;
 }
 
 export function init() {
-  // ── Counter animation — fires only when traction section is visible ──────
-  const tractionSection = document.getElementById('lymora-traction');
-  const countEls        = document.querySelectorAll('.traction-count');
-  let   countersStarted = false;
-
-  if (tractionSection && countEls.length) {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !countersStarted) {
-            countersStarted = true;
-            countEls.forEach(el => {
-              animateCounter(el, parseInt(el.dataset.target, 10));
-            });
-            counterObserver.disconnect();
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    counterObserver.observe(tractionSection);
-  }
-
-  // ── Scroll entrance animations ───────────────────────────────────────────
-  const entranceObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          entranceObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
-  );
-
-  document.querySelectorAll(
-    '[aria-label="Lymora company page"] .fade-up, ' +
-    '[aria-label="Lymora company page"] .fade-in'
-  ).forEach(el => entranceObserver.observe(el));
-
+  initPapers();
+  initVerify();
+  initPins();
 }

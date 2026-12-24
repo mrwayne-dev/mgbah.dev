@@ -1,37 +1,40 @@
 <?php
 require_once __DIR__ . '/config/env.php';
 require_once __DIR__ . '/config/constants.php';
+require_once __DIR__ . '/config/meta.php';
+
+$meta = array_map(fn ($v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'), page_meta($_SERVER['REQUEST_URI'] ?? '/'));
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Michael Mgbah — Full Stack Developer &amp; Founder</title>
+  <title><?= $meta['title'] ?></title>
 
   <!-- SEO -->
-  <meta name="description" content="Michael Mgbah — backend-leaning full stack developer and founder of Lymora. Five years building products that solve real problems.">
+  <meta name="description" content="<?= $meta['description'] ?>">
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Michael Mgbah">
-  <meta property="og:description" content="Backend-leaning full stack developer and founder of Lymora. Five years building products that solve real problems.">
-  <meta property="og:image" content="/assets/images/profile/og-image.jpg">
-  <meta property="og:url" content="https://mgbah.dev">
-  <meta property="og:type" content="website"
-  <meta property="og:site_name" content="mgbah.dev"
+  <meta property="og:title" content="<?= $meta['title'] ?>">
+  <meta property="og:description" content="<?= $meta['description'] ?>">
+  <meta property="og:image" content="https://mgbah.dev/assets/images/profile/og-image.jpg">
+  <meta property="og:url" content="<?= $meta['canonical'] ?>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mgbah.dev">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Michael Mgbah">
-  <meta name="twitter:description" content="Backend-leaning full stack developer and founder of Lymora. Five years building products that solve real problems.">
-  <meta name="twitter:image" content="/assets/images/profile/og-image.jpg">
+  <meta name="twitter:title" content="<?= $meta['title'] ?>">
+  <meta name="twitter:description" content="<?= $meta['description'] ?>">
+  <meta name="twitter:image" content="https://mgbah.dev/assets/images/profile/og-image.jpg">
 
   <!-- Theme -->
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#000000">
 
   <!-- Canonical -->
-  <link rel="canonical" href="https://mgbah.dev">
+  <link rel="canonical" href="<?= $meta['canonical'] ?>">
 
   <!-- Favicons -->
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
@@ -42,14 +45,13 @@ require_once __DIR__ . '/config/constants.php';
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/android-chrome-512x512.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
 
-  <!-- LCP hero image preload — browser discovers it before JS runs -->
+  <!-- LCP hero image preload: browser discovers it before JS runs -->
   <link rel="preload" as="image" href="/assets/images/profile/bgimage.webp" fetchpriority="high">
 
-  <!-- Font Preloads — Host Grotesk self-hosted -->
-  <link rel="preload" href="/assets/fonts/HostGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/HostGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Font preload: Stack Sans Headline, self-hosted -->
+  <link rel="preload" href="/assets/fonts/StackSansHeadline-Variable.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- CSS — single bundled file eliminates 3 extra render-blocking round trips -->
+  <!-- CSS: single bundled file eliminates 3 extra render-blocking round trips -->
   <link rel="stylesheet" href="/assets/css/bundle.css?v=<?= ASSET_VERSION ?>">
 
   <!-- Phosphor Icons CDN -->
@@ -57,8 +59,8 @@ require_once __DIR__ . '/config/constants.php';
 </head>
 <body>
 
-  <!-- Film grain overlay — purely decorative, pointer-events: none -->
-  <div class="grain-overlay" aria-hidden="true"></div>
+  <!-- Soft glows behind the page (main.css) -->
+  <div class="app-backdrop" aria-hidden="true"></div>
 
   <nav id="nav" aria-label="Main navigation"></nav>
   <main id="app" role="main"></main>
@@ -70,13 +72,16 @@ require_once __DIR__ . '/config/constants.php';
     window.WHATSAPP_NUMBER = '<?= htmlspecialchars(WHATSAPP_NUMBER ?: '', ENT_QUOTES, 'UTF-8') ?>';
   </script>
 
-  <!-- GSAP — deferred so it doesn't block render -->
+  <!-- GSAP: deferred so it doesn't block render -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+
+  <!-- Every module gets the version too: browsers may hold older copies for weeks -->
+  <script type="importmap"><?= module_map(__DIR__, ASSET_VERSION) ?></script>
 
   <!-- App Entry Point -->
   <script type="module" src="/assets/js/app.js?v=<?= ASSET_VERSION ?>"></script>
 
-  <!-- Cal.com Embed — loaded after page content -->
+  <!-- Cal.com Embed: loaded after page content -->
   <script type="text/javascript">
     (function (C, A, L) {
       let p = function (a, ar) { a.q.push(ar); };
@@ -100,10 +105,10 @@ require_once __DIR__ . '/config/constants.php';
     Cal("init", "30min", { origin: "https://cal.com" });
   </script>
 
-  <!-- In Development Modal — global overlay (desktop: centered card / mobile: bottom drawer) -->
+  <!-- In Development Modal: global overlay (desktop: centered card / mobile: bottom drawer) -->
   <div class="dev-modal-overlay" id="dev-modal-overlay" aria-hidden="true">
     <div class="dev-modal" id="dev-modal" role="dialog" aria-modal="true">
-      <!-- Drag handle — visible on mobile bottom drawer only -->
+      <!-- Drag handle: visible on mobile bottom drawer only -->
       <div class="dev-modal__drag-indicator" aria-hidden="true"></div>
       <div class="dev-modal__header">
         <div class="dev-modal__icon" aria-hidden="true">
@@ -120,7 +125,7 @@ require_once __DIR__ . '/config/constants.php';
     </div>
   </div>
 
-  <!-- Smartsupp Live Chat — loads on first interaction or after 4s, whichever comes first -->
+  <!-- Smartsupp Live Chat: loads on first interaction or after 4s, whichever comes first -->
   <script type="text/javascript">
     (function() {
       var loaded = false;

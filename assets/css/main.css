@@ -1,44 +1,61 @@
 /* ==========================================================================
-   main.css — mgbah.dev
-   Foundation: @font-face, design tokens, reset, base elements, utilities
+   main.css: mgbah.dev
+   Foundation: fonts, design tokens, reset
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   @font-face — Host Grotesk (self-hosted)
-   -------------------------------------------------------------------------- */
-
 @font-face {
-  font-family: 'Host Grotesk';
-  src: url('/assets/fonts/HostGrotesk-Regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Stack Sans Headline';
+  src: url('/assets/fonts/StackSansHeadline-Variable.woff2') format('woff2');
+  font-weight: 200 700;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
 }
 
+/* Stack Sans has no naira sign, so this one glyph is drawn from its own N. */
 @font-face {
-  font-family: 'Host Grotesk';
-  src: url('/assets/fonts/HostGrotesk-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: optional;
+  font-family: 'Stack Sans Headline';
+  src: url('/assets/fonts/naira-sans.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+  unicode-range: U+20A6;
 }
 
 /* --------------------------------------------------------------------------
-   Design Tokens — CSS Custom Properties
+   Design Tokens: CSS Custom Properties
    -------------------------------------------------------------------------- */
 
 :root {
-  /* Colors */
-  --color-bg:          #0a0a0a;
-  --color-bg-soft:     #111111;
-  --color-bg-card:     #121212;
-  --color-bg-invert:   #111111;
-  --color-border:      #222222;
-  --color-text:        #ffffff;
-  --color-text-muted:  #858585;
-  --color-text-dim:    #444444;
+  /* Type families */
+  --font-sans: 'Stack Sans Headline', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Colors: opscenter's palette: black, white at fixed strengths, and
+     green/amber/red for status only. */
+  --color-bg:          #000000;
+  --color-bg-soft:     rgba(255, 255, 255, 0.04);
+  --color-bg-card:     #0b0b0b;                     /* opaque: modals, menus, inputs */
+  --color-bg-invert:   #0b0b0b;
+  --color-border:      rgba(255, 255, 255, 0.10);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+  --color-text:        #fafafa;
+  --color-text-muted:  rgba(255, 255, 255, 0.70);
+  --color-text-dim:    rgba(255, 255, 255, 0.56);
   --color-accent:      #ffffff;
+  --color-success:     #4ade80;
+  --color-warning:     #fbbf24;
+  --color-danger:      #fca5a5;
   --color-whatsapp:    #25D366;
+
+  /* Glass: every card and panel. Never nested inside another glass card. */
+  --glass:           linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-blur:      blur(16px) saturate(140%);
+  --primary-fill:    linear-gradient(180deg, #ffffff, #d4d4d4);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius:    12px;
+  --radius-lg: 16px;
 
   /* Spacing */
   --space-xs:   4px;
@@ -84,14 +101,14 @@
    -------------------------------------------------------------------------- */
 
 html {
+  background-color: var(--color-bg);   /* on html, so .app-backdrop (z-index -1) stays visible */
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: var(--text-base);
   line-height: 1.6;
@@ -112,8 +129,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Host Grotesk', sans-serif;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-weight: 600;
   line-height: 1.1;
   color: var(--color-text);
 }
@@ -175,6 +192,10 @@ textarea {
   padding: 0 var(--space-md);
 }
 
+@media (min-width: 768px) {
+  .container { padding: 0 24px; }
+}
+
 .text-muted {
   color: var(--color-text-muted);
 }
@@ -184,21 +205,34 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
-   Grain overlay — film grain texture (HeyMessage spec)
-   Full-page, fixed, pointer-events: none — never blocks interaction
+   App backdrop: soft white glows fixed behind the page, so glass has
+   something to pick up. Same placement as opscenter.
    -------------------------------------------------------------------------- */
 
-.grain-overlay {
+.app-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: -1;
   pointer-events: none;
-  user-select: none;
-  opacity: 0.13;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
-  transform: translateZ(0);
+  background:
+    radial-gradient(52rem 38rem at 6% 2%, rgba(255, 255, 255, 0.12), transparent 70%),
+    radial-gradient(44rem 34rem at 100% 14%, rgba(255, 255, 255, 0.10), transparent 70%),
+    radial-gradient(64rem 36rem at 50% 104%, rgba(255, 255, 255, 0.10), transparent 70%),
+    var(--color-bg);
 }
 
+@media (max-width: 767px) {
+  .app-backdrop {
+    background:
+      radial-gradient(30rem 26rem at 0% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+      radial-gradient(34rem 26rem at 60% 104%, rgba(255, 255, 255, 0.09), transparent 70%),
+      var(--color-bg);
+  }
+}
 
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+::selection { background: rgba(255, 255, 255, 0.24); }

@@ -1,11 +1,11 @@
 /* ==========================================================================
-   layout.css — mgbah.dev
+   layout.css: mgbah.dev
    Navigation, page container, section structure
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   .nav — Fixed outer shell (always full-width, transparent)
-   The visual island lives on .nav__inner — it transitions to a pill on scroll.
+   .nav: Fixed outer shell (always full-width, transparent)
+   The visual island lives on .nav__inner, it transitions to a pill on scroll.
    -------------------------------------------------------------------------- */
 
 .nav {
@@ -18,7 +18,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   .nav__inner — The actual visual container (pill on scroll)
+   .nav__inner: The actual visual container (pill on scroll)
    3-column grid: logo (left) | links (center) | right (CTA + hamburger)
    -------------------------------------------------------------------------- */
 
@@ -46,7 +46,7 @@
 .nav.scrolled .nav__inner {
   max-width: 840px;
   border-radius: 100px;
-  background: rgba(10, 10, 10, 0.82);
+  background: rgba(11, 11, 11, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-color: rgba(255, 255, 255, 0.1);
@@ -62,11 +62,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Host Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: var(--text-lg);
   color: var(--color-text);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.014em;
   flex-shrink: 0;
   justify-self: start;
   transition: opacity var(--transition-fast);
@@ -76,7 +76,7 @@
   opacity: 0.8;
 }
 
-/* Logo image — shown when src resolves; hidden on broken/missing src */
+/* Logo image: shown when src resolves; hidden on broken/missing src */
 .nav__logo-img {
   height: 26px;
   width: auto;
@@ -96,7 +96,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Desktop links — center column
+   Desktop links: center column
    -------------------------------------------------------------------------- */
 
 .nav__links {
@@ -111,8 +111,8 @@
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-muted);
-  letter-spacing: 0.02em;
-  padding: 5px 12px;
+  letter-spacing: -0.01em;
+  padding: 6px 12px;
   border-radius: 100px;
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
@@ -127,7 +127,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Right column — CTA button + hamburger
+   Right column: CTA button + hamburger
    -------------------------------------------------------------------------- */
 
 .nav__right {
@@ -145,12 +145,12 @@
   min-height: 32px !important;
   height: 32px;
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
   backdrop-filter: none !important;  
   -webkit-backdrop-filter: none !important;
 }
 
-/* Hamburger — visible on mobile */
+/* Hamburger: visible on mobile */
 .nav__hamburger {
   display: flex;
   flex-direction: column;
@@ -188,7 +188,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   .nav-overlay — Mobile full-screen menu
+   .nav-overlay: Mobile full-screen menu
    -------------------------------------------------------------------------- */
 
 .nav-overlay {
@@ -226,7 +226,7 @@
   font-size: var(--text-3xl);
   font-weight: 700;
   color: var(--color-text-muted);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.021em;
   line-height: 1.1;
   transition: color var(--transition-fast), transform var(--transition-fast);
   display: inline-block;
@@ -277,7 +277,7 @@ body.nav-open {
 }
 
 /* --------------------------------------------------------------------------
-   Desktop breakpoint — show links + CTA, hide hamburger
+   Desktop breakpoint: show links + CTA, hide hamburger
    -------------------------------------------------------------------------- */
 
 /* Mobile: flex layout so logo sits left and hamburger sits right */
@@ -301,10 +301,10 @@ body.nav-open {
     -webkit-backdrop-filter: none;
   }
 
-  /* Scrolled: floating pill — matches desktop island feel */
+  /* Scrolled: floating pill, matches desktop island feel */
   .nav.scrolled .nav__inner {
     border-radius: 100px;
-    background-color: rgba(10, 10, 10, 0.85);
+    background-color: rgba(11, 11, 11, 0.88);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-color: rgba(255, 255, 255, 0.08);
@@ -332,7 +332,7 @@ body.nav-open {
 }
 
 /* --------------------------------------------------------------------------
-   .page-container — Main content wrapper (inner pages)
+   .page-container: Main content wrapper (inner pages)
    -------------------------------------------------------------------------- */
 
 .page-container {
@@ -341,8 +341,12 @@ body.nav-open {
   padding: 80px var(--space-md) var(--space-xl);
 }
 
+@media (min-width: 768px) {
+  .page-container { padding-left: 24px; padding-right: 24px; }
+}
+
 /* --------------------------------------------------------------------------
-   .section — Base section structure
+   .section: Base section structure
    -------------------------------------------------------------------------- */
 
 .section {
@@ -351,6 +355,16 @@ body.nav-open {
 
 @media (min-width: 768px) {
   .section {
-    padding: var(--space-2xl) 0;
+    padding: 96px 0;
   }
+}
+
+/* Six links: tighten them on tablets, and shrink the phone menu on short screens */
+@media (min-width: 768px) and (max-width: 899px) {
+  .nav__links { gap: 0; }
+  .nav__link { padding: 6px 10px; }
+}
+@media (max-width: 767px) and (max-height: 640px) {
+  .nav-overlay__links { gap: 12px; }
+  .nav-overlay__link { font-size: var(--text-2xl); }
 }

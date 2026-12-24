@@ -1,5 +1,5 @@
 /**
- * particles.js — tsParticles smoke/mist effect for home page hero
+ * particles.js: tsParticles smoke/mist effect for home page hero
  * Only initialises when #hero-canvas is present in the DOM.
  * Call destroyParticles() before any page navigation.
  */
@@ -52,7 +52,7 @@ function loadScript(src) {
 }
 
 export async function initParticles() {
-  // Skip on mobile — not visible at small sizes and expensive on low-end devices
+  // Skip on mobile: not visible at small sizes and expensive on low-end devices
   if (window.innerWidth < 768) return;
 
   const canvas = document.getElementById('hero-canvas');
@@ -63,7 +63,7 @@ export async function initParticles() {
     _instance = await tsParticles.load('hero-canvas', PARTICLE_CONFIG);
     canvas.classList.add('is-loaded');
   } catch {
-    // Non-fatal — particles are atmospheric only
+    // Non-fatal: particles are atmospheric only
   }
 }
 

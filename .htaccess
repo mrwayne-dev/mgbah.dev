@@ -1,11 +1,16 @@
-# mgbah.dev — Apache Config
+# mgbah.dev: Apache Config
 Options -Indexes
 
 RewriteEngine On
 RewriteBase /
 
 # -----------------------------------------------------------------------
-# Template preview — clean URL for standalone template HTML files
+# Pages that moved (router.js keeps the same list for in-app links)
+# -----------------------------------------------------------------------
+RewriteRule ^projects/lymora-housing/?$ /lymora [R=301,L]
+
+# -----------------------------------------------------------------------
+# Template preview: clean URL for standalone template HTML files
 # -----------------------------------------------------------------------
 RewriteRule ^templates/([a-z0-9-]+)/preview$ /api/template-view.php?slug=$1 [QSA,L]
 
@@ -18,7 +23,7 @@ RewriteRule ^warehouse/?$ /assets/js/pages/warehouse/index.html [L]
 RewriteRule ^warehouse/(.+)$ /assets/js/pages/warehouse/$1 [L]
 
 # -----------------------------------------------------------------------
-# SPA Routing — route all non-file, non-directory requests to index.php
+# SPA Routing: route all non-file, non-directory requests to index.php
 # -----------------------------------------------------------------------
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
@@ -90,11 +95,15 @@ RewriteRule ^ index.php [QSA,L]
   ExpiresByType image/jpeg           "access plus 1 year"
   ExpiresByType image/gif            "access plus 1 year"
   ExpiresByType font/woff2           "access plus 1 year"
+  ExpiresByType video/mp4            "access plus 1 week"
   ExpiresByType text/css             "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
+  # Modules import each other without ?v=, so a cached one can outlive a deploy.
+  # Revalidate every time: unchanged files answer 304.
+  ExpiresByType application/javascript "access plus 0 seconds"
+  ExpiresByType text/javascript        "access plus 0 seconds"
 </IfModule>
 
-# HTML — always revalidate (assets are cache-busted via ?v= query string)
+# HTML: always revalidate (assets are cache-busted via ?v= query string)
 <IfModule mod_headers.c>
   <FilesMatch "\.php$">
     Header set Cache-Control "no-cache, must-revalidate"

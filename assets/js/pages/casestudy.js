@@ -1,15 +1,16 @@
 /**
- * casestudy.js — Project case study page
- * Reusable page module — receives a slug, looks up from PROJECTS_DATA,
+ * casestudy.js: Project case study page
+ * Reusable page module: receives a slug, looks up from PROJECTS_DATA,
  * renders the full case study layout for all projects.
  * Projects with caseStudyReady: false show an "In Development" notice and
  * a modal trigger button instead of a live link.
  *
- * render(slug) — returns HTML string
- * init(slug)   — wires interactivity and scroll animations
+ * render(slug): returns HTML string
+ * init(slug): wires interactivity and scroll animations
  */
 
-import { PROJECTS_DATA } from '../data/projects.js';
+import { PROJECTS_DATA, SHOWCASE } from '../data/projects.js';
+import { previewHTML, initPreviews } from '../components/work-deck.js';
 
 const CATEGORY_LABELS = {
   'platforms':   'Platforms',
@@ -68,6 +69,11 @@ export function render(slug) {
 
   const { name, shortDesc, year, category, status, role, overview, problem, features, challenges, stack, images, links, howToUse, caseStudyReady } = project;
 
+  // Next listed project; an unlisted one (index -1) leads to the first.
+  const currentIndex = SHOWCASE.findIndex(p => p.slug === slug);
+  const nextProject  = SHOWCASE[(currentIndex + 1) % SHOWCASE.length];
+  const livePreview  = ['ops', 'cli'].includes(SHOWCASE[currentIndex]?.preview) ? SHOWCASE[currentIndex] : null;
+
   // Pad features to exactly 6
   const paddedFeatures = features.slice(0, 6);
   while (paddedFeatures.length < 6) {
@@ -80,12 +86,12 @@ export function render(slug) {
     .map(val => `<span class="cs-meta-chip">${val}</span>`)
     .join('');
 
-  // CTA buttons — for in-development projects, add a modal trigger instead of/alongside live link
+  // CTA buttons: for in-development projects, add a modal trigger instead of/alongside live link
   const ctaLinks = [
     links.live   ? `<a href="${links.live}"   class="btn btn-primary"  target="_blank" rel="noopener">View Live &rarr;</a>` : '',
     links.github ? `<a href="${links.github}" class="btn btn-ghost"    target="_blank" rel="noopener">GitHub &rarr;</a>`    : '',
     links.docs   ? `<a href="${links.docs}"   class="btn btn-ghost"    target="_blank" rel="noopener">Docs &rarr;</a>`      : '',
-    !caseStudyReady ? `<button class="btn btn-ghost cs-dev-modal-trigger">View Live &nearr;</button>` : '',
+    !caseStudyReady && !livePreview ? `<button class="btn btn-ghost cs-dev-modal-trigger">View Live &nearr;</button>` : '',
   ].filter(Boolean).join('');
 
   // Stack groups
@@ -160,8 +166,6 @@ export function render(slug) {
       </ol>
     ` : '';
 
-  const currentIndex = PROJECTS_DATA.findIndex(p => p.slug === slug);
-  const nextProject  = PROJECTS_DATA[(currentIndex + 1) % PROJECTS_DATA.length];
   const nextProjectNav = `
     <!-- ===== NEXT PROJECT ===== -->
     <a href="/projects/${nextProject.slug}" class="ds-next">
@@ -201,7 +205,9 @@ export function render(slug) {
       ` : ''}
 
       <!-- ===== IMAGE ===== -->
-      ${!caseStudyReady ? `
+      ${livePreview ? `
+      <div class="cs-live fade-in">${previewHTML(livePreview)}</div>
+      ` : !caseStudyReady ? `
       <div class="cs-gallery-blur-wrap">
         <div class="cs-carousel cs-carousel--blurred fade-in">
           ${projectImage(images[0], name)}
@@ -219,18 +225,18 @@ export function render(slug) {
       <!-- ===== OVERVIEW + PROBLEM ===== -->
       <div class="cs-overview">
         <div>
-          <p class="section-label fade-in">• Overview</p>
+          <p class="section-label fade-in">Overview</p>
           <p class="cs-overview__text fade-up">${overview}</p>
         </div>
         <div class="cs-problem-card fade-up">
-          <p class="section-label">• The Problem</p>
+          <p class="section-label">The Problem</p>
           <p>${problem}</p>
         </div>
       </div>
 
       <!-- ===== STACK ===== -->
       <div class="cs-stack fade-up">
-        <p class="section-label">• Stack</p>
+        <p class="section-label">Stack</p>
         <div class="cs-stack__groups">
           ${stackGroups}
         </div>
@@ -238,7 +244,7 @@ export function render(slug) {
 
       <!-- ===== KEY FEATURES ===== -->
       <div class="cs-features">
-        <p class="section-label fade-in">• What it does</p>
+        <p class="section-label fade-in">What it does</p>
         <div class="cs-features__grid">
           ${featureCards}
         </div>
@@ -246,14 +252,14 @@ export function render(slug) {
 
       <!-- ===== CHALLENGES ===== -->
       <div class="cs-challenges">
-        <p class="section-label fade-in">• How it was built</p>
+        <p class="section-label fade-in">How it was built</p>
         ${challengeItems}
       </div>
 
       <!-- ===== HOW TO USE ===== -->
       ${howToUse ? `
       <section class="cs-how-to-use" aria-label="How to use">
-        <p class="section-label fade-up">• How to Use</p>
+        <p class="section-label fade-up">How to Use</p>
         <h2 class="cs-section-heading fade-up">${howToUseHeading}</h2>
         ${installBlock}
         ${stepsHTML}
@@ -304,7 +310,7 @@ function wireCopyButtons() {
           setTimeout(() => { icon.className = 'ph ph-copy'; }, 1500);
         }
       } catch (_) {
-        // clipboard unavailable — silent fail
+        // clipboard unavailable: silent fail
       }
     });
   });
@@ -334,6 +340,8 @@ export function init(slug) {
   if (!project || !project.caseStudyReady) {
     initComingSoon();
   }
+
+  initPreviews();
 
   // Wire copy buttons for all projects (How to Use section)
   wireCopyButtons();

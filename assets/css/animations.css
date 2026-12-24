@@ -1,15 +1,15 @@
 /* ==========================================================================
-   animations.css — mgbah.dev
+   animations.css: mgbah.dev
    Keyframes, page transitions, scroll entrance, hover effects, marquee
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Page transitions — applied to #app by transitions.js via GSAP
-   (GSAP handles opacity + translateY — these classes are the initial states)
+   Page transitions: applied to #app by transitions.js via GSAP
+   (GSAP handles opacity + translateY, these classes are the initial states)
    -------------------------------------------------------------------------- */
 
 #app {
-  /* will-change removed — GSAP sets compositing hints only during active transitions */
+  /* will-change removed: GSAP sets compositing hints only during active transitions */
 }
 
 /* --------------------------------------------------------------------------
@@ -34,7 +34,7 @@
   transform: translateY(0);
 }
 
-/* Scale-in — for cards, modals, stats */
+/* Scale-in: for cards, modals, stats */
 .scale-in {
   opacity: 0;
   transform: scale(0.94) translateY(12px);
@@ -46,7 +46,7 @@
   transform: scale(1) translateY(0);
 }
 
-/* Slide-right — for list items, skill pills */
+/* Slide-right: for list items, skill pills */
 .slide-right {
   opacity: 0;
   transform: translateX(-14px);
@@ -59,7 +59,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Marquee — infinite horizontal scroll
+   Marquee: infinite horizontal scroll
    -------------------------------------------------------------------------- */
 
 @keyframes marquee {
@@ -120,12 +120,11 @@
 }
 
 /* --------------------------------------------------------------------------
-   Hero entrance — staggered on first load, with blur fog effect
+   Hero entrance: staggered on first load, with blur fog effect
    -------------------------------------------------------------------------- */
 
 .hero__tagline,
-.hero__ctas,
-.hero__scroll-indicator {
+.hero__ctas {
   opacity: 0;
   transform: translateY(20px);
   animation: heroEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -133,7 +132,6 @@
 
 .hero__tagline         { animation-delay: 0.45s; }
 .hero__ctas            { animation-delay: 0.65s; }
-.hero__scroll-indicator { animation-delay: 0.9s; }
 
 @keyframes heroEntrance {
   to {
@@ -156,7 +154,7 @@
   animation: none;
 }
 
-/* Each word span — animation-delay set inline by home.js */
+/* Each word span: animation-delay set inline by home.js */
 .hero__name--word {
   display: inline-block;
   opacity: 0;
@@ -172,20 +170,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   Scroll indicator — mouse dot animation
-   -------------------------------------------------------------------------- */
-
-@keyframes scrollDot {
-  0%   { opacity: 1; transform: translateX(-50%) translateY(0); }
-  80%  { opacity: 0; transform: translateX(-50%) translateY(10px); }
-  100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
-}
-
-/* --------------------------------------------------------------------------
    Project card hover
    -------------------------------------------------------------------------- */
 
-/* Card lift — works with or without images */
+/* Card lift: works with or without images */
 .project-card {
   transition: transform 400ms ease, box-shadow 400ms ease;
 }
@@ -204,22 +192,19 @@
    Button hover states
    -------------------------------------------------------------------------- */
 
-.btn-primary {
-  transition: background var(--transition-fast), border-color var(--transition-fast),
-              transform var(--transition-fast);
-}
-.btn-primary:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: translateY(-1px);
-}
+.btn-primary { position: relative; isolation: isolate; overflow: hidden; }
+.btn-primary::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #fff; opacity: 0; transition: opacity 150ms ease; }
+.btn-primary:hover::before { opacity: 1; }
 
-.btn-ghost {
-  transition: background var(--transition-fast), border-color var(--transition-fast),
-              transform var(--transition-fast);
-}
-.btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: translateY(-1px);
+.btn-ghost { transition: background var(--transition-fast), border-color var(--transition-fast); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); }
+
+/* --------------------------------------------------------------------------
+   Reduced motion: content shows at once, nothing slides
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .fade-in, .scale-in, .slide-right { opacity: 1; transform: none; transition: none; }
+  .hero__tagline, .hero__ctas, .hero__name--word { opacity: 1; transform: none; animation: none; }
+  .marquee__inner { animation: none; }
 }

@@ -1,7 +1,7 @@
 /**
- * parallax.js — Hero background parallax
+ * parallax.js: Hero background parallax
  * Translates .hero__bg (the background layer) using transform: translateY, which
- * is GPU-composited and triggers no layout or paint — keeping scroll silky smooth.
+ * is GPU-composited and triggers no layout or paint, keeping scroll silky smooth.
  * Self-cleans when the hero leaves the DOM on SPA navigation.
  */
 
@@ -17,7 +17,7 @@ export function initParallax() {
       return;
     }
 
-    // Move bg at 30% of scroll speed — subtle depth without distraction
+    // Move bg at 30% of scroll speed, subtle depth without distraction
     bg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
     ticking = false;
   }

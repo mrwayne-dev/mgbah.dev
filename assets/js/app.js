@@ -1,5 +1,5 @@
 /**
- * app.js — Entry point
+ * app.js: Entry point
  * Wires together the router, nav, chat widget, and scroll animations.
  * Loaded as <script type="module"> in index.php.
  */
@@ -10,10 +10,10 @@ import { initChat } from './components/chat.js';
 import { initFooter } from './components/footer.js';
 import { initScrollAnimations } from './utils/transitions.js';
 
-// Scroll to top on every SPA route change (instant — GSAP handles the visual transition)
+// Scroll to top on every SPA route change (instant, GSAP handles the visual transition)
 window.addEventListener('routechange', () => window.scrollTo({ top: 0, behavior: 'instant' }));
 
-// ── Dev Modal — global open/close ────────────────────────────────────────────
+// ── Dev Modal: global open/close ────────────────────────────────────────────
 
 let _escListener = null;
 
