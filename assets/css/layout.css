@@ -364,6 +364,10 @@ body.nav-open {
   .nav__links { gap: 0; }
   .nav__link { padding: 6px 10px; }
 }
+/* Upright tablets: room for the snow button in December */
+@media (min-width: 768px) and (max-width: 831px) {
+  .nav__link { padding: 6px 7px; }
+}
 @media (max-width: 767px) and (max-height: 640px) {
   .nav-overlay__links { gap: 12px; }
   .nav-overlay__link { font-size: var(--text-2xl); }

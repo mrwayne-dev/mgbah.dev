@@ -32,4 +32,4 @@ if (getenv('APP_ENV') === 'development') {
 
 date_default_timezone_set('UTC');
 
-define('ASSET_VERSION', '1.3.8');
+define('ASSET_VERSION', '1.3.9');
