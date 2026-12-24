@@ -52,6 +52,12 @@ RewriteRule ^ index.php [QSA,L]
   Deny from all
 </FilesMatch>
 
+# Dependency manifests, readmes and build scripts are not for the web
+<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json|artisan|(README|readme|Readme)(\.(md|txt|html))?|.+\.sh)$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
+
 # Block vendor directory
 <IfModule mod_rewrite.c>
   RewriteRule ^vendor/ - [F,L]
