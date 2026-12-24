@@ -1,6 +1,6 @@
 <?php
 /**
- * Title, description and canonical URL for the requested page.
+ * Title, description, canonical URL and robots rule for the requested page.
  * Search engines and link previews read these from the first response, before
  * any JavaScript runs. router.js keeps them in step during in-app navigation.
  */
@@ -17,6 +17,7 @@ function page_meta(string $uri): array
         '/lymora'    => ['Lymora | Michael Mgbah', 'The company I started in January 2024. We build for Nigerian students. Exam prep is live, and an editor for student projects is in the works.'],
         '/contact'   => ['Contact | Michael Mgbah', 'Write to me, book 30 minutes, or send a WhatsApp message. Michael Mgbah, full stack developer in Port Harcourt.'],
         '/templates' => ['Templates | Michael Mgbah', 'Type your business name and see it on a real website. Hotels, law firms, dentists, schools, property and labs.'],
+        '/card'      => ['Good to meet you | Michael Mgbah', "I'm Michael. I build websites and the platforms businesses run on, and I run Lymora."],   // the QR on my business card
 
         '/projects/africhart-emr'     => ['AfriChart EMR | Michael Mgbah', 'Clinic management software for private clinics in Nigeria, with a separate database for every clinic.'],
         '/projects/fintech-platform'  => ['Kolanut | Michael Mgbah', 'A demo bank, and how I made the money add up.'],
@@ -32,6 +33,7 @@ function page_meta(string $uri): array
         'title'       => $title,
         'description' => $description,
         'canonical'   => APP_URL . ($path === '/' ? '/' : $path),
+        'robots'      => $path === '/card' ? 'noindex' : 'index, follow',
     ];
 }
 

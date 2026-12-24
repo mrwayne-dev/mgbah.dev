@@ -9,6 +9,10 @@ RewriteBase /
 # -----------------------------------------------------------------------
 RewriteRule ^projects/lymora-housing/?$ /lymora [R=301,L]
 
+# The QR code on my business cards says HTTPS://MGBAH.DEV/C, capitals included, hence NC.
+# Keep it a 302: the printed code can then point somewhere else later.
+RewriteRule ^c/?$ /card?from=card [R=302,L,NC]
+
 # -----------------------------------------------------------------------
 # Template preview: clean URL for standalone template HTML files
 # -----------------------------------------------------------------------
@@ -67,6 +71,11 @@ RewriteRule ^ index.php [QSA,L]
 <IfModule mod_rewrite.c>
   RewriteRule ^plans/ - [F,L]
 </IfModule>
+
+# -----------------------------------------------------------------------
+# Contact card (assets/michael-mgbah.vcf)
+# -----------------------------------------------------------------------
+AddType text/vcard .vcf
 
 # -----------------------------------------------------------------------
 # Security Headers

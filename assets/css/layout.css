@@ -78,7 +78,7 @@
 
 /* Logo image: shown when src resolves; hidden on broken/missing src */
 .nav__logo-img {
-  height: 26px;
+  height: 22px;
   width: auto;
   display: block;
   flex-shrink: 0;

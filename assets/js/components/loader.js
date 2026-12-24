@@ -14,7 +14,7 @@ function getLoader() {
     loaderEl.innerHTML = `
       <div class="page-loader__inner">
         <div class="page-loader__ring"></div>
-        <img src="/assets/images/profile/logo.svg" alt="" class="page-loader__logo">
+        <img src="/assets/images/profile/bat.svg" alt="" class="page-loader__logo">
       </div>
     `;
     document.body.appendChild(loaderEl);

@@ -133,7 +133,7 @@ export function render() {
 
       <div class="hero__content container">
         <h1 class="hero__name words-split">${splitIntoWordSpans('Michael Mgbah', 0.1, 0.12)}</h1>
-        <p class="hero__tagline">Backend-leaning full stack developer and founder of Lymora. So far I've built clinic records, a banking platform, a system that predicts exam questions, and one that messages me when a server goes down.</p>
+        <p class="hero__tagline">Backend-leaning full stack developer and founder of Lymora. I build systems that work and software that holds. Always.</p>
         <div class="hero__ctas">
           <a href="#work" class="btn btn-primary" data-scroll-to="work">See my work</a>
           <button

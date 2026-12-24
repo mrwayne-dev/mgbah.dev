@@ -1990,8 +1990,8 @@ body.smartsupp-open #smartsupp-widget-container {
 }
 
 .page-loader__logo {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 25px;
   object-fit: contain;
   display: block;
 }

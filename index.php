@@ -14,12 +14,12 @@ $meta = array_map(fn ($v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'), page_met
 
   <!-- SEO -->
   <meta name="description" content="<?= $meta['description'] ?>">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="<?= $meta['robots'] ?>">
 
   <!-- Open Graph -->
   <meta property="og:title" content="<?= $meta['title'] ?>">
   <meta property="og:description" content="<?= $meta['description'] ?>">
-  <meta property="og:image" content="https://mgbah.dev/assets/images/profile/og-image.jpg">
+  <meta property="og:image" content="https://mgbah.dev/assets/images/profile/og-image.jpg?v=<?= ASSET_VERSION ?>">
   <meta property="og:url" content="<?= $meta['canonical'] ?>">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="mgbah.dev">
@@ -28,7 +28,7 @@ $meta = array_map(fn ($v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'), page_met
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<?= $meta['title'] ?>">
   <meta name="twitter:description" content="<?= $meta['description'] ?>">
-  <meta name="twitter:image" content="https://mgbah.dev/assets/images/profile/og-image.jpg">
+  <meta name="twitter:image" content="https://mgbah.dev/assets/images/profile/og-image.jpg?v=<?= ASSET_VERSION ?>">
 
   <!-- Theme -->
   <meta name="theme-color" content="#000000">
@@ -37,13 +37,12 @@ $meta = array_map(fn ($v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'), page_met
   <link rel="canonical" href="<?= $meta['canonical'] ?>">
 
   <!-- Favicons -->
-  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/android-chrome-192x192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/android-chrome-512x512.png">
-  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/assets/favicon/favicon.ico?v=<?= ASSET_VERSION ?>">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon/favicon.svg?v=<?= ASSET_VERSION ?>">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png?v=<?= ASSET_VERSION ?>">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=<?= ASSET_VERSION ?>">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png?v=<?= ASSET_VERSION ?>">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest?v=<?= ASSET_VERSION ?>">
 
   <!-- LCP hero image preload: browser discovers it before JS runs -->
   <link rel="preload" as="image" href="/assets/images/profile/bgimage.webp" fetchpriority="high">

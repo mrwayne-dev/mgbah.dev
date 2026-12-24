@@ -15,6 +15,7 @@ const META = {
   '/lymora':     { title: 'Lymora | Michael Mgbah', desc: 'The company I started in January 2024. We build for Nigerian students. Exam prep is live, and an editor for student projects is in the works.' },
   '/contact':    { title: 'Contact | Michael Mgbah', desc: 'Write to me, book 30 minutes, or send a WhatsApp message. Michael Mgbah, full stack developer in Port Harcourt.' },
   '/templates':  { title: 'Templates | Michael Mgbah', desc: 'Type your business name and see it on a real website. Hotels, law firms, dentists, schools, property and labs.' },
+  '/card':      { title: 'Good to meet you | Michael Mgbah', desc: "I'm Michael. I build websites and the platforms businesses run on, and I run Lymora.", noindex: true },   // the QR on my business card
 };
 
 // Pages that moved. The server answers the same paths with a 301 (.htaccess).
@@ -32,6 +33,7 @@ export class Router {
       '/lymora':     () => import('./pages/lymora.js'),
       '/contact':    () => import('./pages/contact.js'),
       '/templates':  () => import('./pages/templates.js'),
+      '/card':       () => import('./pages/card.js'),
     };
 
     this._firstLoad = true;
@@ -168,6 +170,7 @@ export class Router {
     const url = window.location.origin + path;
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', META[path]?.noindex ? 'noindex' : 'index, follow');
 
     // Case study pages update their own title in init(), set a generic placeholder here
     if (/^\/projects\/[^/]+$/.test(path)) {
