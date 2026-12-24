@@ -63,3 +63,14 @@ window.addEventListener('routechange', () => initFooter(), { once: true });
 
 const router = new Router();
 router.init();
+
+// ── Snow: 1 December to 6 January ───────────────────────────────────────────
+// Nothing is downloaded outside those dates. Add ?snow to any address to see it early.
+
+const today = new Date();
+const snowing = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
+
+if (snowing || new URLSearchParams(window.location.search).has('snow')) {
+  const begin = () => setTimeout(() => import('./components/snow.js').then(m => m.initSnow()), 900);
+  document.readyState === 'complete' ? begin() : window.addEventListener('load', begin, { once: true });
+}
