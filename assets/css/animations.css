@@ -217,6 +217,8 @@
 .snow { pointer-events: none; opacity: 0; transition: opacity 400ms ease; }
 .snow.is-on { opacity: 1; }
 body.nav-open .snow, body.in-story .snow { visibility: hidden; }
+/* A sideways finger rolls snow, so it must not drag the page with it. */
+body.has-snow :is(#app, #site-footer) { touch-action: pan-y pinch-zoom; }
 
 .snow__sky { position: fixed; inset: 0; z-index: 90; width: 100%; height: 100%; }
 .snow__page { position: absolute; top: 0; left: 0; z-index: 80; width: 100%; height: 0; overflow-x: clip; overflow-y: visible; }
@@ -240,7 +242,9 @@ body.nav-open .snow, body.in-story .snow { visibility: hidden; }
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
+@media (pointer: coarse) { .snow__ball::before { content: ""; position: absolute; inset: var(--room, 0); border-radius: 50%; } }
 .snow__ball.is-held { cursor: grabbing; }
 /* The packed surface turns, the light on it does not. */
 .snow__ball i { position: absolute; inset: 0; background-size: 100% 100%; }
